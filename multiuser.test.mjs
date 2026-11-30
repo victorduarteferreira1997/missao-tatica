@@ -120,6 +120,21 @@ test('own backup requires confirmation, preserves recovery snapshot and saves on
  assert.equal(b.getState().tasks.length,0);b.window.handleConfirmResult(true);await tick();
  assert.equal(b.getState().tasks[0].id,3);assert.equal(JSON.parse(b.rows.get(path(sara)).data).tasks[0].id,3);assert.ok(b.stored.has('missao_tatica_conflict_backup_'+sara));
 });
+test('malformed backup JSON gives a Portuguese recovery instruction without changing any account data',async()=>{
+ const b=fixture({[path(owner)]:row(owner,{tasks:[{id:1,text:'Preservada',day:'monday'}]})});await b.c.authCallback(user(owner));
+ const before=plain(b.getState());
+ for(const text of ['{ arquivo quebrado','', '{"ownerUid":']){
+  b.window.importData({target:{files:[{text}],value:'backup.json'}});
+  assert.equal(b.getUI().alert.show,true);assert.match(b.getUI().alert.message,/arquivo JSON válido.*Missão Tática/);assert.match(b.getUI().alert.message,/dados atuais foram mantidos/);
+  assert.equal(b.getUI().confirm.show,false);assert.deepEqual(plain(b.getState()),before);assert.equal(b.cloudWrites.length,0);
+ }
+});
+test('a file read failure explains the problem and never leaks an alert into another account',async()=>{
+ const b=fixture({[path(owner)]:row(owner),[path(sara)]:row(sara)});await b.c.authCallback(user(owner));let reader;
+ b.c.FileReader=class{readAsText(){reader=this;}};const event=()=>({target:{files:[{}],value:'backup.json'}});const before=plain(b.getState());
+ b.window.importData(event());assert.equal(typeof reader.onerror,'function');reader.onerror();assert.match(b.getUI().alert.message,/Não foi possível abrir este arquivo/);assert.deepEqual(plain(b.getState()),before);assert.equal(b.cloudWrites.length,0);
+ b.window.importData(event());await b.c.authCallback(user(sara));reader.onerror();assert.equal(b.getUI().alert.show,false);assert.equal(b.getUI().confirm.show,false);assert.equal(b.cloudWrites.length,0);
+});
 test('storage rejects corrupted/foreign labels, never reuses or overwrites the owner legacy key for members',()=>{
  const data=new Map([[LEGACY_STATE_KEY,JSON.stringify({tasks:[],private:'owner'})]]),store={getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)},a=createAccountStorage(store,owner);
  assert.equal(a.load(sara),null);a.save(sara,{ownerUid:sara,tasks:[]});assert.equal(data.get(LEGACY_STATE_KEY),JSON.stringify({tasks:[],private:'owner'}));
