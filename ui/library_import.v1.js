@@ -15,7 +15,7 @@ export function installLibraryImports(window,{document,getState,getUiState,getUs
  const load=async(cursor,gen)=>{const result=await store.list({status,...(cursor?{cursor}:{})});if(gen!==generation)return;items=result.items;nextCursor=result.nextCursor;window.libraryImportsReady=true;message='';};
  window.resetLibraryImports=()=>{generation++;open=false;getUiState().libraryImportOpen=false;setBusy(false);items=[];editor=null;message='';nextCursor=null;snapshot=null;window.libraryImportsReady=false;};
  window.openLibraryImports=async()=>{if(!owner())return;open=true;getUiState().libraryImportOpen=true;editor=null;status='pending';snapshot=null;render();await work(gen=>load(null,gen));};
- const dirty=()=>editor&&editor.original!==JSON.stringify({fields:editor.fields,selection:editor.selection});
+ const dirty=()=>editor&&editor.row.status==='pending'&&editor.original!==JSON.stringify({fields:editor.fields,selection:editor.selection});
  window.closeLibraryImports=()=>{if(busy)return;const close=()=>{open=false;getUiState().libraryImportOpen=false;editor=null;render();};if(dirty())window.showConfirmModal('Descartar os ajustes não salvos desta importação?',close);else close();};
  window.backLibraryImport=()=>{if(busy)return;const back=()=>{editor=null;message='';render();};if(dirty())window.showConfirmModal('Descartar os ajustes não salvos desta parte?',back);else back();};
  window.refreshLibraryImports=()=>work(gen=>load(null,gen));

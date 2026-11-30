@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Missão Tática da Semana</title>
-    <meta name="app-build" content="v1.9.103-ai-review-feedback">
+    <meta name="app-build" content="v1.9.104-catalog-review-feedback">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <!-- Ícone simplificado para abas, favoritos e atalhos -->
     <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon-v2.svg">
@@ -174,7 +174,7 @@
         import {installMissionChanges} from './ui/mission_changes.v1.js?v=1.9.103';
         import {createMissionChangeStore} from './ai/v2/mission_changes_browser.js';
         import {applyMissionChange} from './ai/v2/mission_change_apply.js';
-        import {installLibraryImports} from './ui/library_import.v1.js?v=1.9.71';
+        import {installLibraryImports} from './ui/library_import.v1.js?v=1.9.104';
         import {createLibraryImportStore} from './ai/v2/library_browser.js?v=1.9.71';
         import {applyLibraryImport} from './library_import.v1.js?v=1.9.71';
         import { installPlanningViews } from './ui/planning_views.v13.js?v=1.9.96';
@@ -200,7 +200,7 @@
         // ==========================================
         // CONFIGURAÇÕES FIREBASE
         // ==========================================
-        const APP_VERSION = 'v1.9.103';
+        const APP_VERSION = 'v1.9.104';
         const updateAppView = createViewUpdater(document);
         window.renderMissionRowIsland=(id,html)=>updateAppView.island(id,html);
         const firebaseConfig = {
