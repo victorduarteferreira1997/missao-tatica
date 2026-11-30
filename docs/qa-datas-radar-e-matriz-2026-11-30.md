@@ -50,7 +50,7 @@ Esta matriz registra a cobertura manual já documentada, não uma execução aut
 
 | Roteiro | Cobertura manual registrada | Limite relevante |
 | --- | --- | --- |
-| `browser_accounts` | Novo perfil, missão própria, módulos, persistência, isolamento e troca em duas abas; limite de recuperação e cancelar limpeza. | Fluxo completo de `mission.create` editado, reinício com seus recibos e download das cópias ainda sem fechamento conjunto na interface. |
+| `browser_accounts` | Novo perfil, missão própria, módulos, persistência, isolamento e troca em duas abas; limite de recuperação e cancelar limpeza. | Cadastro editado e reinício com recibos fechados na rodada v1.9.106, descrita em `qa-ia-cadastro-reinicio-2026-11-30.md`. Download das cópias continua pendente. |
 | `browser_radar` | Retornos datados, criação, múltiplos vínculos, remoção de vínculo, subtarefas por setas, filtros e exclusão persistida. | Arraste físico e sequência completa de ciclos de dependências/retorno/proposta do roteiro não repetidos integralmente. |
 | `browser_recurrence` | Datas de início/fim, edição de série, término, validação e fechamento semanal sem recriar ocorrências encerradas. | Roteiro automatizado integral não executado. |
 | `browser_daily_missions` | Conclusão por teclado, foco, lista de concluídas, reabertura, filtros, reunião e dependências com RADAR optativo. | Roteiro automatizado integral não executado. |
@@ -67,9 +67,9 @@ Evidências anteriores: [fluxos integrados](qa-fluxos-integrados-2026-11-25.md),
 
 ## Critérios de conclusão da rodada de auditoria
 
-Os próximos lotes devem fechar estes quatro pontos, sem incluir novas funcionalidades:
+Atualização da v1.9.106: o ponto 1 foi concluído com serviços simulados, conforme [cadastro IA e reinício](qa-ia-cadastro-reinicio-2026-11-30.md). Restam os pontos 2, 3 e 4, sem incluir novas funcionalidades:
 
-1. **Cadastro editado pela IA e reinício da conta:** concluir `mission.create` com edição de data, duração, horários e subtarefas; recarregar e conferir recibos antes/depois da limpeza integral em conta fictícia.
+1. **Concluído — cadastro editado pela IA e reinício da conta:** foi verificado o cenário de `mission.create` com edição de data, duração, horários e subtarefas; persistência e recibos foram conferidos antes/depois da limpeza integral em conta fictícia, incluindo retomada sem recriar a missão apagada.
 2. **Interações restantes dos roteiros:** finalizar os ramos ainda parciais da matriz, incluindo arraste, dependências cíclicas e estados obsoletos. Registrar evidência por cenário, sem converter verificação parcial em aprovação integral.
 3. **Revisão visual final:** conferir os módulos nas larguras representativas desktop/móvel e com texto ampliado; incluir estados vazios, preenchidos, erro, foco e botões, distinguindo limites das simulações de ícones/serviços.
 4. **Arquivo exportado:** confirmar o download e restaurar exatamente o arquivo baixado. A ausência do arquivo no ambiente de automação continua uma limitação concreta; não foi comprovada falha do aplicativo, nem foi declarada aprovação desse ciclo.
