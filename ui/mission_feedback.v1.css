@@ -11,3 +11,7 @@
 .mission-field-error{margin-top:6px;color:#fca5a5;font-size:0.875rem;line-height:1.5}
 .mission-field-error[hidden]{display:none}
 @media(max-width:639px){.mission-save-feedback{padding:10px 12px}.mission-feedback-button{width:100%}}
+
+.work-field-error{margin:6px 0 0;color:#fca5a5;font-size:0.875rem;line-height:1.5;overflow-wrap:anywhere}
+.work-field-error[hidden]{display:none}
+#finance-module-dialog [aria-invalid=true]{border-color:#fca5a5}

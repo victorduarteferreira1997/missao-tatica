@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Missão Tática da Semana</title>
-    <meta name="app-build" content="v1.9.107-text-scaling">
+    <meta name="app-build" content="v1.9.108-form-field-feedback">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <!-- Ícone simplificado para abas, favoritos e atalhos -->
     <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon-v2.svg">
@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="ui/experience.v2.css?v=1.9.107">
     <link rel="stylesheet" href="ui/radar_experience.v1.css?v=1.9.107">
     <link rel="stylesheet" href="ui/planning_experience.v1.css?v=1.9.107">
-    <link rel="stylesheet" href="ui/mission_feedback.v1.css?v=1.9.107">
+    <link rel="stylesheet" href="ui/mission_feedback.v1.css?v=1.9.108">
     <link rel="stylesheet" href="ui/settings_experience.v1.css?v=1.9.107">
     <link rel="stylesheet" href="ui/study_experience.v1.css?v=1.9.107">
     <link rel="stylesheet" href="ui/library_experience.v1.css?v=1.9.107">
@@ -162,7 +162,7 @@
         import { installStudyWorkspace } from './ui/study_workspace.v1.js';
         import { createViewUpdater } from './ui/view_update.v2.js?v=1.9.87';
         import { installAuxiliaryDialogs } from './ui/auxiliary_dialogs.v1.js?v=1.9.88';
-        import { installFormDialogs } from './ui/form_dialogs.v3.js?v=1.9.88';
+        import { installFormDialogs } from './ui/form_dialogs.v3.js?v=1.9.108';
         import * as Recurrence from './recurrence.v1.js?v=1.9.66.1';
         import { installRecurrence } from './ui/recurrence.v1.js?v=1.9.66.1';
         import { planningPreview } from './planning_preview.v1.js?v=1.9.77';
@@ -200,7 +200,7 @@
         // ==========================================
         // CONFIGURAÇÕES FIREBASE
         // ==========================================
-        const APP_VERSION = 'v1.9.107';
+        const APP_VERSION = 'v1.9.108';
         const updateAppView = createViewUpdater(document);
         window.renderMissionRowIsland=(id,html)=>updateAppView.island(id,html);
         const firebaseConfig = {
@@ -6192,13 +6192,13 @@
         window.readFinanceAmount = function(id) {
             const value = Number(document.getElementById(id)?.value);
             const cents = Math.round(value * 100);
-            if (!Number.isSafeInteger(cents) || cents <= 0) { window.showAlertModal('Informe um valor válido de pelo menos R$ 0,01.'); return null; }
+            if (!Number.isSafeInteger(cents) || cents <= 0) { window.showWorkFieldError(id, 'Informe um valor válido de pelo menos R$ 0,01.'); return null; }
             return cents / 100;
         };
         window.newFinanceRecordId = function() { return `fin-${Date.now()}-${Math.random().toString(16).slice(2)}`; };
         window.addIncome = function() {
             const desc = document.getElementById('inc-desc')?.value.trim();
-            if (!desc) { window.showAlertModal('Informe a origem da receita.'); return; }
+            if (!desc) { window.showWorkFieldError('inc-desc', 'Informe a origem da receita.'); return; }
             const amount = window.readFinanceAmount('inc-amount'); if (amount === null) return;
             state.financeData.incomes.push({ id: window.newFinanceRecordId(), date: new Date().toISOString(), description: desc, amount, category: document.getElementById('inc-cat').value });
             window.finishFinanceForm('receitas'); window.checkGameTriggers?.(); window.saveState();
@@ -6206,7 +6206,7 @@
         };
         window.addFixedExpense = function() {
             const desc = document.getElementById('fix-desc')?.value.trim();
-            if (!desc) { window.showAlertModal('Informe o nome da conta.'); return; }
+            if (!desc) { window.showWorkFieldError('fix-desc', 'Informe o nome da conta.'); return; }
             const amount = window.readFinanceAmount('fix-amount'); if (amount === null) return;
             state.financeData.fixedExpenses.push({ id: window.newFinanceRecordId(), description: desc, amount, category: document.getElementById('fix-cat').value, paid: false, createdAt: new Date().toISOString() });
             window.finishFinanceForm('fixas'); window.checkGameTriggers?.(); window.saveState();
@@ -6229,7 +6229,7 @@
         window.deleteVariable = function(id) { window.deleteFinanceRecord('variableExpenses', id); };
         window.tryAddVariableExpense = function() {
             const desc = document.getElementById('var-desc')?.value.trim();
-            if (!desc) { window.showAlertModal('Informe a descrição do gasto.'); return; }
+            if (!desc) { window.showWorkFieldError('var-desc', 'Informe a descrição do gasto.'); return; }
             const amount = window.readFinanceAmount('var-amount'); if (amount === null) return;
             const category = document.getElementById('var-cat').value, trigger = document.getElementById('var-trigger').value;
             if (uiState.financeGuardianData) return;
@@ -6240,6 +6240,8 @@
         };
         window.backToFinanceForm = function() {
             uiState.financeGuardianData = null; window.closeCustomPrompt();
+            const amount = document.getElementById('var-amount');
+            amount?.focus?.({preventScroll:true}); amount?.scrollIntoView?.({block:'nearest'});
         };
         window.confirmAddVariable = function(data) {
             const row = data || uiState.financeGuardianData;
@@ -6262,7 +6264,7 @@
         window.cancelPurchase = function() { window.recordPurchaseDecision('Cancelou ideia', 80); };
         window.logMoneyJournal = function() {
             const event = document.getElementById('mj-event')?.value.trim();
-            if (!event) { window.showAlertModal('Descreva o que aconteceu.'); return; }
+            if (!event) { window.showWorkFieldError('mj-event', 'Descreva o que aconteceu.'); return; }
             state.financeData.moneyJournal.push({ id: window.newFinanceRecordId(), date: new Date().toISOString(),
                 mood: document.getElementById('mj-mood').value, event, thought: document.getElementById('mj-thought').value.trim(),
                 xpAwarded: 15, xpCampaign: window.normalizePrestige().campaign });
@@ -8385,7 +8387,7 @@
         // --- FINANÇAS ---
         window.renderFinanceForm = function(tab) {
             const field = 'w-full mt-1.5 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-yellow-400';
-            const input = (id,label,type='text') => `<label class="block text-sm text-slate-300">${label}<input id="${id}" type="${type}" ${type === 'number' ? 'min="0.01" step="0.01" inputmode="decimal"' : 'maxlength="200"'} class="${field}"></label>`;
+            const input = (id,label,type='text') => `<div><label class="block text-sm text-slate-300">${label}<input id="${id}" type="${type}" required aria-describedby="${id}-error" oninput="window.clearWorkFieldError(this)" ${type === 'number' ? 'min="0.01" step="0.01" inputmode="decimal"' : 'maxlength="200"'} class="${field}"></label>${window.renderWorkFieldError(id)}</div>`;
             const select = (id,label,options) => `<label class="block text-sm text-slate-300">${label}<select id="${id}" class="${field}">${options.map(option=>`<option>${option}</option>`).join('')}</select></label>`;
             const settings = {
                 receitas:{ title:'Registrar receita',handler:'addIncome',body:`<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${input('inc-desc','Origem *')}${input('inc-amount','Valor (R$) *','number')}</div>${select('inc-cat','Categoria',['Salário','Consultoria / PJ','Extra','Outro'])}` },
