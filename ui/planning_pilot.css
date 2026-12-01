@@ -202,8 +202,8 @@ body #qg-title, body #settings-title {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 44px; min-height: 44px; border-radius: .6rem; background: transparent;
 }
-#qg-dialog .qg-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-#qg-dialog .qg-tabs button { min-width: 0; }
+#qg-dialog .qg-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); }
+#qg-dialog .qg-tabs button { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 #qg-dialog .qg-tabs, #settings-dialog .settings-tabs {
   background: transparent; border: 0; border-bottom: 1px solid var(--pilot-line);
   border-radius: 0; padding: 0; gap: 0;
@@ -236,5 +236,20 @@ body #qg-title, body #settings-title {
   #settings-dialog .settings-header, #recharge-module-body,
   #ritual-module-body, #settings-dialog .settings-body, #qg-dialog > div { padding: 1rem; }
   #settings-dialog .settings-tabs { margin-inline: 1rem; }
-  #qg-dialog .qg-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #qg-dialog .qg-tabs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); }
 }
+
+/* Rank requirements and names reflow when the reading scale grows. */
+#qg-dialog .qg-current-rank { flex-wrap: wrap; }
+#qg-dialog .qg-current-rank > .flex-1 { flex: 1 1 10rem; min-width: 0; }
+#qg-dialog .qg-rank-row { flex-wrap: wrap; align-items: flex-start; }
+#qg-dialog .qg-rank-label { flex: 1 1 14rem; min-width: 0; flex-wrap: wrap; }
+#qg-dialog .qg-rank-label > span { min-width: 0; overflow-wrap: anywhere; }
+#qg-dialog .qg-rank-requirement { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+#qg-dialog .grid > *, #qg-dialog .flex > :is(div, span) { min-width: 0; }
+#qg-dialog :is(button, p, span) { overflow-wrap: anywhere; }
+#qg-dialog button { max-width: 100%; white-space: normal; }
+#qg-dialog .flex.justify-between { flex-wrap: wrap; }
+
+#qg-dialog .qg-performance-metrics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+#qg-dialog .qg-performance-metrics > div { overflow-wrap: anywhere; }

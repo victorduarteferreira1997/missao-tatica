@@ -1,5 +1,5 @@
 /* Corpo presentation only: no medical interpretation or reward changes. */
-#health-module-dialog {font-size:14px;line-height:1.5;}
+#health-module-dialog {font-size:0.875rem;line-height:1.5;}
 #health-module-dialog .text-slate-500,#health-module-dialog .text-slate-600 {color:#94a3b8;}
 #health-module-dialog .grid > * {min-width:0;}
 #health-module-dialog button {min-height:44px;}
@@ -17,10 +17,10 @@
  .health-workspace.health-workspace {padding:0;}
  #health-module-dialog {height:100dvh;max-height:100dvh;border-radius:0;}
  #health-module-dialog > header {padding:12px 16px;}
- #health-module-title {font-size:18px;}
+ #health-module-title {font-size:1.125rem;}
  #health-module-dialog .health-area-nav {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;margin-top:12px;}
- #health-module-dialog .health-area-nav button {padding:8px 4px;font-size:13px;white-space:normal;}
- #health-module-dialog input:not([type=checkbox]):not([type=radio]),#health-module-dialog select,#health-module-dialog textarea {font-size:16px;}
+ #health-module-dialog .health-area-nav button {padding:8px 4px;font-size:0.8125rem;white-space:normal;}
+ #health-module-dialog input:not([type=checkbox]):not([type=radio]),#health-module-dialog select,#health-module-dialog textarea {font-size:1rem;}
  #health-module-body {padding:16px;padding-bottom:max(20px,env(safe-area-inset-bottom));}
  #health-module-dialog .health-summary-metrics {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
  #health-module-dialog .health-summary-metrics > :last-child {grid-column:1/-1;}
