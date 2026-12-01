@@ -1,7 +1,32 @@
 // Contrato v3: continuidade de foco, rolagem e formulários responsivos.
 // Publicado com nome versionado para preservar prévias e permitir evolução incremental.
 // O estado, os campos e a persistência continuam nos formulários do app.
+export function installWorkFieldFeedback(target, document) {
+    // Field errors stay in the current form; no render or persistent state change.
+    target.renderWorkFieldError = id => `<p id="${target.escapeHtml(id)}-error" class="work-field-error" role="alert" hidden></p>`;
+    target.clearWorkFieldError = input => {
+        if (!input?.id) return;
+        input.removeAttribute('aria-invalid');
+        const error = document.getElementById(`${input.id}-error`);
+        if (error) { error.hidden = true; error.textContent = ''; }
+    };
+    target.showWorkFieldError = (id, message) => {
+        const input = document.getElementById(id), error = document.getElementById(`${id}-error`);
+        if (!input || !error) { target.showAlertModal(message); return false; }
+        const descriptions = new Set((input.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
+        descriptions.add(error.id);
+        input.setAttribute('aria-describedby', [...descriptions].join(' '));
+        input.setAttribute('aria-invalid', 'true');
+        error.textContent = message; error.hidden = false;
+        for (let parent = input.closest?.('details'); parent; parent = parent.parentElement?.closest('details')) parent.open = true;
+        input.focus({preventScroll:true}); input.scrollIntoView?.({block:'nearest'});
+        return false;
+    };
+
+}
+
 export function installFormDialogs(target, document) {
+    installWorkFieldFeedback(target, document);
     target.formDialogStyles = Object.freeze({
         field: 'w-full mt-1.5 min-h-11 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-base sm:text-sm text-slate-100 placeholder:text-slate-400 outline-none focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400',
         fieldMinWidth: 'w-full mt-1.5 min-h-11 min-w-0 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-base sm:text-sm text-slate-100 placeholder:text-slate-400 outline-none focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400',

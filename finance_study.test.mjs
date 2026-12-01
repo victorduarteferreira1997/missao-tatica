@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
 import test from 'node:test';
+import {installWorkFieldFeedback} from './ui/form_dialogs.v3.js';
 const app = await readFile(new URL('./app.html', import.meta.url), 'utf8');
 const section = (start,end) => { const a=app.indexOf(start),b=app.indexOf(end,a+start.length); assert.ok(a>=0&&b>a,start); return app.slice(a,b); };
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -29,6 +30,7 @@ function engine() {
         section('window.renderFinanceForm =','</script>'),
         'window.financeView=renderFinanceContent; window.studyView=renderStudyContent; window.studyNav=renderStudyNavigation;'
     ].join('\n'),ctx);
+    installWorkFieldFeedback(ctx.window, ctx.document);
     ctx.field=(id,value,extra={})=>elements[id]={id,value:String(value),...extra};
     ctx.gasto=(amount='20',trigger='Planejado')=>{ctx.field('var-desc','Livro');ctx.field('var-amount',amount);ctx.field('var-cat','Educação');ctx.field('var-trigger',trigger);};
     ctx.session=()=>{for(const [id,value] of Object.entries({'session-subject':7,'session-type':'leitura','session-duration':60,'session-q-total':10,'session-q-correct':8,'session-topic':'Constituição','session-conf-before':2,'session-conf-after':4}))ctx.field(id,value);};

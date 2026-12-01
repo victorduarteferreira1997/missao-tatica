@@ -19,7 +19,8 @@ const aiProposals = await readFile(new URL('./ui/ai_proposals.v2.js', import.met
 const aiEntityReview = await readFile(new URL('./ui/ai_entity_review.v1.js', import.meta.url), 'utf8');
 const planningTools = await readFile(new URL('./ui/planning_tools.v4.js', import.meta.url), 'utf8');
 const extraInterfaces = (await Promise.all(['./ui/transient_dialogs.v2.js','./ui/mission_changes.v1.js','./ui/library.v4.js','./ui/library_import.v1.js','./ui/reading_activity.v2.js','./ui/mission_schedule.v1.js','./ui/radar_missions.v2.js','./ui/subtasks.v1.js','./ui/recurrence.v1.js'].map(path=>readFile(new URL(path,import.meta.url),'utf8')))).join('\n');
-const interfaceSource = (await readFile(new URL('./ui/settings_workspace.v1.js',import.meta.url),'utf8')) + (await readFile(new URL('./ui/planning_workspace.v1.js',import.meta.url),'utf8')) + extraInterfaces + planningTools + aiEntityReview + app + taskForms + planningViews + aiInbox + aiAccess + aiProposals;
+const formDialogs = await readFile(new URL('./ui/form_dialogs.v3.js',import.meta.url),'utf8');
+const interfaceSource = (await readFile(new URL('./ui/settings_workspace.v1.js',import.meta.url),'utf8')) + (await readFile(new URL('./ui/planning_workspace.v1.js',import.meta.url),'utf8')) + formDialogs + extraInterfaces + planningTools + aiEntityReview + app + taskForms + planningViews + aiInbox + aiAccess + aiProposals;
 const installPlanner = (target, options = {}) => installPlanningViews(target, {
     document: { addEventListener() {} }, daysOfWeek: [], ICONS: { default: 'target' },
     getState: () => ({}), getUiState: () => ({}), extractMinutesFromTask: () => 30,
@@ -31,7 +32,7 @@ assert.ok(!app.includes('window.renderDailyMissionBoard ='), 'As visões devem e
 assert.match(app, /import \{ installTaskForms \} from '\.\/ui\/task_forms\.v11\.js\?v=1\.9\.95'/);
 assert.match(app, /installTaskForms\(window, \{ document, daysOfWeek, getState: \(\) => state, getUiState: \(\) => uiState \}\)/);
 const installFormDialogs = target => installDialogModule(target, {});
-assert.match(app, /import \{ installFormDialogs \} from '\.\/ui\/form_dialogs\.v3\.js\?v=1\.9\.88'/);
+assert.match(app, /import \{ installFormDialogs \} from '\.\/ui\/form_dialogs\.v3\.js\?v=1\.9\.108'/);
 assert.match(app, /installFormDialogs\(window, document\)/);
 assert.ok(!app.includes('window.renderFormDialog ='), 'A estrutura deve existir apenas no módulo compartilhado.');
 
@@ -57,7 +58,7 @@ const uniqueHandlers = [...new Set(inlineHandlers)].sort();
 assert.ok(uniqueHandlers.length > 0, 'A interface deve expor handlers para os controles renderizados.');
 
 const missingHandlers = uniqueHandlers.filter(name => {
-    const declaration = new RegExp(`window\\.${name.replace(/[$]/g, '\\$&')}\\s*=`);
+    const declaration = new RegExp(`(?:window|target)\\.${name.replace(/[$]/g, '\\$&')}\\s*=`);
     return !declaration.test(interfaceSource);
 });
 
