@@ -51,7 +51,7 @@ Esta matriz registra a cobertura manual já documentada, não uma execução aut
 | Roteiro | Cobertura manual registrada | Limite relevante |
 | --- | --- | --- |
 | `browser_accounts` | Novo perfil, missão própria, módulos, persistência, isolamento e troca em duas abas; limite de recuperação e cancelar limpeza. | Cadastro editado e reinício com recibos fechados na rodada v1.9.106, descrita em `qa-ia-cadastro-reinicio-2026-11-30.md`. Download das cópias continua pendente. |
-| `browser_radar` | Retornos datados, criação, múltiplos vínculos, remoção de vínculo, subtarefas por setas, filtros e exclusão persistida. | Arraste físico e sequência completa de ciclos de dependências/retorno/proposta do roteiro não repetidos integralmente. |
+| `browser_radar` | Retornos datados, criação, múltiplos vínculos, remoção de vínculo, subtarefas por setas, filtros e exclusão persistida. | Bloqueio de ciclo e liberação após pré-requisito validados na rodada v1.9.107. Arraste físico e demais estados obsoletos do roteiro continuam parciais. |
 | `browser_recurrence` | Datas de início/fim, edição de série, término, validação e fechamento semanal sem recriar ocorrências encerradas. | Roteiro automatizado integral não executado. |
 | `browser_daily_missions` | Conclusão por teclado, foco, lista de concluídas, reabertura, filtros, reunião e dependências com RADAR optativo. | Roteiro automatizado integral não executado. |
 | `browser_mission_maintenance` | Exclusão pendente/concluída, confirmação/Esc, saldos, dependência após exclusão, ocorrência de série e reagendamento móvel. | Roteiro automatizado integral não executado. |
@@ -67,11 +67,11 @@ Evidências anteriores: [fluxos integrados](qa-fluxos-integrados-2026-11-25.md),
 
 ## Critérios de conclusão da rodada de auditoria
 
-Atualização da v1.9.106: o ponto 1 foi concluído com serviços simulados, conforme [cadastro IA e reinício](qa-ia-cadastro-reinicio-2026-11-30.md). Restam os pontos 2, 3 e 4, sem incluir novas funcionalidades:
+Atualização da v1.9.106: o ponto 1 foi concluído com serviços simulados, conforme [cadastro IA e reinício](qa-ia-cadastro-reinicio-2026-11-30.md). Na v1.9.107, o ponto 2 ganhou evidência de ciclos/pré-requisitos e o ponto 3 recebeu correções e uma revisão representativa em 390/768/1280 px, com raiz de texto padrão/ampliada, conforme [interações e tipografia](qa-interacoes-tipografia-2026-11-30.md). Os limites restantes dos pontos 2, 3 e 4 seguem registrados, sem incluir novas funcionalidades:
 
 1. **Concluído — cadastro editado pela IA e reinício da conta:** foi verificado o cenário de `mission.create` com edição de data, duração, horários e subtarefas; persistência e recibos foram conferidos antes/depois da limpeza integral em conta fictícia, incluindo retomada sem recriar a missão apagada.
-2. **Interações restantes dos roteiros:** finalizar os ramos ainda parciais da matriz, incluindo arraste, dependências cíclicas e estados obsoletos. Registrar evidência por cenário, sem converter verificação parcial em aprovação integral.
-3. **Revisão visual final:** conferir os módulos nas larguras representativas desktop/móvel e com texto ampliado; incluir estados vazios, preenchidos, erro, foco e botões, distinguindo limites das simulações de ícones/serviços.
+2. **Interações restantes dos roteiros:** finalizar os ramos ainda parciais da matriz, incluindo arraste e estados obsoletos. O bloqueio de ciclo e a conclusão após pré-requisito já têm evidência manual na v1.9.107. Registrar evidência por cenário, sem converter verificação parcial em aprovação integral.
+3. **Revisão visual final — cobertura representativa concluída, estados adicionais pendentes:** oito módulos conferidos em 390 px com texto padrão/ampliado; Configurações, Quartel General, Estudos e Finanças também em 768/1280 px. Corrigidos cortes em Configurações, Estudos e Quartel General. Ainda falta percorrer todos os estados vazios, preenchidos, erro e foco; os ícones/serviços simulados não comprovam a renderização/integração externa.
 4. **Arquivo exportado:** confirmar o download e restaurar exatamente o arquivo baixado. A ausência do arquivo no ambiente de automação continua uma limitação concreta; não foi comprovada falha do aplicativo, nem foi declarada aprovação desse ciclo.
 
 A decisão sobre competência histórica de despesas fixas permanece uma questão separada de comportamento do módulo financeiro; não deve ser alterada como efeito colateral desta auditoria.

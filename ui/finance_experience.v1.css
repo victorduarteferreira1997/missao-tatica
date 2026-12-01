@@ -1,5 +1,5 @@
 /* Scoped to Finanças: no other module or shared confirmation is restyled. */
-#finance-module-dialog {font-size:14px;line-height:1.5;}
+#finance-module-dialog {font-size:0.875rem;line-height:1.5;}
 #finance-module-dialog .text-slate-500,#finance-module-dialog .text-slate-600 {color:#94a3b8;}
 #finance-module-dialog .grid > *,#finance-module-dialog .finance-record-heading {min-width:0;}
 #finance-module-dialog button {min-height:44px;}
@@ -26,13 +26,13 @@
  .finance-workspace.finance-workspace {padding:0;}
  #finance-module-dialog {height:100dvh;max-height:100dvh;border-radius:0;}
  #finance-module-dialog > header {padding:12px 16px;}
- #finance-module-title {font-size:18px;}
+ #finance-module-title {font-size:1.125rem;}
  #finance-module-dialog .finance-area-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin-top:12px;padding:0;}
- #finance-module-dialog .finance-area-nav button {padding:8px 4px;font-size:13px;white-space:normal;}
+ #finance-module-dialog .finance-area-nav button {padding:8px 4px;font-size:0.8125rem;white-space:normal;}
  #finance-module-dialog .finance-period-controls {margin-top:8px;}
  #finance-module-dialog .finance-period-controls label {width:100%;}
  #finance-period {flex:1;}
- #finance-module-dialog input:not([type=checkbox]):not([type=radio]),#finance-module-dialog select,#finance-module-dialog textarea {font-size:16px;}
+ #finance-module-dialog input:not([type=checkbox]):not([type=radio]),#finance-module-dialog select,#finance-module-dialog textarea {font-size:1rem;}
  #finance-module-body {padding:16px;padding-bottom:max(20px,env(safe-area-inset-bottom));}
  #finance-module-dialog .finance-record {flex-direction:column;gap:8px;}
  #finance-module-dialog .finance-record-heading,#finance-module-dialog .finance-record-actions {width:100%;}
@@ -40,7 +40,7 @@
  #finance-module-dialog .finance-footer {padding:8px 16px;padding-bottom:max(8px,env(safe-area-inset-bottom));}
  #finance-module-dialog .finance-footer p {flex:1;min-width:72px;}
  #finance-module-dialog .finance-recent-row {flex-wrap:wrap;gap:8px;}
- #finance-module-dialog .finance-result {font-size:26px;overflow-wrap:anywhere;}
+ #finance-module-dialog .finance-result {font-size:1.625rem;overflow-wrap:anywhere;}
 }
 #finance-guardian-dialog {line-height:1.5;}
 #finance-guardian-dialog button {min-height:44px;}

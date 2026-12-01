@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Missão Tática da Semana</title>
-    <meta name="app-build" content="v1.9.106-ai-draft-feedback">
+    <meta name="app-build" content="v1.9.107-text-scaling">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <!-- Ícone simplificado para abas, favoritos e atalhos -->
     <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon-v2.svg">
@@ -13,18 +13,18 @@
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-v2-16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-v2-180.png">
     <link rel="shortcut icon" href="assets/favicon-v2.ico">
-    <link rel="stylesheet" href="ui/experience.v2.css?v=1.9.79">
-    <link rel="stylesheet" href="ui/radar_experience.v1.css?v=1.9.90">
-    <link rel="stylesheet" href="ui/planning_experience.v1.css?v=1.9.91">
-    <link rel="stylesheet" href="ui/mission_feedback.v1.css?v=1.9.92">
-    <link rel="stylesheet" href="ui/settings_experience.v1.css?v=1.9.93">
-    <link rel="stylesheet" href="ui/study_experience.v1.css?v=1.9.82">
-    <link rel="stylesheet" href="ui/library_experience.v1.css?v=1.9.83">
-    <link rel="stylesheet" href="ui/finance_experience.v1.css?v=1.9.84">
-    <link rel="stylesheet" href="ui/health_experience.v1.css?v=1.9.85">
+    <link rel="stylesheet" href="ui/experience.v2.css?v=1.9.107">
+    <link rel="stylesheet" href="ui/radar_experience.v1.css?v=1.9.107">
+    <link rel="stylesheet" href="ui/planning_experience.v1.css?v=1.9.107">
+    <link rel="stylesheet" href="ui/mission_feedback.v1.css?v=1.9.107">
+    <link rel="stylesheet" href="ui/settings_experience.v1.css?v=1.9.107">
+    <link rel="stylesheet" href="ui/study_experience.v1.css?v=1.9.107">
+    <link rel="stylesheet" href="ui/library_experience.v1.css?v=1.9.107">
+    <link rel="stylesheet" href="ui/finance_experience.v1.css?v=1.9.107">
+    <link rel="stylesheet" href="ui/health_experience.v1.css?v=1.9.107">
     <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="ui/typography.v1.css?v=1.9.94">
-    <link rel="stylesheet" href="ui/planning_pilot.css?v=1.9.99">
+    <link rel="stylesheet" href="ui/planning_pilot.css?v=1.9.107">
     <meta name="theme-color" content="#0284c7">
 <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -200,7 +200,7 @@
         // ==========================================
         // CONFIGURAÇÕES FIREBASE
         // ==========================================
-        const APP_VERSION = 'v1.9.106';
+        const APP_VERSION = 'v1.9.107';
         const updateAppView = createViewUpdater(document);
         window.renderMissionRowIsland=(id,html)=>updateAppView.island(id,html);
         const firebaseConfig = {
@@ -3858,7 +3858,7 @@
 
             let html = `
             <div class="space-y-6">
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div class="qg-performance-metrics grid grid-cols-2 md:grid-cols-4 gap-3">
                     <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
                         <div class="text-[10px] text-slate-500 uppercase font-black tracking-widest">Eficiência tarefas</div>
                         <div class="text-2xl font-black ${textByPercent(taskEfficiency)} mt-1">${taskEfficiency}%</div>
@@ -7633,10 +7633,10 @@
                 const target = economy.targetReward;
                 const balance = window.getTotalTacticalCoins();
                 const prestige = window.normalizePrestige();
-                const rankRow = (rank, achieved) => `<div class="flex items-center justify-between gap-3 py-3 border-b border-slate-800 last:border-0"><div class="flex items-center gap-3"><i data-lucide="${achieved ? 'check' : 'lock'}" class="w-4 h-4 ${achieved ? 'text-emerald-400' : 'text-slate-500'} shrink-0"></i><span class="text-sm font-semibold text-slate-200">${window.escapeHtml(window.formatCampaignTitle(rank.name, rank.level, theme.id))}</span><span class="text-xs text-slate-400">Nível ${rank.level}</span></div><span class="text-xs text-slate-400 whitespace-nowrap">${rank.level === 1 ? `${military ? 'Patente' : 'Título'} inicial · 0 XP` : `Disponível a partir de ${window.getRankProgress(rank.level).entryXp} XP`}</span></div>`;
+                const rankRow = (rank, achieved) => `<div class="qg-rank-row flex items-center justify-between gap-3 py-3 border-b border-slate-800 last:border-0"><div class="qg-rank-label flex items-center gap-3"><i data-lucide="${achieved ? 'check' : 'lock'}" class="w-4 h-4 ${achieved ? 'text-emerald-400' : 'text-slate-500'} shrink-0"></i><span class="text-sm font-semibold text-slate-200">${window.escapeHtml(window.formatCampaignTitle(rank.name, rank.level, theme.id))}</span><span class="text-xs text-slate-400">Nível ${rank.level}</span></div><span class="qg-rank-requirement text-xs text-slate-400">${rank.level === 1 ? `${military ? 'Patente' : 'Título'} inicial · 0 XP` : `Disponível a partir de ${window.getRankProgress(rank.level).entryXp} XP`}</span></div>`;
                 return `<div class="space-y-5">
                     <section style="border-color:${theme.color};background:linear-gradient(135deg,${theme.color}18,#020617)" class="rounded-2xl border border-indigo-500/60 bg-gradient-to-br from-indigo-950/80 to-slate-950 p-5 sm:p-6">
-                        <div class="flex items-start gap-4"><div class="bg-indigo-500/15 border border-indigo-500/40 rounded-2xl p-3"><i data-lucide="${theme.icon}" style="color:${theme.color}" class="w-7 h-7"></i></div><div class="flex-1"><p class="text-xs font-bold uppercase tracking-widest text-indigo-300">${military ? 'Sua patente' : 'Seu título'} · Nível ${current.level}</p><h3 class="text-2xl font-black text-white mt-1">${window.escapeHtml(window.getRankName(current.level))}</h3><p class="text-sm text-slate-300 mt-1">${state.xp} XP nesta campanha</p>${current.reference ? `<p class="text-xs mt-2" style="color:${theme.color}">Referência: ${window.escapeHtml(current.reference)}</p><p class="text-xs text-slate-400 mt-1">${AVENGERS_MESSAGES[rankIndex]}</p>` : ''}</div></div>
+                        <div class="qg-current-rank flex items-start gap-4"><div class="bg-indigo-500/15 border border-indigo-500/40 rounded-2xl p-3"><i data-lucide="${theme.icon}" style="color:${theme.color}" class="w-7 h-7"></i></div><div class="flex-1"><p class="text-xs font-bold uppercase tracking-widest text-indigo-300">${military ? 'Sua patente' : 'Seu título'} · Nível ${current.level}</p><h3 class="text-2xl font-black text-white mt-1">${window.escapeHtml(window.getRankName(current.level))}</h3><p class="text-sm text-slate-300 mt-1">${state.xp} XP nesta campanha</p>${current.reference ? `<p class="text-xs mt-2" style="color:${theme.color}">Referência: ${window.escapeHtml(current.reference)}</p><p class="text-xs text-slate-400 mt-1">${AVENGERS_MESSAGES[rankIndex]}</p>` : ''}</div></div>
                         <p class="text-xs text-slate-400 mt-4">${progress.entryXp === 0 ? `${military ? 'Patente' : 'Título'} inicial · 0 XP` : `Disponível a partir de ${progress.entryXp} XP`}</p>
                         ${next ? `<div class="mt-4"><div class="flex justify-between gap-3 text-sm mb-2"><span class="font-semibold text-indigo-200">Rumo a ${window.escapeHtml(window.getRankName(next.level))}</span><span class="font-bold text-white">${progress.percent}%</span></div><div role="progressbar" aria-label="Progresso até o próximo nível" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress.percent}" class="h-2.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full rounded-full" style="background:${theme.color};width:${progress.percent}%"></div></div><p class="text-sm text-indigo-200 mt-3">Próxima promoção: ${progress.nextXp} XP · faltam ${progress.remainingXp} XP</p></div>` : `<p class="text-sm text-indigo-200 mt-4">${military ? 'Patente máxima conquistada' : 'Título máximo conquistado'} · seu XP continua acumulando.</p>`}
                     </section>
@@ -7753,7 +7753,7 @@
                         </div>
                         <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 flex flex-col gap-2">
                             <div class="text-[9px] text-slate-600 uppercase font-black tracking-[0.2em] mb-1">Atenção acadêmica</div>
-                            <button type="button" onclick="window.setStudyTab('reviews')" class="flex items-center justify-between gap-3 rounded-xl border ${globalDueReviews ? 'border-red-900/60 bg-red-950/15' : 'border-slate-800 bg-slate-900/60'} p-3 text-left"><span class="flex items-center gap-2 text-xs font-bold ${globalDueReviews ? 'text-red-300' : 'text-slate-400'}"><i data-lucide="rotate-cw" class="w-4 h-4"></i> Revisões vencidas/hoje</span><span class="text-sm font-black ${globalDueReviews ? 'text-red-300' : 'text-slate-600'}">${globalDueReviews}</span></button>
+                            <button type="button" onclick="window.setStudyTab('reviews')" class="study-attention-action flex items-center justify-between gap-3 rounded-xl border ${globalDueReviews ? 'border-red-900/60 bg-red-950/15' : 'border-slate-800 bg-slate-900/60'} p-3 text-left"><span class="study-attention-label flex items-center gap-2 text-xs font-bold ${globalDueReviews ? 'text-red-300' : 'text-slate-400'}"><i data-lucide="rotate-cw" class="w-4 h-4"></i> Revisões vencidas/hoje</span><span class="text-sm font-black ${globalDueReviews ? 'text-red-300' : 'text-slate-600'}">${globalDueReviews}</span></button>
                             <button type="button" onclick="window.setStudyTab('erros')" class="flex items-center justify-between gap-3 rounded-xl border ${globalOpenErrors ? 'border-fuchsia-900/50 bg-fuchsia-950/10' : 'border-slate-800 bg-slate-900/60'} p-3 text-left"><span class="flex items-center gap-2 text-xs font-bold ${globalOpenErrors ? 'text-fuchsia-300' : 'text-slate-400'}"><i data-lucide="microscope" class="w-4 h-4"></i> Erros em aberto</span><span class="text-sm font-black ${globalOpenErrors ? 'text-fuchsia-300' : 'text-slate-600'}">${globalOpenErrors}</span></button>
                             <button type="button" onclick="window.setStudyTab('log')" class="mt-auto bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 rounded-xl p-3 text-xs font-black flex items-center justify-center gap-2"><i data-lucide="plus" class="w-4 h-4 text-cyan-400"></i> Registrar estudo avulso</button>
                         </div>
