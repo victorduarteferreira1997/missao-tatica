@@ -10,6 +10,7 @@ export function installWorkFieldFeedback(target, document) {
         const error = document.getElementById(`${input.id}-error`);
         if (error) { error.hidden = true; error.textContent = ''; }
     };
+    target.clearWorkFieldErrors = (...ids) => ids.forEach(id => target.clearWorkFieldError(document.getElementById(id)));
     target.showWorkFieldError = (id, message) => {
         const input = document.getElementById(id), error = document.getElementById(`${id}-error`);
         if (!input || !error) { target.showAlertModal(message); return false; }

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Missão Tática da Semana</title>
-    <meta name="app-build" content="v1.9.108-form-field-feedback">
+    <meta name="app-build" content="v1.9.112-study-review-progress">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <!-- Ícone simplificado para abas, favoritos e atalhos -->
     <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon-v2.svg">
@@ -16,9 +16,9 @@
     <link rel="stylesheet" href="ui/experience.v2.css?v=1.9.107">
     <link rel="stylesheet" href="ui/radar_experience.v1.css?v=1.9.107">
     <link rel="stylesheet" href="ui/planning_experience.v1.css?v=1.9.107">
-    <link rel="stylesheet" href="ui/mission_feedback.v1.css?v=1.9.108">
+    <link rel="stylesheet" href="ui/mission_feedback.v1.css?v=1.9.109">
     <link rel="stylesheet" href="ui/settings_experience.v1.css?v=1.9.107">
-    <link rel="stylesheet" href="ui/study_experience.v1.css?v=1.9.107">
+    <link rel="stylesheet" href="ui/study_experience.v1.css?v=1.9.112">
     <link rel="stylesheet" href="ui/library_experience.v1.css?v=1.9.107">
     <link rel="stylesheet" href="ui/finance_experience.v1.css?v=1.9.107">
     <link rel="stylesheet" href="ui/health_experience.v1.css?v=1.9.107">
@@ -159,10 +159,10 @@
         import { installTransientDialogs } from './ui/transient_dialogs.v2.js?v=1.9.88';
         import { installHealthWorkspace } from './ui/health_workspace.v1.js?v=1.9.85';
         import { installFinanceWorkspace } from './ui/finance_workspace.v1.js?v=1.9.84';
-        import { installStudyWorkspace } from './ui/study_workspace.v1.js';
+        import { installStudyWorkspace } from './ui/study_workspace.v1.js?v=1.9.111';
         import { createViewUpdater } from './ui/view_update.v2.js?v=1.9.87';
         import { installAuxiliaryDialogs } from './ui/auxiliary_dialogs.v1.js?v=1.9.88';
-        import { installFormDialogs } from './ui/form_dialogs.v3.js?v=1.9.108';
+        import { installFormDialogs } from './ui/form_dialogs.v3.js?v=1.9.109';
         import * as Recurrence from './recurrence.v1.js?v=1.9.66.1';
         import { installRecurrence } from './ui/recurrence.v1.js?v=1.9.66.1';
         import { planningPreview } from './planning_preview.v1.js?v=1.9.77';
@@ -200,7 +200,7 @@
         // ==========================================
         // CONFIGURAÇÕES FIREBASE
         // ==========================================
-        const APP_VERSION = 'v1.9.108';
+        const APP_VERSION = 'v1.9.112';
         const updateAppView = createViewUpdater(document);
         window.renderMissionRowIsland=(id,html)=>updateAppView.island(id,html);
         const firebaseConfig = {
@@ -938,11 +938,13 @@
             const end = normalizeClockTime(document.getElementById(`${prefix}-end-time`)?.value || '');
             if (end && !start) {
                 if(['ct','et'].includes(prefix))window.showMissionFieldError(prefix,'start-time','Preencha o início ou deixe os dois horários em branco.');
+                else if(prefix==='study-block')window.showWorkFieldError('study-block-start-time','Preencha o início ou deixe os dois horários em branco.');
                 else window.showAlertModal('Preencha o horário de início ou deixe os dois campos de agenda em branco.');
                 return null;
             }
             if (start && end && !isValidClockRange(start, end)) {
                 if(['ct','et'].includes(prefix))window.showMissionFieldError(prefix,'end-time','O fim precisa ser depois do início.');
+                else if(prefix==='study-block')window.showWorkFieldError('study-block-end-time','O fim precisa ser depois do início.');
                 else window.showAlertModal('O horário final precisa ser depois do horário inicial.');
                 return null;
             }
@@ -4937,10 +4939,10 @@
             const name = document.getElementById('new-subject-name')?.value.trim();
             const trackId = document.getElementById('new-subject-track')?.value || '';
             const color = document.getElementById('new-subject-color')?.value || 'bg-cyan-500';
-            if (!name) { window.showAlertModal('Digite o nome da disciplina.'); return; }
-            if (!trackId) { window.showAlertModal('Escolha a trilha à qual esta disciplina pertence.'); return; }
+            if (!name) { window.showWorkFieldError('new-subject-name','Digite o nome da disciplina.'); return; }
+            if (!window.getStudyTracks().some(track=>String(track.id)===String(trackId))) { window.showWorkFieldError('new-subject-track','Escolha uma trilha disponível para esta disciplina.'); return; }
             const duplicate = state.studyData.subjects.some(s => String(s.trackId) === String(trackId) && String(s.name || '').trim().toLowerCase() === name.toLowerCase());
-            if (duplicate) { window.showAlertModal('Esta disciplina já existe dentro da trilha escolhida.'); return; }
+            if (duplicate) { window.showWorkFieldError('new-subject-name','Esta disciplina já existe dentro da trilha escolhida.'); return; }
             state.studyData.subjects.push({ id: Date.now(), name, trackId, color, createdAt: new Date().toISOString() });
             const track = window.getStudyTrack(trackId);
             window.clearStudySavedFields?.('new-subject-name');
@@ -5044,20 +5046,23 @@
         };
 
         window.logStudySession = function() {
-            const subjectId = parseInt(document.getElementById('session-subject').value);
+            const subjectId = Number(document.getElementById('session-subject').value);
             const type = document.getElementById('session-type').value;
-            const duration = parseInt(document.getElementById('session-duration').value);
-            const qTotal = parseInt(document.getElementById('session-q-total').value) || 0;
-            const qCorrect = parseInt(document.getElementById('session-q-correct').value) || 0;
+            const duration = Number(document.getElementById('session-duration').value);
+            const qTotal = Number(document.getElementById('session-q-total').value);
+            const qCorrect = Number(document.getElementById('session-q-correct').value);
             const topic = document.getElementById('session-topic').value.trim();
-            const confBefore = parseInt(document.getElementById('session-conf-before').value);
-            const confAfter = parseInt(document.getElementById('session-conf-after').value);
+            const beforeRaw = document.getElementById('session-conf-before').value.trim();
+            const afterRaw = document.getElementById('session-conf-after').value.trim();
+            const confBefore = Number(beforeRaw), confAfter = Number(afterRaw);
             const barriers = Array.from(document.querySelectorAll('input[name="session-barriers"]:checked')).map(cb => cb.value);
 
-            if (!subjectId) { window.showAlertModal('Selecione uma disciplina.'); return; }
-            if (!Number.isFinite(duration) || duration < 5) { window.showAlertModal('Informe pelo menos 5 minutos de estudo.'); return; }
-            if (qTotal < 0 || qCorrect < 0 || qCorrect > qTotal) { window.showAlertModal('Informe questões e acertos válidos. Os acertos não podem superar o total.'); return; }
-            if (![confBefore, confAfter].every(value=>Number.isFinite(value) && value >= 0 && value <= 5)) { window.showAlertModal('Informe a confiança de 0 a 5.'); return; }
+            if (!Number.isSafeInteger(subjectId) || subjectId <= 0 || !state.studyData.subjects.some(subject => String(subject.id) === String(subjectId))) { window.showWorkFieldError('session-subject', 'Selecione uma disciplina cadastrada.'); return; }
+            if (!Number.isSafeInteger(duration) || duration < 5) { window.showWorkFieldError('session-duration', 'Informe uma duração inteira de pelo menos 5 minutos.'); return; }
+            if (!Number.isSafeInteger(qTotal) || qTotal < 0) { window.showWorkFieldError('session-q-total', 'Informe um total inteiro de questões, maior ou igual a zero.'); return; }
+            if (!Number.isSafeInteger(qCorrect) || qCorrect < 0 || qCorrect > qTotal) { window.showWorkFieldError('session-q-correct', 'Informe acertos inteiros entre zero e o total de questões.'); return; }
+            if (!beforeRaw || !Number.isInteger(confBefore) || confBefore < 0 || confBefore > 5) { window.showWorkFieldError('session-conf-before', 'Informe a confiança de 0 a 5, em número inteiro.'); return; }
+            if (!afterRaw || !Number.isInteger(confAfter) || confAfter < 0 || confAfter > 5) { window.showWorkFieldError('session-conf-after', 'Informe a confiança de 0 a 5, em número inteiro.'); return; }
 
             const sessionId = Date.now();
             const typeData = SESSION_TYPES[type] || SESSION_TYPES['leitura'];
@@ -5069,7 +5074,7 @@
             // Adicionar repetição espaçada se for teoria ou leitura
             if (['teoria', 'leitura'].includes(type)) {
                 [1, 7, 30].forEach(days => {
-                    const reviewId = Date.now() + Math.random();
+                    const reviewId = window.newFinanceRecordId().replace('fin-','study-review-');
                     generatedReviewIds.push(reviewId);
                     const dueDate = new Date(); dueDate.setDate(dueDate.getDate() + days);
                     state.studyData.reviews.push({ 
@@ -5123,7 +5128,7 @@
         };
 
         window.deleteStudySession = function(sessionId) {
-            const sessionIndex = state.studyData.sessions.findIndex(s => s.id === sessionId);
+            const sessionIndex = state.studyData.sessions.findIndex(s => String(s.id) === String(sessionId));
             if (sessionIndex === -1) {
                 window.showAlertModal("Sessão não encontrada.");
                 return;
@@ -5131,7 +5136,9 @@
             const session = state.studyData.sessions[sessionIndex];
 
             window.showConfirmModal("Tem certeza que deseja excluir esta sessão? O XP, energia e revisões ligadas a ela serão recalculados.", () => {
-                state.studyData.sessions.splice(sessionIndex, 1);
+                const currentIndex = state.studyData.sessions.indexOf(session);
+                if (currentIndex === -1) return;
+                state.studyData.sessions.splice(currentIndex, 1);
 
                 let xpToDeduct = session.xpAwarded;
                 if (typeof xpToDeduct === 'undefined') {
@@ -5148,7 +5155,7 @@
                 state.energy -= energyToRevert; 
 
                 const reviewsToRemove = state.studyData.reviews.filter(r => 
-                    r.sourceSessionId === sessionId || 
+                    String(r.sourceSessionId) === String(sessionId) ||
                     (session.generatedReviewIds && session.generatedReviewIds.includes(r.id))
                 );
                 
@@ -5159,7 +5166,7 @@
                 });
 
                 state.studyData.reviews = state.studyData.reviews.filter(r => 
-                    r.sourceSessionId !== sessionId && 
+                    String(r.sourceSessionId) !== String(sessionId) &&
                     !(session.generatedReviewIds && session.generatedReviewIds.includes(r.id))
                 );
 
@@ -5175,7 +5182,7 @@
         };
         
         window.archiveReview = function(reviewId) {
-            const review = state.studyData.reviews.find(r => r.id === reviewId);
+            const review = state.studyData.reviews.find(r => String(r.id) === String(reviewId));
             if (!review) {
                 window.showAlertModal("Revisão não encontrada.");
                 return;
@@ -5185,6 +5192,7 @@
                 return;
             }
             window.showConfirmModal("Deseja arquivar esta revisão concluída? Ela continuará no histórico, mas sairá da lista principal.", () => {
+                if (!state.studyData.reviews.includes(review) || review.status !== 'completed') return;
                 review.status = "archived";
                 review.archivedAt = new Date().toISOString();
                 if (typeof window.checkGameTriggers === "function") window.checkGameTriggers();
@@ -5193,11 +5201,18 @@
             });
         };
 
-        window.showReviewPrompt = function(reviewId) { uiState.customPrompt = { show: true, type: 'reviewDifficulty', reviewId: reviewId }; render(); };
+        window.showReviewPrompt = function(reviewId) {
+            const review = state.studyData.reviews.find(r => String(r.id) === String(reviewId));
+            if (!review || (review.status || 'pending') !== 'pending') return;
+            uiState.customPrompt = {show:true,type:'reviewDifficulty',reviewId:review.id,reviewRecord:review}; render();
+        };
         window.closeCustomPrompt = function() { uiState.customPrompt = { show: false, type: '', reviewId: null }; render(); };
         
         window.processReviewDifficulty = function(diffStr) {
-            const review = state.studyData.reviews.find(r => r.id === uiState.customPrompt.reviewId);
+            const prompt = uiState.customPrompt;
+            if (!prompt.show || prompt.type !== 'reviewDifficulty' || !['easy','medium','hard','forgot'].includes(diffStr)) return;
+            const review = state.studyData.reviews.find(r => String(r.id) === String(prompt.reviewId));
+            if (!review || review !== prompt.reviewRecord || (review.status || 'pending') !== 'pending') { window.closeCustomPrompt(); return; }
             if(review) {
                 let xp = 0;
                 if(diffStr === 'easy') { xp = 20; }
@@ -5240,12 +5255,12 @@
                 }
 
                 if (createNew) {
-                    const newReviewId = Date.now() + Math.random();
+                    const newReviewId = window.newFinanceRecordId().replace('fin-','study-review-');
                     review.nextReviewId = newReviewId;
                     
                     const dueDate = new Date(); dueDate.setDate(dueDate.getDate() + nextDays);
                     
-                    const session = state.studyData.sessions.find(s => s.id === review.sourceSessionId);
+                    const session = state.studyData.sessions.find(s => String(s.id) === String(review.sourceSessionId));
                     if (session && session.generatedReviewIds) {
                         session.generatedReviewIds.push(newReviewId);
                     }
@@ -5274,37 +5289,54 @@
         };
 
         window.logError = function() {
-            const subjectId = parseInt(document.getElementById('error-subject').value);
+            const subject = state.studyData.subjects.find(item => String(item.id) === document.getElementById('error-subject').value);
             const topic = document.getElementById('error-topic').value.trim();
             const source = document.getElementById('error-source').value.trim();
             const reason = document.getElementById('error-reason').value;
             const notes = document.getElementById('error-notes').value.trim();
             
-            if(!subjectId || !topic) { window.showAlertModal('Disciplina e Tópico são obrigatórios.'); return; }
-            state.studyData.errorLog.push({ id: Date.now(), date: new Date().toISOString(), subjectId, topic, questionSource: source, errorReason: reason, notes, status: 'open' });
+            if (!subject) { window.showWorkFieldError('error-subject','Selecione uma disciplina cadastrada.'); return; }
+            if (!topic) { window.showWorkFieldError('error-topic','Digite o tópico que precisa de correção.'); return; }
+            const subjectId = subject.id;
+            state.studyData.errorLog.push({ id: window.newFinanceRecordId().replace('fin-','study-error-'), date: new Date().toISOString(), subjectId, topic, questionSource: source, errorReason: reason, notes, status: 'open' });
             state.studyData.errorLog[state.studyData.errorLog.length - 1].xpAwarded = 10;
             state.studyData.errorLog[state.studyData.errorLog.length - 1].xpCampaign = window.normalizePrestige().campaign;
             state.studyData.errorLog[state.studyData.errorLog.length - 1].xpAwards = [{ amount: 10, campaign: window.normalizePrestige().campaign }];
+            window.clearStudySavedFields?.('error-topic','error-source','error-notes');
             state.xp += 10; window.checkLevelUp(); window.showToast('Erro Registrado', '+10 XP. Dados diagnósticos coletados.', 'microscope', 'text-fuchsia-400');
             window.saveState();
         };
 
         window.resolveError = function(id) {
-            const err = state.studyData.errorLog.find(e => e.id === id);
+            const err = state.studyData.errorLog.find(e => String(e.id) === String(id));
             if(err && err.status === 'open') { err.status = 'resolved';
                 if (!Array.isArray(err.xpAwards)) err.xpAwards = err.xpAwarded ? [{ amount: err.xpAwarded, campaign: err.xpCampaign || err.campaignId || 1 }] : [];
                 err.xpAwards.push({ amount: 30, campaign: window.normalizePrestige().campaign });
                 state.xp += 30; window.checkLevelUp(); window.showToast('Vulnerabilidade Fechada', '+30 XP pela correção efetiva.', 'shield-check', 'text-emerald-500'); window.saveState(); }
         };
-        window.deleteError = function(id) { state.studyData.errorLog = state.studyData.errorLog.filter(e => e.id !== id); window.saveState(); };
+        window.deleteError = function(id) {
+            const record = state.studyData.errorLog.find(e => String(e.id) === String(id));
+            if (!record) return;
+            window.showConfirmModal(`Excluir o registro de erro "${record.topic || 'Erro sem tópico'}"? Esta ação não pode ser desfeita. O XP já recebido será mantido.`, () => {
+                if (!state.studyData.errorLog.includes(record)) return;
+                state.studyData.errorLog = state.studyData.errorLog.filter(e => e !== record);
+                window.saveState();
+            });
+        };
 
         window.createStudyCycle = function() {
             const name = document.getElementById('cycle-name').value.trim();
-            const subs = Array.from(document.getElementById('cycle-subs').selectedOptions).map(opt => parseInt(opt.value));
-            const hours = parseInt(document.getElementById('cycle-hours').value) || 0;
-            if(!name || subs.length === 0) { window.showAlertModal('Nome e pelo menos 1 disciplina são obrigatórios.'); return; }
-            state.studyData.cycles.forEach(c => c.active = false); // Apenas 1 ativo por vez
+            const selected = Array.from(document.getElementById('cycle-subs').selectedOptions);
+            const subjects = selected.map(opt=>state.studyData.subjects.find(subject=>String(subject.id)===String(opt.value)));
+            const hours = Number(document.getElementById('cycle-hours').value);
+            if (!name) { window.showWorkFieldError('cycle-name','Digite o nome do ciclo.'); return; }
+            if (!subjects.length || subjects.some(subject=>!subject)) { window.showWorkFieldError('cycle-subs','Selecione pelo menos uma disciplina cadastrada.'); return; }
+            if (!Number.isFinite(hours) || hours < 0) { window.showWorkFieldError('cycle-hours','Informe uma meta semanal maior ou igual a zero, ou deixe em branco.'); return; }
+            const subs = [...new Map(subjects.map(subject=>[String(subject.id),subject.id])).values()];
+            state.studyData.cycles.forEach(c => c.active = false);
             state.studyData.cycles.push({ id: Date.now(), name, subjectIds: subs, weeklyHoursGoal: hours, active: true });
+            window.clearStudySavedFields?.('cycle-name');
+            window.clearWorkDraft('study','ciclos');
             window.showToast('Ciclo Criado', 'Novo protocolo tático ativado.', 'refresh-cw', 'text-cyan-400'); window.saveState();
         };
         window.deleteCycle = function(id) { state.studyData.cycles = state.studyData.cycles.filter(c => c.id !== id); window.saveState(); };
@@ -5396,16 +5428,20 @@
 
         window.addStudyTrack = function() {
             const name = document.getElementById('study-track-name')?.value.trim();
-            const goal = parseInt(document.getElementById('study-track-goal')?.value) || 60;
+            const rawGoal = document.getElementById('study-track-goal')?.value.trim() || '';
+            const goal = Number(rawGoal);
             const icon = document.getElementById('study-track-icon')?.value || 'book-open';
             const color = document.getElementById('study-track-color')?.value || 'text-cyan-400';
-            if (!name) { window.showAlertModal('Digite o nome da trilha.'); return; }
+            if (!name) { window.showWorkFieldError('study-track-name','Digite o nome da trilha.'); return; }
+            const duplicate = window.getStudyTracks(true).find(track => String(track.name || '').trim().toLowerCase() === name.toLowerCase());
+            if (duplicate) { window.showWorkFieldError('study-track-name',duplicate.active === false ? 'Já existe uma trilha arquivada com esse nome. Restaure-a na lista de trilhas arquivadas.' : 'Já existe uma trilha com esse nome.'); return; }
+            if (!rawGoal || !Number.isInteger(goal) || goal < 0 || goal > 3000) { window.showWorkFieldError('study-track-goal','Informe uma meta inteira entre 0 e 3000 minutos. Use 0 para ficar sem meta.'); return; }
             if (!state.studyData.studyPlan) state.studyData.studyPlan = { tracks: [], weeklyBlocks: [] };
             state.studyData.studyPlan.tracks.push({
-                id: 'track_' + Date.now(), name, icon, color,
+                id: window.newFinanceRecordId().replace('fin-','track-'), name, icon, color,
                 bg: color.includes('blue') ? 'bg-blue-950/30' : color.includes('purple') ? 'bg-purple-950/30' : color.includes('emerald') ? 'bg-emerald-950/30' : color.includes('yellow') ? 'bg-yellow-950/30' : 'bg-cyan-950/30',
                 border: color.includes('blue') ? 'border-blue-900/50' : color.includes('purple') ? 'border-purple-900/50' : color.includes('emerald') ? 'border-emerald-900/50' : color.includes('yellow') ? 'border-yellow-900/50' : 'border-cyan-900/50',
-                weeklyGoalMinutes: Math.max(0, Math.min(3000, goal)), priority: 'media', active: true, system: false, createdAt: new Date().toISOString()
+                weeklyGoalMinutes: goal, priority: 'media', active: true, system: false, createdAt: new Date().toISOString()
             });
             window.clearStudySavedFields?.('study-track-name');
             window.saveStudyPlanningState();
@@ -5523,19 +5559,21 @@
             const selectedSubject = subjectVal ? state.studyData.subjects.find(s => String(s.id) === String(subjectVal)) : null;
             const trackId = selectedSubject?.trackId || selectedTrackId;
             const studyType = document.getElementById('study-block-type')?.value || 'teoria';
-            const plannedMinutes = Math.max(5, Math.min(480, parseInt(document.getElementById('study-block-minutes')?.value) || 30));
+            const plannedMinutes = Number(document.getElementById('study-block-minutes')?.value);
             const priority = document.getElementById('study-block-priority')?.value || 'media';
             const energyLevel = document.getElementById('study-block-energy')?.value || 'media';
             const notes = document.getElementById('study-block-notes')?.value.trim() || '';
-            const calendarTime = window.readCalendarTimeFields('study-block', plannedMinutes);
-            if (!calendarTime) return;
-            if (!title) { window.showAlertModal('Digite o tema ou atividade do bloco.'); return; }
-            if (selectedDays.length === 0) { window.showAlertModal('Selecione pelo menos um dia da semana.'); return; }
-            if (!trackId) { window.showAlertModal('Escolha uma trilha para o bloco.'); return; }
-            if (selectedSubject?.trackId && String(selectedSubject.trackId) !== String(selectedTrackId)) {
-                window.showAlertModal('A disciplina escolhida pertence a outra trilha. Atualize a seleção e tente novamente.');
+
+            if (!title) { window.showWorkFieldError('study-block-title','Digite o tema ou atividade do bloco.'); return; }
+            if (selectedDays.length === 0) { window.showWorkFieldError('study-block-days','Selecione pelo menos um dia da semana.'); return; }
+            if (!window.getStudyTracks().some(track=>String(track.id)===String(selectedTrackId))) { window.showWorkFieldError('study-block-track','Escolha uma trilha disponível para o bloco.'); return; }
+            if (subjectVal && (!selectedSubject || String(selectedSubject.trackId) !== String(selectedTrackId))) {
+                window.showWorkFieldError('study-block-subject','Selecione uma disciplina desta trilha ou deixe sem disciplina.');
                 return;
             }
+            if (!Number.isInteger(plannedMinutes) || plannedMinutes < 5 || plannedMinutes > 480) { window.showWorkFieldError('study-block-minutes','Informe uma duração inteira entre 5 e 480 minutos.'); return; }
+            const calendarTime = window.readCalendarTimeFields('study-block', plannedMinutes);
+            if (!calendarTime) return;
 
             const seriesId = `study_series_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
             const createdAt = new Date().toISOString();
@@ -5601,20 +5639,22 @@
             const selectedSubject = subjectVal ? state.studyData.subjects.find(s => String(s.id) === String(subjectVal)) : null;
             const trackId = selectedSubject?.trackId || selectedTrackId;
             const studyType = document.getElementById('study-block-type')?.value || 'teoria';
-            const plannedMinutes = Math.max(5, Math.min(480, parseInt(document.getElementById('study-block-minutes')?.value) || 30));
+            const plannedMinutes = Number(document.getElementById('study-block-minutes')?.value);
             const priority = document.getElementById('study-block-priority')?.value || 'media';
             const energyLevel = document.getElementById('study-block-energy')?.value || 'media';
             const notes = document.getElementById('study-block-notes')?.value.trim() || '';
-            const calendarTime = window.readCalendarTimeFields('study-block', plannedMinutes);
-            if (!calendarTime) return;
 
-            if (!title) { window.showAlertModal('Digite o tema ou atividade do bloco.'); return; }
-            if (selectedDays.length === 0) { window.showAlertModal('Selecione pelo menos um dia da semana.'); return; }
-            if (!trackId) { window.showAlertModal('Escolha uma trilha para o bloco.'); return; }
-            if (selectedSubject?.trackId && String(selectedSubject.trackId) !== String(selectedTrackId)) {
-                window.showAlertModal('A disciplina escolhida pertence a outra trilha. Atualize a seleção e tente novamente.');
+
+            if (!title) { window.showWorkFieldError('study-block-title','Digite o tema ou atividade do bloco.'); return; }
+            if (selectedDays.length === 0) { window.showWorkFieldError('study-block-days','Selecione pelo menos um dia da semana.'); return; }
+            if (!window.getStudyTracks().some(track=>String(track.id)===String(selectedTrackId))) { window.showWorkFieldError('study-block-track','Escolha uma trilha disponível para o bloco.'); return; }
+            if (subjectVal && (!selectedSubject || String(selectedSubject.trackId) !== String(selectedTrackId))) {
+                window.showWorkFieldError('study-block-subject','Selecione uma disciplina desta trilha ou deixe sem disciplina.');
                 return;
             }
+            if (!Number.isInteger(plannedMinutes) || plannedMinutes < 5 || plannedMinutes > 480) { window.showWorkFieldError('study-block-minutes','Informe uma duração inteira entre 5 e 480 minutos.'); return; }
+            const calendarTime = window.readCalendarTimeFields('study-block', plannedMinutes);
+            if (!calendarTime) return;
 
             const now = new Date().toISOString();
             const seriesId = block.seriesId || `study_series_${block.id}`;
@@ -5872,7 +5912,9 @@
             const type=document.getElementById('wo-type').value,intensity=document.getElementById('wo-intensity').value;
             const duration=Number(document.getElementById('wo-duration').value),notes=document.getElementById('wo-notes').value.trim();
             const intData=WORKOUT_INTENSITIES[intensity],typeData=WORKOUT_TYPES[type];
-            if(!intData||!typeData||!Number.isFinite(duration)||duration<=0){window.showAlertModal('Escolha modalidade, intensidade e uma duração maior que zero.');return;}
+            if(!typeData){window.showWorkFieldError('wo-type','Escolha uma modalidade.');return;}
+            if(!intData){window.showWorkFieldError('wo-intensity','Escolha uma intensidade.');return;}
+            if(!Number.isFinite(duration)||duration<=0){window.showWorkFieldError('wo-duration','Informe uma duração maior que zero.');return;}
             const before=state.energy,finalHpCost=Math.round(intData.hp*typeData.hpMod);window.changeEnergy(-finalHpCost);
             state.healthData.workouts.push({id:window.newFinanceRecordId().replace('fin-','health-'),date:new Date().toISOString(),type,duration,intensity,notes,xpAwarded:intData.xp,xpCampaign:window.normalizePrestige().campaign,energyDeltaApplied:state.energy-before});
             window.finishHealthForm('treinos');state.xp+=intData.xp;window.checkLevelUp();window.checkGameTriggers?.();window.saveState();
@@ -5881,19 +5923,21 @@
         window.deleteWorkout = function(id) { state.healthData.workouts=state.healthData.workouts.filter(w=>String(w.id)!==String(id));window.saveState(); };
         window.readHealthOptionalNumber = function(id,label,max=Infinity) {
             const raw=document.getElementById(id).value.trim();if(raw==='')return null;
-            const value=Number(raw);if(!Number.isFinite(value)||value<0||value>max){window.showAlertModal(`Informe um valor válido para ${label}.`);return undefined;}return value;
+            const value=Number(raw);if(!Number.isFinite(value)||value<0||value>max){window.showWorkFieldError(id,`Informe um valor válido para ${label}.`);return undefined;}return value;
         };
         window.logBodyMetric = function() {
-            const weight=window.readHealthOptionalNumber('metric-weight','peso'),waist=window.readHealthOptionalNumber('metric-waist','cintura');
-            if(weight===undefined||waist===undefined)return;
-            if((weight!==null&&weight<=0)||(waist!==null&&waist<=0)||weight===null&&waist===null){window.showAlertModal('Informe pelo menos uma medida maior que zero.');return;}
+            const weight=window.readHealthOptionalNumber('metric-weight','peso');if(weight===undefined)return;
+            const waist=window.readHealthOptionalNumber('metric-waist','cintura');if(waist===undefined)return;
+            if(weight!==null&&weight<=0){window.showWorkFieldError('metric-weight','Informe um peso maior que zero ou deixe em branco.');return;}
+            if(waist!==null&&waist<=0){window.showWorkFieldError('metric-waist','Informe uma cintura maior que zero ou deixe em branco.');return;}
+            if(weight===null&&waist===null){window.showWorkFieldError('metric-weight','Informe pelo menos uma medida maior que zero.');return;}
             state.healthData.bodyMetrics.push({id:window.newFinanceRecordId().replace('fin-','health-'),date:new Date().toISOString(),weight,waist});window.finishHealthForm('metricas');window.saveState();window.showToast('Medidas registradas','Seu histórico foi atualizado.','scale','text-slate-300');
         };
         window.logHabit = function() {
-            const sleep=window.readHealthOptionalNumber('habit-sleep','sono',24),water=window.readHealthOptionalNumber('habit-water','água');
+            const sleep=window.readHealthOptionalNumber('habit-sleep','sono',24);if(sleep===undefined)return;
+            const water=window.readHealthOptionalNumber('habit-water','água');if(water===undefined)return;
             const mood=document.getElementById('habit-mood').value,fatigue=document.getElementById('habit-fatigue').value;
-            if(sleep===undefined||water===undefined)return;
-            if(sleep===null&&water===null&&!mood&&!fatigue){window.showAlertModal('Preencha pelo menos um item do check-in.');return;}
+            if(sleep===null&&water===null&&!mood&&!fatigue){window.showWorkFieldError('habit-sleep','Preencha pelo menos um item do check-in.');return;}
             state.healthData.habits.push({id:window.newFinanceRecordId().replace('fin-','health-'),date:new Date().toISOString(),sleep,water,mood,fatigue,xpAwarded:20,xpCampaign:window.normalizePrestige().campaign});
             window.finishHealthForm('habitos');state.xp+=20;window.checkLevelUp();window.checkGameTriggers?.();window.saveState();window.showToast('Check-in registrado','+20 XP.','heart','text-emerald-300');
         };
@@ -6671,7 +6715,7 @@
             if (uiState.customPrompt.show) {
                 if(uiState.customPrompt.type === 'reviewDifficulty') {
                     html += `
-                    <div class="fixed inset-0 bg-black/90 flex items-center justify-center p-4 z-[80] backdrop-blur-md font-mono">
+                    <div class="fixed inset-0 bg-black/90 flex items-center justify-center p-4 z-[80] backdrop-blur-md font-sans">
                         <div id="review-difficulty-dialog" role="dialog" aria-modal="true" aria-labelledby="review-difficulty-title" class="bg-slate-900 border border-fuchsia-900/50 rounded-2xl p-6 max-w-md w-full shadow-2xl modal-enter text-center">
                             <i data-lucide="brain-circuit" class="text-fuchsia-500 w-12 h-12 mx-auto mb-4"></i>
                             <h3 id="review-difficulty-title" class="text-lg font-bold text-white mb-2">Como foi a revisão?</h3>
@@ -7204,7 +7248,7 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-2 mb-4">
+                    <div class="study-plan-grid grid grid-cols-2 gap-2 mb-4">
                         <div class="rounded-xl border ${statusClass} p-2.5">
                             <div class="text-[9px] uppercase tracking-widest opacity-70 font-bold">Status</div>
                             <div class="text-xs font-black mt-0.5">${window.getStudyBlockStatusLabel(block.status)}</div>
@@ -7229,7 +7273,7 @@
 
                     ${block.notes && !compact ? `<p class="text-xs text-slate-400 bg-slate-950/60 border border-slate-800 rounded-xl p-3 mb-4 leading-relaxed">${window.escapeHtml(block.notes)}</p>` : ''}
 
-                    <div class="grid grid-cols-2 gap-2">
+                    <div class="study-plan-grid grid grid-cols-2 gap-2">
                         <button type="button" onclick="window.prefillStudySessionFromPlan('${block.id}')" class="min-h-[42px] bg-cyan-700 hover:bg-cyan-600 text-white text-[11px] font-black rounded-xl px-3 py-2.5 flex items-center justify-center gap-2 transition-colors"><i data-lucide="clipboard-pen" class="w-4 h-4"></i>Registrar sessão</button>
                         <button type="button" onclick="window.updateStudyBlockStatus('${block.id}','completed', event)" class="min-h-[42px] ${completed ? 'bg-emerald-900/60 text-emerald-200' : 'bg-emerald-700 hover:bg-emerald-600 text-white'} text-[11px] font-black rounded-xl px-3 py-2.5 flex items-center justify-center gap-2 transition-colors"><i data-lucide="check" class="w-4 h-4"></i>${completed ? 'Concluído' : 'Concluir'}</button>
                         <button type="button" onclick="window.updateStudyBlockStatus('${block.id}','partial', event)" class="min-h-[40px] ${partial ? 'bg-yellow-700 hover:bg-yellow-600 text-white border-yellow-500' : 'bg-yellow-950/50 hover:bg-yellow-900/60 border-yellow-900/60 text-yellow-200'} border text-[11px] font-bold rounded-xl px-3 py-2 flex items-center justify-center gap-2 transition-colors" title="${partial ? 'Remover marcação parcial e voltar para Planejado' : 'Marcar este bloco como parcialmente realizado'}"><i data-lucide="${partial ? 'undo-2' : 'circle-dot'}" class="w-4 h-4"></i>${partial ? 'Desmarcar parcial' : 'Marcar parcial'}</button>
@@ -7403,26 +7447,26 @@
                         </div>
                         ${editingMode ? `<div class="mb-3 rounded-lg border border-cyan-900/50 bg-cyan-950/20 p-3"><p class="text-[11px] text-cyan-200 font-bold">Editando: ${window.escapeHtml(editingBlock.title)}</p><p class="text-[10px] text-slate-500 mt-1">Altere os dados e marque todos os dias em que este estudo deve aparecer. Dias já existentes preservam o status; novos dias começam como planejados.</p></div>` : ''}
                         <div class="grid grid-cols-2 gap-2 mb-2">
-                            <div class="study-field col-span-2"><label for="study-block-title" class="study-field-label">O que você vai estudar?</label><input id="study-block-title" value="${window.escapeHtml(editingBlock?.title || '')}" placeholder="Tema/atividade" class="col-span-2 bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none"></div>
+                            <div class="study-field col-span-2"><label for="study-block-title" class="study-field-label">O que você vai estudar?</label><input id="study-block-title" value="${window.escapeHtml(editingBlock?.title || '')}" placeholder="Tema/atividade" class="col-span-2 bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none" oninput="window.clearWorkFieldError(this)" aria-describedby="study-block-title-error">${window.renderWorkFieldError('study-block-title')}</div>
                             <div class="col-span-2">
                                 <div class="flex items-center justify-between gap-2 mb-2"><label class="text-[9px] font-black text-slate-500 uppercase tracking-widest">Dias da semana</label><span class="text-[9px] text-cyan-700">Marque um ou vários dias</span></div>
-                                <div class="study-days grid grid-cols-4 sm:grid-cols-7 gap-1.5">
-                                    ${daysOfWeek.map(d => `<label class="cursor-pointer"><input type="checkbox" name="study-block-days" value="${d.id}" class="peer sr-only" ${formDays.has(d.id) ? 'checked' : ''}><span class="flex items-center justify-center min-h-[38px] rounded-lg border border-slate-700 bg-slate-900 text-[10px] font-black text-slate-400 peer-checked:border-cyan-500 peer-checked:bg-cyan-950/60 peer-checked:text-cyan-200 transition-colors">${d.label.slice(0, 3)}</span></label>`).join('')}
-                                </div>
+                                <div id="study-block-days" role="group" tabindex="-1" aria-label="Dias da semana" aria-describedby="study-block-days-error" class="study-days grid grid-cols-4 sm:grid-cols-7 gap-1.5">
+                                    ${daysOfWeek.map(d => `<label class="cursor-pointer"><input type="checkbox" name="study-block-days" onchange="window.clearWorkFieldError(document.getElementById('study-block-days'))" value="${d.id}" class="peer sr-only" ${formDays.has(d.id) ? 'checked' : ''}><span class="flex items-center justify-center min-h-[38px] rounded-lg border border-slate-700 bg-slate-900 text-[10px] font-black text-slate-400 peer-checked:border-cyan-500 peer-checked:bg-cyan-950/60 peer-checked:text-cyan-200 transition-colors">${d.label.slice(0, 3)}</span></label>`).join('')}
+                                </div>${window.renderWorkFieldError('study-block-days')}
                                 <p class="text-[9px] text-slate-600 mt-1.5">Exemplo: para uma aula que se repete, marque Ter e Qui. O sistema criará um card em cada dia, ligados à mesma repetição.</p>
                             </div>
-                            <div class="col-span-2"><label for="study-block-track" class="text-[9px] font-black text-slate-500 uppercase tracking-widest block mb-1">Trilha</label><select id="study-block-track" onchange="window.setStudyPlanningTrack(this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none"><option value="" ${!planningTrackId ? 'selected' : ''} disabled>Escolha a trilha</option>${tracks.map(t => `<option value="${t.id}" ${String(t.id) === String(planningTrackId) ? 'selected' : ''}>${window.escapeHtml(t.name)}</option>`).join('')}</select></div>
-                            <div class="col-span-2"><label for="study-block-subject" id="study-block-subject-label" class="text-[9px] font-black text-slate-500 uppercase tracking-widest block mb-1">${planningTrack ? `Disciplina de ${window.escapeHtml(planningTrack.name)}` : 'Disciplina da trilha'}</label><select id="study-block-subject" ${planningTrackId ? '' : 'disabled'} class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none disabled:opacity-50 disabled:cursor-not-allowed">${planningTrackId ? window.renderStudySubjectOptions({ trackId: planningTrackId, selectedId: editingBlock?.subjectId || '', includeEmpty: true, emptyLabel: 'Sem disciplina vinculada' }) : '<option value="">Escolha primeiro uma trilha</option>'}</select><p id="study-block-subject-helper" class="text-[9px] text-slate-600 mt-1">${planningTrackId ? (planningSubjects.length ? `${planningSubjects.length} disciplina${planningSubjects.length === 1 ? '' : 's'} encontrada${planningSubjects.length === 1 ? '' : 's'} em ${window.escapeHtml(planningTrack.name)}.` : `Nenhuma disciplina está vinculada à trilha ${window.escapeHtml(planningTrack.name)}. Confira Conteúdo > Disciplinas.`) : 'Selecione uma trilha para carregar somente as disciplinas vinculadas a ela.'}</p></div>
+                            <div class="col-span-2"><label for="study-block-track" class="text-[9px] font-black text-slate-500 uppercase tracking-widest block mb-1">Trilha</label><select id="study-block-track" onchange="window.clearWorkFieldErrors('study-block-track','study-block-subject');window.setStudyPlanningTrack(this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none" aria-describedby="study-block-track-error"><option value="" ${!planningTrackId ? 'selected' : ''} disabled>Escolha a trilha</option>${tracks.map(t => `<option value="${t.id}" ${String(t.id) === String(planningTrackId) ? 'selected' : ''}>${window.escapeHtml(t.name)}</option>`).join('')}</select>${window.renderWorkFieldError('study-block-track')}</div>
+                            <div class="col-span-2"><label for="study-block-subject" id="study-block-subject-label" class="text-[9px] font-black text-slate-500 uppercase tracking-widest block mb-1">${planningTrack ? `Disciplina de ${window.escapeHtml(planningTrack.name)}` : 'Disciplina da trilha'}</label><select id="study-block-subject" ${planningTrackId ? '' : 'disabled'} class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none disabled:opacity-50 disabled:cursor-not-allowed" onchange="window.clearWorkFieldErrors('study-block-track','study-block-subject')" aria-describedby="study-block-subject-error">${planningTrackId ? window.renderStudySubjectOptions({ trackId: planningTrackId, selectedId: editingBlock?.subjectId || '', includeEmpty: true, emptyLabel: 'Sem disciplina vinculada' }) : '<option value="">Escolha primeiro uma trilha</option>'}</select>${window.renderWorkFieldError('study-block-subject')}<p id="study-block-subject-helper" class="text-[9px] text-slate-600 mt-1">${planningTrackId ? (planningSubjects.length ? `${planningSubjects.length} disciplina${planningSubjects.length === 1 ? '' : 's'} encontrada${planningSubjects.length === 1 ? '' : 's'} em ${window.escapeHtml(planningTrack.name)}.` : `Nenhuma disciplina está vinculada à trilha ${window.escapeHtml(planningTrack.name)}. Confira Conteúdo > Disciplinas.`) : 'Selecione uma trilha para carregar somente as disciplinas vinculadas a ela.'}</p></div>
                             <div class="study-field"><label for="study-block-type" class="study-field-label">Tipo de estudo</label><select id="study-block-type" class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none"><option value="teoria" ${formType === 'teoria' ? 'selected' : ''}>Teoria</option><option value="questoes" ${formType === 'questoes' ? 'selected' : ''}>Questões</option><option value="revisao" ${formType === 'revisao' ? 'selected' : ''}>Revisão</option><option value="flashcards" ${formType === 'flashcards' ? 'selected' : ''}>Flashcards</option><option value="listening" ${formType === 'listening' ? 'selected' : ''}>Listening</option><option value="conversacao" ${formType === 'conversacao' ? 'selected' : ''}>Conversação</option><option value="leitura" ${formType === 'leitura' ? 'selected' : ''}>Leitura</option><option value="simulado" ${formType === 'simulado' ? 'selected' : ''}>Simulado</option><option value="erros" ${formType === 'erros' ? 'selected' : ''}>Correção de erros</option><option value="carreira" ${formType === 'carreira' ? 'selected' : ''}>Carreira técnica</option></select></div>
-                            <div class="study-field"><label for="study-block-minutes" class="study-field-label">Duração (minutos)</label><input id="study-block-minutes" type="number" value="${editingBlock?.plannedMinutes || 30}" min="5" max="480" class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none"></div>
+                            <div class="study-field"><label for="study-block-minutes" class="study-field-label">Duração (minutos)</label><input id="study-block-minutes" type="number" value="${editingBlock?.plannedMinutes || 30}" min="5" max="480" class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none" oninput="window.clearWorkFieldError(this)" aria-describedby="study-block-minutes-error">${window.renderWorkFieldError('study-block-minutes')}</div>
                             <details data-work-section="plan-options" class="study-options col-span-2"><summary>Detalhes opcionais</summary><div class="grid grid-cols-2 gap-3 py-3"><div class="study-field"><label for="study-block-priority" class="study-field-label">Prioridade</label><select id="study-block-priority" class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none"><option value="alta" ${formPriority === 'alta' ? 'selected' : ''}>alta</option><option value="media" ${formPriority === 'media' ? 'selected' : ''}>média</option><option value="baixa" ${formPriority === 'baixa' ? 'selected' : ''}>baixa</option></select></div>
                             <div class="study-field"><label for="study-block-energy" class="study-field-label">Energia necessária</label><select id="study-block-energy" class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none"><option value="alta" ${formEnergy === 'alta' ? 'selected' : ''}>alta</option><option value="media" ${formEnergy === 'media' ? 'selected' : ''}>média</option><option value="baixa" ${formEnergy === 'baixa' ? 'selected' : ''}>baixa</option></select></div>
                             <div class="study-field col-span-2"><label for="study-block-notes" class="study-field-label">Observações</label><input id="study-block-notes" value="${window.escapeHtml(editingBlock?.notes || '')}" placeholder="Observação opcional" class="col-span-2 bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none"></div>
                             <div class="col-span-2 rounded-xl border border-cyan-900/40 bg-slate-900/70 p-3">
                                 <div class="flex items-start gap-2 mb-2"><i data-lucide="calendar-clock" class="w-4 h-4 text-cyan-300 mt-0.5"></i><div><label class="text-[9px] font-black text-cyan-300 uppercase tracking-widest block">Horário (opcional)</label><p class="text-[9px] text-slate-600 mt-0.5">Opcional. Sem horário, o estudo será exportado como evento de dia inteiro.</p></div></div>
                                 <div class="grid grid-cols-2 gap-2">
-                                    <div class="study-field"><label for="study-block-start-time" class="study-field-label">Início</label><input id="study-block-start-time" type="time" value="${formStartTime}" class="bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none"></div>
-                                    <div class="study-field"><label for="study-block-end-time" class="study-field-label">Fim</label><input id="study-block-end-time" type="time" value="${formEndTime}" class="bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none"></div>
+                                    <div class="study-field"><label for="study-block-start-time" class="study-field-label">Início</label><input id="study-block-start-time" type="time" value="${formStartTime}" class="bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none" oninput="window.clearWorkFieldErrors('study-block-start-time','study-block-end-time')" aria-describedby="study-block-start-time-error">${window.renderWorkFieldError('study-block-start-time')}</div>
+                                    <div class="study-field"><label for="study-block-end-time" class="study-field-label">Fim</label><input id="study-block-end-time" type="time" value="${formEndTime}" class="bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none" oninput="window.clearWorkFieldErrors('study-block-start-time','study-block-end-time')" aria-describedby="study-block-end-time-error">${window.renderWorkFieldError('study-block-end-time')}</div>
                                 </div>
                             </div></div></details>
                         </div>
@@ -7787,7 +7831,7 @@
                 const progressNow = new Date();
 
                 let confBeforeAvg = null, confAfterAvg = null;
-                const sessionsWithConf = sessions.filter(s => Number.isFinite(Number(s.confBefore)) && Number.isFinite(Number(s.confAfter)));
+                const sessionsWithConf = sessions.filter(s => [s.confBefore,s.confAfter].every(value => value != null && String(value).trim() !== '' && Number.isFinite(Number(value)) && Number(value) >= 0 && Number(value) <= 5));
                 if (sessionsWithConf.length > 0) {
                     confBeforeAvg = (sessionsWithConf.reduce((acc, s) => acc + Number(s.confBefore), 0) / sessionsWithConf.length).toFixed(1);
                     confAfterAvg = (sessionsWithConf.reduce((acc, s) => acc + Number(s.confAfter), 0) / sessionsWithConf.length).toFixed(1);
@@ -7810,10 +7854,10 @@
                 <div class="mb-5">
                     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-3">
                         <div><h3 class="text-sm font-black text-white uppercase tracking-widest flex items-center gap-2"><i data-lucide="chart-no-axes-combined" class="w-4 h-4 text-cyan-400"></i> Visão geral</h3><p class="text-[11px] text-slate-500 mt-1">Primeiro o essencial. Retenção por disciplina e histórico ficam recolhidos abaixo.</p></div>
-                        ${dueReviewsCount ? `<button type="button" onclick="window.setStudyTab('reviews')" class="inline-flex items-center gap-2 rounded-lg border border-red-900/60 bg-red-950/20 text-red-300 px-3 py-2 text-[10px] font-black uppercase tracking-widest"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>${dueReviewsCount} revisão${dueReviewsCount === 1 ? '' : 'ões'} para atenção</button>` : `<span class="inline-flex items-center gap-1.5 text-[10px] font-bold text-emerald-400"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Revisões em dia</span>`}
+                        ${dueReviewsCount ? `<button type="button" onclick="window.setStudyTab('reviews')" class="inline-flex items-center gap-2 rounded-lg border border-red-900/60 bg-red-950/20 text-red-300 px-3 py-2 text-[10px] font-black uppercase tracking-widest"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>${dueReviewsCount} ${dueReviewsCount === 1 ? 'revisão' : 'revisões'} para atenção</button>` : `<span class="inline-flex items-center gap-1.5 text-[10px] font-bold text-emerald-400"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Revisões em dia</span>`}
                     </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl"><div class="flex items-center gap-2 text-[9px] text-slate-500 uppercase font-black tracking-widest"><i data-lucide="clock" class="text-indigo-400 w-4 h-4"></i> Tempo estudado</div><div class="text-2xl font-black text-white mt-2">${(totalMinutes / 60).toFixed(1)}h</div><div class="text-[10px] text-slate-600 mt-1">${totalSessions} sessão${totalSessions === 1 ? '' : 'ões'}</div></div>
+                    <div class="study-progress-metrics grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl"><div class="flex items-center gap-2 text-[9px] text-slate-500 uppercase font-black tracking-widest"><i data-lucide="clock" class="text-indigo-400 w-4 h-4"></i> Tempo estudado</div><div class="text-2xl font-black text-white mt-2">${(totalMinutes / 60).toFixed(1)}h</div><div class="text-[10px] text-slate-600 mt-1">${totalSessions} ${totalSessions === 1 ? 'sessão' : 'sessões'}</div></div>
                         <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl"><div class="flex items-center gap-2 text-[9px] text-slate-500 uppercase font-black tracking-widest"><i data-lucide="target" class="text-cyan-400 w-4 h-4"></i> Questões</div><div class="text-2xl font-black text-white mt-2">${totalQ}</div><div class="text-[10px] text-slate-600 mt-1">${correctQ} acerto${correctQ === 1 ? '' : 's'}</div></div>
                         <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl"><div class="flex items-center gap-2 text-[9px] text-slate-500 uppercase font-black tracking-widest"><i data-lucide="percent" class="text-emerald-400 w-4 h-4"></i> Acerto global</div><div class="text-2xl font-black text-white mt-2">${globalRetention === null ? '—' : globalRetention + '%'}</div><div class="text-[10px] text-slate-600 mt-1">${totalQ ? 'sobre questões registradas' : 'sem questões registradas'}</div></div>
                         <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl"><div class="flex items-center gap-2 text-[9px] text-slate-500 uppercase font-black tracking-widest"><i data-lucide="brain" class="text-fuchsia-400 w-4 h-4"></i> Confiança</div><div class="text-2xl font-black text-white mt-2">${confBeforeAvg === null ? '—' : `${confBeforeAvg} <span class="text-slate-600 text-lg">→</span> ${confAfterAvg}`}</div><div class="text-[10px] text-slate-600 mt-1">antes → depois</div></div>
@@ -7917,7 +7961,7 @@
                         const xpText = s.xpAwarded ? `<span class="text-[9px] text-indigo-400 font-bold bg-indigo-950/50 px-1.5 py-0.5 rounded border border-indigo-900/50">+${s.xpAwarded} XP</span>` : '';
                         const sessionDate = new Date(s.date);
                         const dateLabel = Number.isNaN(sessionDate.getTime()) ? 'Data não registrada' : sessionDate.toLocaleDateString('pt-BR');
-                        html += `<div class="bg-slate-900/70 border border-slate-800 p-3 rounded-lg flex justify-between items-center group gap-3"><div class="flex flex-col min-w-0"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-[9px] uppercase font-bold text-slate-500">${dateLabel} | ${window.escapeHtml(typeLabel)} | ${Number(s.duration) || 0}m</span>${xpText}</div><span class="text-sm font-bold text-white flex items-center gap-1.5 min-w-0"><span class="w-2 h-2 rounded-full ${sub.color} shrink-0"></span><span class="truncate">${window.escapeHtml(sub.name)}</span>${s.topic ? `<span class="text-xs text-slate-400 font-normal truncate">— ${window.escapeHtml(s.topic)}</span>` : ''}</span></div><button onclick="window.deleteStudySession(${Number(s.id) || 0})" class="text-slate-600 hover:text-red-400 p-2 transition-all shrink-0" title="Excluir sessão"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`;
+                        html += `<div class="bg-slate-900/70 border border-slate-800 p-3 rounded-lg flex justify-between items-center group gap-3"><div class="flex flex-col min-w-0"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-[9px] uppercase font-bold text-slate-500">${dateLabel} | ${window.escapeHtml(typeLabel)} | ${Number(s.duration) || 0}m</span>${xpText}</div><span class="text-sm font-bold text-white flex items-center gap-1.5 min-w-0"><span class="w-2 h-2 rounded-full ${sub.color} shrink-0"></span><span class="truncate">${window.escapeHtml(sub.name)}</span>${s.topic ? `<span class="text-xs text-slate-400 font-normal truncate">— ${window.escapeHtml(s.topic)}</span>` : ''}</span></div><button onclick="window.deleteStudySession(${window.recoveryHandlerArgument(s.id)})" class="text-slate-600 hover:text-red-400 p-2 transition-all shrink-0" title="Excluir sessão"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`;
                     });
                 }
                 html += `</div></details>`;
@@ -7965,12 +8009,12 @@
                         <details data-work-section="subject-create" class="group rounded-2xl border border-slate-800 bg-slate-950/65 overflow-hidden">
                             <summary class="cursor-pointer list-none flex items-center justify-between gap-3 p-4 hover:bg-slate-900/60"><div class="flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4 text-emerald-400"></i><div><div class="text-xs font-black text-slate-200 uppercase tracking-widest">Nova disciplina</div><div class="text-[10px] text-slate-600 mt-0.5">Cadastre só quando precisar.</div></div></div><i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform"></i></summary>
                             <div class="border-t border-slate-800 p-4">
-                                <div class="space-y-3">
-                                    <div><label for="new-subject-name" class="text-[9px] font-black text-slate-500 uppercase tracking-widest block mb-1">Nome</label><input type="text" id="new-subject-name" placeholder="Ex: Direito Constitucional" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500"></div>
-                                    <div><label for="new-subject-track" class="text-[9px] font-black text-slate-500 uppercase tracking-widest block mb-1">Trilha</label><select id="new-subject-track" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-300 focus:outline-none focus:border-cyan-500"><option value="">Selecione a trilha...</option>${activeTracks.map(t => `<option value="${t.id}">${window.escapeHtml(t.name)}</option>`).join('')}</select></div>
+                                <form novalidate onsubmit="event.preventDefault();window.addSubject()" class="study-creation-form space-y-3">
+                                    <div><label for="new-subject-name" class="text-[9px] font-black text-slate-500 uppercase tracking-widest block mb-1">Nome</label><input type="text" id="new-subject-name" placeholder="Ex: Direito Constitucional" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500" oninput="window.clearWorkFieldErrors('new-subject-name','new-subject-track')" aria-describedby="new-subject-name-error">${window.renderWorkFieldError('new-subject-name')}</div>
+                                    <div><label for="new-subject-track" class="text-[9px] font-black text-slate-500 uppercase tracking-widest block mb-1">Trilha</label><select id="new-subject-track" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-300 focus:outline-none focus:border-cyan-500" onchange="window.clearWorkFieldErrors('new-subject-name','new-subject-track')" aria-describedby="new-subject-track-error"><option value="">Selecione a trilha...</option>${activeTracks.map(t => `<option value="${t.id}">${window.escapeHtml(t.name)}</option>`).join('')}</select>${window.renderWorkFieldError('new-subject-track')}</div>
                                     <div><label for="new-subject-color" class="text-[9px] font-black text-slate-500 uppercase tracking-widest block mb-1">Cor visual</label><select id="new-subject-color" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-300 focus:outline-none"><option value="bg-cyan-500">Ciano</option><option value="bg-indigo-500">Índigo</option><option value="bg-emerald-500">Esmeralda</option><option value="bg-rose-500">Rosa</option><option value="bg-yellow-500">Amarelo</option><option value="bg-fuchsia-500">Fúcsia</option></select></div>
-                                    <button onclick="window.addSubject()" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-black uppercase tracking-widest text-xs py-2.5 px-4 rounded-lg">Cadastrar disciplina</button>
-                                </div>
+                                    <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-black uppercase tracking-widest text-xs py-2.5 px-4 rounded-lg">Cadastrar disciplina</button>
+                                </form>
                             </div>
                         </details>
 
@@ -7981,13 +8025,13 @@
                                     ${activeTracks.length ? activeTracks.map(t => { const subjectCount = window.getStudySubjects(t.id).length; return `<div class="flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-lg p-3"><div class="flex items-center gap-2 min-w-0"><i data-lucide="${t.icon}" class="w-4 h-4 ${t.color}"></i><div class="min-w-0"><div class="text-sm font-bold text-white truncate">${window.escapeHtml(t.name)}</div><div class="text-[9px] text-slate-500">${subjectCount} disciplina${subjectCount === 1 ? '' : 's'} • meta ${t.weeklyGoalMinutes || 0} min</div></div></div><button type="button" onclick="window.deleteStudyTrack(${window.recoveryHandlerArgument(t.id)})" class="text-slate-400 hover:text-red-400 p-2" aria-label="Arquivar ${window.escapeHtml(t.name)}" title="Arquivar trilha"><i data-lucide="archive" class="w-4 h-4"></i></button></div>`; }).join('') : `<p class="text-xs text-slate-400">Nenhuma trilha ativa. Crie uma abaixo ou restaure uma arquivada.</p>`}
                                     ${archivedTracks.length ? `<details data-view-key="study-archived-tracks" class="rounded-lg border border-slate-800"><summary class="cursor-pointer px-3 py-2 text-xs text-slate-400">Trilhas arquivadas (${archivedTracks.length})</summary><div class="px-3 pb-3"><p class="text-xs text-slate-500 mb-2">Histórico preservado.</p>${archivedTracks.map(t => `<div class="flex flex-wrap items-center justify-between gap-3 py-3 border-t border-slate-800"><span class="min-w-0 flex-1 text-sm text-slate-300 break-words">${window.escapeHtml(t.name)}</span><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="window.restoreStudyTrack(${window.recoveryHandlerArgument(t.id)})" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs text-cyan-300 hover:bg-slate-800"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>Restaurar</button><button type="button" onclick="window.openStudyTrackDeletion(${window.recoveryHandlerArgument(t.id)})" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs text-rose-300 hover:bg-rose-950/40" aria-label="Excluir definitivamente ${window.escapeHtml(t.name)}"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i>Excluir</button></div></div>`).join('')}</div></details>` : ''}
                                 </div>
-                                <div class="grid grid-cols-2 gap-2">
-                                    <div class="study-field"><label for="study-track-name" class="study-field-label">Nome da trilha</label><input id="study-track-name" placeholder="Nova trilha" class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none"></div>
-                                    <div class="study-field"><label for="study-track-goal" class="study-field-label">Meta semanal (minutos)</label><input id="study-track-goal" type="number" placeholder="Meta min/sem" value="60" class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none"></div>
-                                    <details data-work-section="track-options" class="study-options col-span-2"><summary>Personalizar aparência (opcional)</summary><div class="grid grid-cols-2 gap-3 py-3"><div class="study-field"><label for="study-track-icon" class="study-field-label">Ícone</label><select id="study-track-icon" class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none"><option value="book-open">Livro</option><option value="languages">Idiomas</option><option value="scale">Concurso/Direito</option><option value="shield-check">Carreira/GRC</option><option value="brain">Cognição</option></select></div>
+                                <form novalidate onsubmit="event.preventDefault();window.addStudyTrack()" class="study-creation-form"><div class="study-creation-grid grid grid-cols-2 gap-2">
+                                    <div class="study-field"><label for="study-track-name" class="study-field-label">Nome da trilha</label><input id="study-track-name" aria-describedby="study-track-name-error" oninput="window.clearWorkFieldError(this)" placeholder="Nova trilha" class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none">${window.renderWorkFieldError('study-track-name')}</div>
+                                    <div class="study-field"><label for="study-track-goal" class="study-field-label">Meta semanal (minutos)</label><input id="study-track-goal" type="number" min="0" max="3000" step="1" aria-describedby="study-track-goal-error study-track-goal-help" oninput="window.clearWorkFieldError(this)" placeholder="Meta min/sem" value="60" class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none"><p id="study-track-goal-help" class="text-sm text-slate-400 mt-1">Use 0 para ficar sem meta.</p>${window.renderWorkFieldError('study-track-goal')}</div>
+                                    <details data-work-section="track-options" class="study-options col-span-2"><summary>Personalizar aparência (opcional)</summary><div class="study-creation-grid grid grid-cols-2 gap-3 py-3"><div class="study-field"><label for="study-track-icon" class="study-field-label">Ícone</label><select id="study-track-icon" class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none"><option value="book-open">Livro</option><option value="languages">Idiomas</option><option value="scale">Concurso/Direito</option><option value="shield-check">Carreira/GRC</option><option value="brain">Cognição</option></select></div>
                                     <div class="study-field"><label for="study-track-color" class="study-field-label">Cor da trilha</label><select id="study-track-color" class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none"><option value="text-cyan-400">Ciano</option><option value="text-blue-400">Azul</option><option value="text-purple-400">Roxo</option><option value="text-emerald-400">Verde</option><option value="text-yellow-400">Amarelo</option></select></div></div></details>
                                 </div>
-                                <button onclick="window.addStudyTrack()" class="mt-3 w-full bg-cyan-800 hover:bg-cyan-700 text-white text-xs font-black uppercase tracking-widest rounded-lg py-2.5">Criar trilha</button>
+                                <button type="submit" class="mt-3 w-full bg-cyan-800 hover:bg-cyan-700 text-white text-xs font-black uppercase tracking-widest rounded-lg py-2.5">Criar trilha</button></form>
                             </div>
                         </details>
                     </div>`;
@@ -8029,13 +8073,13 @@
             else if (uiState.studyTab === 'log') {
                 if (state.studyData.subjects.length === 0) return `<div class="text-center p-8 text-slate-400">Adicione disciplinas em Conteúdo > Disciplinas.</div>`;
                 let html = `
-                <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 sm:p-6 max-w-2xl mx-auto space-y-5">
+                <form novalidate onsubmit="event.preventDefault();window.logStudySession()" class="study-session-form bg-slate-950 border border-slate-800 rounded-xl p-5 sm:p-6 max-w-2xl mx-auto space-y-5"><p class="text-sm text-slate-400">* Preenchimento obrigatório. Tópico, questões e contexto podem ficar com os valores sugeridos.</p>
                     <div>
-                        <label for="session-subject" class="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-2">Disciplina</label>
-                        <select id="session-subject" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-cyan-500">
+                        <label for="session-subject" class="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-2">Disciplina *</label>
+                        <select id="session-subject" aria-describedby="session-subject-error" onchange="window.clearWorkFieldError(this)" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-cyan-500">
                             <option value="" disabled selected>Selecione...</option>
                             ${window.renderStudySubjectOptions({ includeEmpty: false })}
-                        </select>
+                        </select>${window.renderWorkFieldError('session-subject')}
                     </div>
                     <div>
                         <label for="session-topic" class="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-2">Tópico</label>
@@ -8049,14 +8093,14 @@
                             </select>
                         </div>
                         <div>
-                            <label for="session-duration" class="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-2">Duração (min)</label>
-                            <input type="number" id="session-duration" value="60" min="5" step="5" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-cyan-500">
+                            <label for="session-duration" class="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-2">Duração (min) *</label>
+                            <input type="number" id="session-duration" aria-describedby="session-duration-error" oninput="window.clearWorkFieldError(this)" required value="60" min="5" step="5" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-cyan-500">${window.renderWorkFieldError('session-duration')}
                         </div>
                     </div>
                     <details data-work-section="context" class="rounded-xl border border-slate-800 p-4"><summary class="text-sm text-slate-400 cursor-pointer">Contexto da sessão · opcional</summary><div class="space-y-4 mt-4">
                     <div class="grid grid-cols-2 gap-4">
-                        <div><label for="session-conf-before" class="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-2">Confiança ANTES (0-5)</label><input type="number" id="session-conf-before" value="2" min="0" max="5" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white"></div>
-                        <div><label for="session-conf-after" class="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-2">Confiança DEPOIS (0-5)</label><input type="number" id="session-conf-after" value="4" min="0" max="5" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white"></div>
+                        <div><label for="session-conf-before" class="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-2">Confiança ANTES (0-5)</label><input type="number" id="session-conf-before" aria-describedby="session-conf-before-error" oninput="window.clearWorkFieldError(this)" value="2" min="0" max="5" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white">${window.renderWorkFieldError('session-conf-before')}</div>
+                        <div><label for="session-conf-after" class="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-2">Confiança DEPOIS (0-5)</label><input type="number" id="session-conf-after" aria-describedby="session-conf-after-error" oninput="window.clearWorkFieldError(this)" value="4" min="0" max="5" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white">${window.renderWorkFieldError('session-conf-after')}</div>
                     </div>
                     <div>
                         <label class="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-2">Barreiras de Foco (Opcional)</label>
@@ -8069,12 +8113,12 @@
                         <summary class="text-sm text-slate-400 cursor-pointer">Questões · opcional</summary><div class="mt-4">
 
                         <div class="grid grid-cols-2 gap-4">
-                            <div><label for="session-q-total" class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Total</label><input type="number" id="session-q-total" value="0" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white"></div>
-                            <div><label for="session-q-correct" class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Acertos</label><input type="number" id="session-q-correct" value="0" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white"></div>
+                            <div><label for="session-q-total" class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Total</label><input type="number" id="session-q-total" aria-describedby="session-q-total-error" oninput="window.clearWorkFieldErrors('session-q-total','session-q-correct')" value="0" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white">${window.renderWorkFieldError('session-q-total')}</div>
+                            <div><label for="session-q-correct" class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Acertos</label><input type="number" id="session-q-correct" aria-describedby="session-q-correct-error" oninput="window.clearWorkFieldErrors('session-q-total','session-q-correct')" value="0" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white">${window.renderWorkFieldError('session-q-correct')}</div>
                         </div>
                     </div></details>
-                    <button type="button" onclick="window.logStudySession()" class="w-full bg-cyan-700 hover:bg-cyan-600 text-white font-medium py-3 rounded-xl mt-4 transition-all">Registrar sessão</button>
-                </div>`;
+                    <button type="submit" class="w-full bg-cyan-700 hover:bg-cyan-600 text-white font-medium py-3 rounded-xl mt-4 transition-all">Registrar sessão</button>
+                </form>`;
                 return html;
             }
             else if (uiState.studyTab === 'reviews') {
@@ -8135,7 +8179,7 @@
                 let html = `
                 <div class="mb-6">
                     <h3 class="text-sm font-bold text-slate-300 mb-3 flex items-center gap-2"><i data-lucide="bar-chart-2" class="text-cyan-400 w-4 h-4"></i> Radar de Revisões</h3>
-                    <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2 mb-3">
+                    <div class="study-review-metrics grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2 mb-3">
                         <div class="bg-cyan-950/40 border border-cyan-900/50 p-2 rounded-lg text-center flex flex-col items-center justify-center">
                             <span class="text-lg font-black text-cyan-400">${countPending}</span>
                             <span class="text-[9px] text-slate-400 uppercase font-bold tracking-widest mt-0.5">Pendentes</span>
@@ -8171,18 +8215,17 @@
                     </div>
                 </div>`;
 
-                const now = new Date();
-                const visibleReviews = state.studyData.reviews.filter(r => state.studyData.subjects.some(s => s.id === r.subjectId));
+                const visibleReviews = state.studyData.reviews;
 
-                const pending = visibleReviews.filter(r => r.status === 'pending').sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate));
+                const pending = visibleReviews.filter(r => (r.status || 'pending') === 'pending').sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate));
                 const completed = visibleReviews.filter(r => r.status === 'completed').sort((a, b) => new Date(b.completedAt || b.dueDate) - new Date(a.completedAt || a.dueDate)).slice(0, 5);
                 const archived = visibleReviews.filter(r => r.status === 'archived').sort((a, b) => new Date(b.archivedAt || b.completedAt || b.dueDate) - new Date(a.archivedAt || a.completedAt || a.dueDate)).slice(0, 10);
 
-                const dueToday = pending.filter(r => new Date(r.dueDate) <= now);
-                const upcoming = pending.filter(r => new Date(r.dueDate) > now).slice(0, 10);
+                const dueToday = pending.filter(r => new Date(r.dueDate).setHours(0,0,0,0) <= today.getTime());
+                const upcoming = pending.filter(r => new Date(r.dueDate).setHours(0,0,0,0) > today.getTime()).slice(0, 10);
 
                 const renderReviewCard = (r) => {
-                    const sub = state.studyData.subjects.find(s => s.id === r.subjectId) || { name: 'Deletada', color: 'bg-slate-500' };
+                    const sub = state.studyData.subjects.find(s => String(s.id) === String(r.subjectId)) || { name: 'Disciplina removida', color: 'bg-slate-500' };
                     const phase = r.phase || 'initial';
                     const phaseLabel = phase === 'maintenance' ? 'Manutenção' : 'Inicial';
                     const phaseColor = phase === 'maintenance' ? 'bg-emerald-950 text-emerald-400 border-emerald-900/50' : 'bg-cyan-950 text-cyan-400 border-cyan-900/50';
@@ -8221,31 +8264,31 @@
                     const archivedAtText = r.archivedAt ? new Date(r.archivedAt).toLocaleDateString('pt-BR') : null;
 
                     return `
-                    <div class="bg-slate-950 border border-slate-800 p-3 rounded-xl flex justify-between items-center group hover:border-slate-700 transition-colors">
+                    <div data-study-review-id="${window.escapeHtml(String(r.id))}" class="study-review-card bg-slate-950 border border-slate-800 p-3 rounded-xl flex justify-between items-center gap-3 group hover:border-slate-700 transition-colors">
                         <div class="flex-1 min-w-0 pr-3">
                             <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
                                 <span class="text-[9px] uppercase font-bold px-1.5 py-0.5 rounded border ${phaseColor}">${phaseLabel}</span>
-                                <span class="text-[9px] uppercase font-bold bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded border border-slate-700">${stepLabel}</span>
+                                <span class="text-[9px] uppercase font-bold bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded border border-slate-700">${window.escapeHtml(stepLabel)}</span>
                                 <span class="text-[9px] uppercase font-bold px-1.5 py-0.5 rounded border ${statusColor}">${statusLabel}</span>
                             </div>
                             <div class="font-bold text-sm text-white flex items-center gap-1.5 truncate">
-                                <div class="w-2 h-2 rounded-full ${sub.color} shrink-0"></div> <span class="truncate">${sub.name}</span>
+                                <div class="w-2 h-2 rounded-full ${sub.color} shrink-0"></div> <span class="truncate">${window.escapeHtml(sub.name)}</span>
                             </div>
-                            <div class="text-xs text-slate-400 truncate mt-0.5">${r.topic || 'Revisão Geral'}</div>
+                            <div class="text-xs text-slate-400 truncate mt-0.5">${window.escapeHtml(r.topic || 'Revisão Geral')}</div>
                             <div class="flex items-center gap-2 mt-1.5 flex-wrap">
                                 <span class="text-[10px] text-slate-500 flex items-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i>${dueDateObj.toLocaleDateString('pt-BR')}</span>
-                                ${diffText ? `<span class="text-[10px] text-slate-500 border-l border-slate-800 pl-2">Última: ${diffText}</span>` : ''}
+                                ${diffText ? `<span class="text-[10px] text-slate-500 border-l border-slate-800 pl-2">Última: ${window.escapeHtml(diffText)}</span>` : ''}
                                 ${(isCompleted || isArchived) && completedAtText ? `<span class="text-[10px] text-emerald-600/80 border-l border-slate-800 pl-2">Feita: ${completedAtText}</span>` : ''}
                                 ${isArchived && archivedAtText ? `<span class="text-[10px] text-slate-500 border-l border-slate-800 pl-2">Arq: ${archivedAtText}</span>` : ''}
                             </div>
                         </div>
                         ${!isCompleted && !isArchived ? `
-                        <button onclick="window.showReviewPrompt(${r.id})" class="bg-emerald-900/30 hover:bg-emerald-600 text-emerald-500 hover:text-white p-2.5 rounded-lg transition-all shrink-0" title="Concluir Revisão">
+                        <button onclick="window.showReviewPrompt(${window.recoveryHandlerArgument(r.id)})" class="bg-emerald-900/30 hover:bg-emerald-600 text-emerald-500 hover:text-white p-2.5 rounded-lg transition-all shrink-0" title="Concluir Revisão">
                             <i data-lucide="check-circle-2" class="w-5 h-5"></i>
                         </button>
                         ` : ''}
                         ${isCompleted ? `
-                        <button onclick="window.archiveReview(${r.id})" class="bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white p-2.5 rounded-lg transition-all shrink-0" title="Arquivar Revisão">
+                        <button onclick="window.archiveReview(${window.recoveryHandlerArgument(r.id)})" class="bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white p-2.5 rounded-lg transition-all shrink-0" title="Arquivar Revisão">
                             <i data-lucide="archive" class="w-4 h-4"></i>
                         </button>
                         ` : ''}
@@ -8274,13 +8317,13 @@
                 html += `</div>`;
 
                 if (completed.length > 0) {
-                    html += `<h4 class="text-xs font-bold text-emerald-500 uppercase tracking-widest mb-3 flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4"></i> Últimas Concluídas</h4><div class="space-y-3 opacity-70 hover:opacity-100 transition-opacity">`;
+                    html += `<h4 class="text-xs font-bold text-emerald-500 uppercase tracking-widest mb-3 flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4"></i> Últimas Concluídas</h4><div class="space-y-3">`;
                     completed.forEach(r => html += renderReviewCard(r));
                     html += `</div>`;
                 }
 
                 if (archived.length > 0) {
-                    html += `<h4 class="text-xs font-bold text-slate-500 uppercase tracking-widest mt-6 mb-3 flex items-center gap-2"><i data-lucide="archive" class="w-4 h-4"></i> Revisões Arquivadas</h4><div class="space-y-3 opacity-50 hover:opacity-100 transition-opacity grayscale hover:grayscale-0">`;
+                    html += `<h4 class="text-xs font-bold text-slate-500 uppercase tracking-widest mt-6 mb-3 flex items-center gap-2"><i data-lucide="archive" class="w-4 h-4"></i> Revisões Arquivadas</h4><div class="space-y-3">`;
                     archived.forEach(r => html += renderReviewCard(r));
                     html += `</div>`;
                 }
@@ -8294,20 +8337,22 @@
                 let html = `
                 <div class="space-y-5">
                     <section class="rounded-2xl border border-slate-800 bg-slate-950/75 p-4 sm:p-5">
-                        <div class="flex items-center justify-between gap-4"><div><div class="flex items-center gap-2"><i data-lucide="microscope" class="w-5 h-5 text-fuchsia-400"></i><h3 class="text-sm font-black text-white uppercase tracking-widest">Caderno de erros</h3></div><p class="text-xs text-slate-500 mt-1">Registre o que precisa ser corrigido e mantenha à vista somente o que continua em aberto.</p></div><div class="grid grid-cols-2 gap-2 shrink-0"><div class="rounded-xl border border-fuchsia-900/50 bg-fuchsia-950/20 px-3 py-2 text-center"><div class="text-lg font-black text-fuchsia-300">${openErrors.length}</div><div class="text-[8px] text-slate-600 uppercase tracking-widest font-black">abertos</div></div><div class="rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2 text-center"><div class="text-lg font-black text-slate-300">${subjectsWithErrors}</div><div class="text-[8px] text-slate-600 uppercase tracking-widest font-black">disciplinas</div></div></div></div>
+                        <div class="study-error-summary flex flex-wrap items-center justify-between gap-4"><div><div class="flex items-center gap-2"><i data-lucide="microscope" class="w-5 h-5 text-fuchsia-400"></i><h3 class="text-sm font-black text-white uppercase tracking-widest">Caderno de erros</h3></div><p class="text-xs text-slate-500 mt-1">Registre o que precisa ser corrigido e mantenha à vista somente o que continua em aberto.</p></div><div class="grid grid-cols-2 gap-2 shrink-0"><div class="rounded-xl border border-fuchsia-900/50 bg-fuchsia-950/20 px-3 py-2 text-center"><div class="text-lg font-black text-fuchsia-300">${openErrors.length}</div><div class="text-[8px] text-slate-600 uppercase tracking-widest font-black">abertos</div></div><div class="rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2 text-center"><div class="text-lg font-black text-slate-300">${subjectsWithErrors}</div><div class="text-[8px] text-slate-600 uppercase tracking-widest font-black">disciplinas</div></div></div></div>
                     </section>
 
-                    <details class="group rounded-2xl border border-slate-800 bg-slate-950/65 overflow-hidden">
+                    <details data-work-section="error-create" class="group rounded-2xl border border-slate-800 bg-slate-950/65 overflow-hidden">
                         <summary class="cursor-pointer list-none flex items-center justify-between gap-3 p-4 hover:bg-slate-900/60"><div class="flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4 text-fuchsia-400"></i><div><div class="text-xs font-black text-slate-200 uppercase tracking-widest">Registrar novo erro</div><div class="text-[10px] text-slate-600 mt-0.5">Abra apenas quando precisar capturar uma vulnerabilidade de estudo.</div></div></div><i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform"></i></summary>
                         <div class="border-t border-slate-800 p-4">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-                                <select id="error-subject" class="bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none"><option value="">Disciplina...</option>${window.renderStudySubjectOptions({ includeEmpty: false })}</select>
-                                <input type="text" id="error-topic" placeholder="Tópico (ex: Crase)" class="bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none">
-                                <input type="text" id="error-source" placeholder="Fonte (ex: QConcursos #123)" class="bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none">
-                                <select id="error-reason" class="bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none"><option value="Não sabia">Não sabia o conteúdo</option><option value="Confundi">Confundi conceito</option><option value="Falta de atenção">Falta de atenção</option><option value="Esqueci">Esqueci detalhe</option></select>
+                            <form novalidate onsubmit="event.preventDefault();window.logError()" class="study-creation-form study-error-form">
+                            <div class="study-creation-grid grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                                <div><label for="error-subject">Disciplina</label><select id="error-subject" aria-describedby="error-subject-error" onchange="window.clearWorkFieldError(this)" class="bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-sm text-white"><option value="">Selecione uma disciplina</option>${window.renderStudySubjectOptions({ includeEmpty: false })}</select>${window.renderWorkFieldError('error-subject')}</div>
+                                <div><label for="error-topic">Tópico que precisa de correção</label><input type="text" id="error-topic" aria-describedby="error-topic-error" oninput="window.clearWorkFieldError(this)" placeholder="Ex.: Crase" class="bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-sm text-white">${window.renderWorkFieldError('error-topic')}</div>
+                                <div><label for="error-source">Fonte (opcional)</label><input type="text" id="error-source" placeholder="Ex.: Banco de questões #123" class="bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-sm text-white"></div>
+                                <div><label for="error-reason">Motivo do erro</label><select id="error-reason" class="bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-sm text-white"><option value="Não sabia">Não sabia o conteúdo</option><option value="Confundi">Confundi conceito</option><option value="Falta de atenção">Falta de atenção</option><option value="Esqueci">Esqueci detalhe</option></select></div>
                             </div>
-                            <textarea id="error-notes" placeholder="Anotação de correção rápida..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white mb-3 h-20 focus:outline-none"></textarea>
-                            <button onclick="window.logError()" class="w-full bg-fuchsia-900/50 hover:bg-fuchsia-800 text-fuchsia-300 font-bold py-2.5 rounded-lg border border-fuchsia-700/50 transition-all text-xs">Registrar erro (+10 XP)</button>
+                            <label for="error-notes">Anotação de correção (opcional)</label><textarea id="error-notes" placeholder="O que você aprendeu ao corrigir?" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-sm text-white mb-3 h-20"></textarea>
+                            <button type="submit" class="w-full bg-fuchsia-900/50 hover:bg-fuchsia-800 text-fuchsia-300 font-bold py-2.5 rounded-lg border border-fuchsia-700/50 transition-all text-xs">Registrar erro (+10 XP)</button>
+                            </form>
                         </div>
                     </details>
 
@@ -8317,7 +8362,7 @@
                 if(openErrors.length === 0) html += `<div class="text-center p-7 text-slate-500 border border-dashed border-slate-800 rounded-xl"><i data-lucide="check-circle-2" class="w-7 h-7 mx-auto mb-2 text-emerald-700"></i><p class="text-sm font-bold text-slate-400">Nenhum erro aberto.</p></div>`;
                 openErrors.forEach(e => {
                     const sub = state.studyData.subjects.find(s => String(s.id) === String(e.subjectId)) || {name: 'Deletada', color: 'bg-slate-500'};
-                    html += `<div class="bg-slate-950 border border-slate-800 p-4 rounded-xl"><div class="flex items-start justify-between gap-3"><div class="min-w-0"><div class="flex flex-wrap items-center gap-2 mb-2"><span class="inline-flex items-center gap-1 text-[9px] uppercase font-black text-slate-400"><span class="w-2 h-2 rounded-full ${sub.color}"></span>${window.escapeHtml(sub.name)}</span><span class="text-[9px] uppercase font-bold bg-red-950/40 text-red-400 px-1.5 py-0.5 rounded border border-red-900/40">${window.escapeHtml(e.errorReason || '')}</span><span class="text-[9px] text-slate-600">${new Date(e.date).toLocaleDateString('pt-BR')}</span></div><h4 class="font-black text-white text-sm">${window.escapeHtml(e.topic || 'Erro sem tópico')}</h4>${e.questionSource ? `<p class="text-[10px] text-slate-600 mt-1">Fonte: ${window.escapeHtml(e.questionSource)}</p>` : ''}${e.notes ? `<p class="text-xs text-slate-400 mt-2 leading-relaxed">${window.escapeHtml(e.notes)}</p>` : ''}</div><button onclick="window.resolveError(${e.id})" class="shrink-0 bg-emerald-950/30 hover:bg-emerald-900/50 border border-emerald-900/50 text-emerald-400 px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest">Resolvido</button></div><div class="mt-3 pt-3 border-t border-slate-900 flex justify-end"><button onclick="window.deleteError(${e.id})" class="text-[9px] uppercase tracking-widest font-black text-slate-700 hover:text-red-400">Excluir registro</button></div></div>`;
+                    html += `<div data-study-error-id="${window.escapeHtml(String(e.id))}" class="study-error-card bg-slate-950 border border-slate-800 p-4 rounded-xl"><div class="study-error-card-header flex flex-wrap items-start justify-between gap-3"><div class="min-w-0"><div class="flex flex-wrap items-center gap-2 mb-2"><span class="inline-flex items-center gap-1 text-[9px] uppercase font-black text-slate-400"><span class="w-2 h-2 rounded-full ${sub.color}"></span>${window.escapeHtml(sub.name)}</span><span class="text-[9px] uppercase font-bold bg-red-950/40 text-red-400 px-1.5 py-0.5 rounded border border-red-900/40">${window.escapeHtml(e.errorReason || '')}</span><span class="text-[9px] text-slate-600">${new Date(e.date).toLocaleDateString('pt-BR')}</span></div><h4 class="font-black text-white text-sm">${window.escapeHtml(e.topic || 'Erro sem tópico')}</h4>${e.questionSource ? `<p class="text-[10px] text-slate-600 mt-1">Fonte: ${window.escapeHtml(e.questionSource)}</p>` : ''}${e.notes ? `<p class="text-xs text-slate-400 mt-2 leading-relaxed">${window.escapeHtml(e.notes)}</p>` : ''}</div><button onclick="window.resolveError(${window.recoveryHandlerArgument(e.id)})" class="shrink-0 bg-emerald-950/30 hover:bg-emerald-900/50 border border-emerald-900/50 text-emerald-400 px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest">Marcar resolvido</button></div><div class="mt-3 pt-3 border-t border-slate-900 flex justify-end"><button onclick="window.deleteError(${window.recoveryHandlerArgument(e.id)})" class="text-[9px] uppercase tracking-widest font-black text-slate-700 hover:text-red-400">Excluir registro</button></div></div>`;
                 });
                 return html + `</div></section></div>`;
             }
@@ -8344,7 +8389,7 @@
                     });
                 }
                 html += `</div>
-                    <details ${state.studyData.cycles.length === 0 ? 'open' : ''} class="group rounded-2xl border border-slate-800 bg-slate-950/65 overflow-hidden"><summary class="cursor-pointer list-none flex items-center justify-between gap-3 p-4 hover:bg-slate-900/60"><div class="flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4 text-cyan-300"></i><div><div class="text-xs font-black text-slate-200 uppercase tracking-widest">Criar novo ciclo</div><div class="text-[10px] text-slate-600 mt-0.5">A criação fica recolhida quando já existe um ciclo.</div></div></div><i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform"></i></summary><div class="border-t border-slate-800 p-4"><div class="space-y-3"><input type="text" id="cycle-name" placeholder="Nome do ciclo" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white"><select id="cycle-subs" multiple class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white h-24">${window.renderStudySubjectOptions({ includeEmpty: false })}</select><input type="number" id="cycle-hours" placeholder="Meta semanal (horas)" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white"><button onclick="window.createStudyCycle()" class="w-full bg-cyan-900/50 hover:bg-cyan-800 text-cyan-300 font-bold py-2.5 rounded-lg border border-cyan-700/50 text-xs">Ativar novo ciclo</button></div></div></details>
+                    <details ${state.studyData.cycles.length === 0 ? 'open' : ''} class="group rounded-2xl border border-slate-800 bg-slate-950/65 overflow-hidden"><summary class="cursor-pointer list-none flex items-center justify-between gap-3 p-4 hover:bg-slate-900/60"><div class="flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4 text-cyan-300"></i><div><div class="text-xs font-black text-slate-200 uppercase tracking-widest">Criar novo ciclo</div><div class="text-[10px] text-slate-600 mt-0.5">A criação fica recolhida quando já existe um ciclo.</div></div></div><i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform"></i></summary><div class="border-t border-slate-800 p-4"><form novalidate onsubmit="event.preventDefault();window.createStudyCycle()" class="study-creation-form space-y-3"><div><label for="cycle-name">Nome do ciclo</label><input type="text" id="cycle-name" aria-describedby="cycle-name-error" oninput="window.clearWorkFieldError(this)" placeholder="Nome do ciclo" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-sm text-white">${window.renderWorkFieldError('cycle-name')}</div><div><label for="cycle-subs">Disciplinas do ciclo</label><p class="text-sm text-slate-400">Selecione uma ou mais disciplinas.</p><select id="cycle-subs" aria-describedby="cycle-subs-error" onchange="window.clearWorkFieldError(this)" multiple class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-sm text-white h-24">${window.renderStudySubjectOptions({ includeEmpty: false })}</select>${window.renderWorkFieldError('cycle-subs')}</div><div><label for="cycle-hours">Meta semanal (horas, opcional)</label><input type="number" id="cycle-hours" aria-describedby="cycle-hours-error" oninput="window.clearWorkFieldError(this)" min="0" step="any" inputmode="decimal" placeholder="Sem meta: deixe em branco" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-sm text-white">${window.renderWorkFieldError('cycle-hours')}</div><button type="submit" class="w-full bg-cyan-900/50 hover:bg-cyan-800 text-cyan-300 font-medium py-2.5 rounded-lg border border-cyan-700/50 text-sm">Ativar novo ciclo</button></form></div></details>
                 </div>`;
                 return html;
             }
@@ -8354,8 +8399,9 @@
         // --- SAÚDE/CORPO ---
         window.renderHealthForm = function(tab) {
             const field='w-full mt-1.5 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-rose-400';
-            const input=(id,label,attrs='')=>`<label class="block text-sm text-slate-300">${label}<input id="${id}" ${attrs} class="${field}"></label>`;
-            const select=(id,label,options,empty=false)=>`<label class="block text-sm text-slate-300">${label}<select id="${id}" class="${field}">${empty?'<option value="">Não informar</option>':''}${options.map(item=>`<option>${item}</option>`).join('')}</select></label>`;
+            const clearError=tab==='metricas'?"window.clearWorkFieldErrors('metric-weight','metric-waist')":tab==='habitos'?"window.clearWorkFieldErrors('habit-sleep','habit-water','habit-mood','habit-fatigue')":"window.clearWorkFieldError(this)";
+            const input=(id,label,attrs='')=>`<div><label class="block text-sm text-slate-300">${label}<input id="${id}" ${attrs} ${id==='wo-duration'?'required':''} aria-describedby="${id}-error" oninput="${clearError}" class="${field}"></label>${window.renderWorkFieldError(id)}</div>`;
+            const select=(id,label,options,empty=false)=>`<div><label class="block text-sm text-slate-300">${label}<select id="${id}" aria-describedby="${id}-error" onchange="${clearError}" class="${field}">${empty?'<option value="">Não informar</option>':''}${options.map(item=>`<option>${item}</option>`).join('')}</select></label>${window.renderWorkFieldError(id)}</div>`;
             const configs={
                 treinos:{title:'Registrar treino',handler:'logWorkout',body:`<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${select('wo-type','Modalidade',Object.keys(WORKOUT_TYPES))}${select('wo-intensity','Intensidade',Object.keys(WORKOUT_INTENSITIES))}</div>${input('wo-duration','Duração (min) *','type="number" min="1" value="45"')}<details data-work-section="notes"><summary class="min-h-11 cursor-pointer py-2 text-sm text-slate-300">Anotações (opcional)</summary><div class="pt-2"><label class="block text-sm text-slate-300">Anotações <span class="text-xs text-slate-500">(opcional)</span><textarea id="wo-notes" rows="3" maxlength="2000" class="${field}"></textarea></label></div></details><p class="text-xs text-slate-500">XP e bateria seguem as regras do jogo. A bateria não é uma avaliação da sua condição física.</p>`},
                 metricas:{title:'Registrar medidas',handler:'logBodyMetric',body:`<p class="text-sm text-slate-400">Preencha as medidas que você acompanhou. As demais podem ficar em branco.</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${input('metric-weight','Peso (kg)','type="number" min="0.1" step="0.1" inputmode="decimal"')}${input('metric-waist','Cintura (cm)','type="number" min="0.1" step="0.1" inputmode="decimal"')}</div>`},

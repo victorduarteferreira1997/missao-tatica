@@ -32,7 +32,7 @@ assert.ok(!app.includes('window.renderDailyMissionBoard ='), 'As visões devem e
 assert.match(app, /import \{ installTaskForms \} from '\.\/ui\/task_forms\.v11\.js\?v=1\.9\.95'/);
 assert.match(app, /installTaskForms\(window, \{ document, daysOfWeek, getState: \(\) => state, getUiState: \(\) => uiState \}\)/);
 const installFormDialogs = target => installDialogModule(target, {});
-assert.match(app, /import \{ installFormDialogs \} from '\.\/ui\/form_dialogs\.v3\.js\?v=1\.9\.108'/);
+assert.match(app, /import \{ installFormDialogs \} from '\.\/ui\/form_dialogs\.v3\.js\?v=1\.9\.109'/);
 assert.match(app, /installFormDialogs\(window, document\)/);
 assert.ok(!app.includes('window.renderFormDialog ='), 'A estrutura deve existir apenas no módulo compartilhado.');
 
