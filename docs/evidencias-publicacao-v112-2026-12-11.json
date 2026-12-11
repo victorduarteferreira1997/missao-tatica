@@ -1,0 +1,475 @@
+{
+  "version": "v1.9.112",
+  "date": "2026-12-11",
+  "environment": "Isolated synthetic owner qa-release112-20261211; mocked Firebase/auth; CSP blocks external requests",
+  "layouts": [
+    {
+      "viewport": 390,
+      "text": 200,
+      "clipped": [],
+      "scroll": 388,
+      "tab": "dashboard",
+      "width": 388
+    },
+    {
+      "viewport": 1280,
+      "text": 100,
+      "clipped": [],
+      "scroll": 1022,
+      "tab": "dashboard",
+      "width": 1022
+    },
+    {
+      "viewport": 390,
+      "text": 100,
+      "clipped": [],
+      "scroll": 388,
+      "tab": "dashboard",
+      "width": 388
+    }
+  ],
+  "before": {
+    "studyData": {
+      "subjects": [
+        {
+          "id": 101,
+          "name": "Disciplina fictícia de QA",
+          "trackId": "carreira",
+          "color": "bg-cyan-500",
+          "createdAt": "2026-10-22T15:00:00.000Z"
+        }
+      ],
+      "sessions": [
+        {
+          "id": 201,
+          "subjectId": 101,
+          "duration": 30,
+          "qTotal": 10,
+          "qCorrect": 8,
+          "type": "leitura",
+          "topic": "Sessão fictícia sem confiança",
+          "date": "2026-10-22T10:00:00-03:00",
+          "confBefore": null,
+          "confAfter": null,
+          "xpAwarded": 20,
+          "xpCampaign": 1,
+          "energyDeltaApplied": -2,
+          "generatedReviewIds": [
+            "qa-today",
+            "qa-late",
+            "study-review-1792681200000-e0cd3e9361d74"
+          ],
+          "campaignId": 1
+        },
+        {
+          "id": 202,
+          "subjectId": 101,
+          "duration": 30,
+          "qTotal": 0,
+          "qCorrect": 0,
+          "type": "questoes",
+          "topic": "Sessão fictícia com confiança zero",
+          "date": "2026-10-21T10:00:00-03:00",
+          "confBefore": 0,
+          "confAfter": 2,
+          "xpAwarded": 20,
+          "xpCampaign": 1,
+          "energyDeltaApplied": -2,
+          "generatedReviewIds": [],
+          "campaignId": 1
+        }
+      ],
+      "reviews": [
+        {
+          "id": "qa-today",
+          "sourceSessionId": 201,
+          "subjectId": "101",
+          "topic": "Revisão de hoje às 23h59",
+          "dueDate": "2026-10-22T23:59:00-03:00",
+          "intervalDays": 30,
+          "cycleStep": 30,
+          "phase": "initial",
+          "status": "completed",
+          "xpAwarded": 35,
+          "campaignId": 1,
+          "completedAt": "2026-10-22T15:00:00.000Z",
+          "xpCampaign": 1,
+          "difficultyOrigin": "medium",
+          "nextReviewId": "study-review-1792681200000-e0cd3e9361d74"
+        },
+        {
+          "id": "qa-late",
+          "sourceSessionId": 201,
+          "subjectId": 101,
+          "topic": "Revisão atrasada fictícia",
+          "dueDate": "2026-10-21T10:00:00-03:00",
+          "intervalDays": 7,
+          "cycleStep": 7,
+          "phase": "initial",
+          "status": "pending",
+          "xpAwarded": 0,
+          "campaignId": 1
+        },
+        {
+          "id": "qa-future",
+          "sourceSessionId": 202,
+          "subjectId": 101,
+          "topic": "Revisão futura fictícia",
+          "dueDate": "2026-10-29T10:00:00-03:00",
+          "intervalDays": 7,
+          "cycleStep": 7,
+          "phase": "initial",
+          "status": "pending",
+          "xpAwarded": 0,
+          "campaignId": 1
+        },
+        {
+          "id": "qa-completed",
+          "sourceSessionId": 202,
+          "subjectId": 101,
+          "topic": "Revisão já concluída fictícia",
+          "dueDate": "2026-10-20T10:00:00-03:00",
+          "completedAt": "2026-10-20T10:00:00-03:00",
+          "intervalDays": 1,
+          "cycleStep": 1,
+          "status": "completed",
+          "xpAwarded": 20,
+          "xpCampaign": 1,
+          "campaignId": 1
+        },
+        {
+          "id": "qa-orphan",
+          "subjectId": "removed",
+          "topic": "Histórico de disciplina removida",
+          "dueDate": "2026-10-19T10:00:00-03:00",
+          "status": "archived",
+          "xpAwarded": 0,
+          "campaignId": 1
+        },
+        {
+          "id": "study-review-1792681200000-e0cd3e9361d74",
+          "sourceSessionId": 201,
+          "subjectId": "101",
+          "topic": "Revisão de hoje às 23h59",
+          "dueDate": "2026-11-21T15:00:00.000Z",
+          "intervalDays": 30,
+          "status": "pending",
+          "difficultyOrigin": "medium",
+          "phase": "initial",
+          "cycleStep": 30,
+          "xpAwarded": 0,
+          "campaignId": 1
+        }
+      ],
+      "errorLog": [],
+      "cycles": [
+        {
+          "id": 1792681200000,
+          "name": "Ciclo fictício da publicação",
+          "subjectIds": [
+            101
+          ],
+          "weeklyHoursGoal": 1.5,
+          "active": true
+        }
+      ],
+      "studyPlan": {
+        "tracks": [
+          {
+            "id": "ingles",
+            "name": "Inglês",
+            "icon": "languages",
+            "color": "text-blue-400",
+            "bg": "bg-blue-950/30",
+            "border": "border-blue-900/50",
+            "weeklyGoalMinutes": 180,
+            "priority": "alta",
+            "active": true,
+            "system": true
+          },
+          {
+            "id": "concurso",
+            "name": "Concurso",
+            "icon": "scale",
+            "color": "text-purple-400",
+            "bg": "bg-purple-950/30",
+            "border": "border-purple-900/50",
+            "weeklyGoalMinutes": 480,
+            "priority": "alta",
+            "active": true,
+            "system": true
+          },
+          {
+            "id": "carreira",
+            "name": "Carreira",
+            "icon": "shield-check",
+            "color": "text-emerald-400",
+            "bg": "bg-emerald-950/30",
+            "border": "border-emerald-900/50",
+            "weeklyGoalMinutes": 90,
+            "priority": "media",
+            "active": true,
+            "system": true
+          },
+          {
+            "id": "track-1792681200000-17a897610591",
+            "name": "Trilha fictícia da publicação",
+            "icon": "book-open",
+            "color": "text-cyan-400",
+            "bg": "bg-cyan-950/30",
+            "border": "border-cyan-900/50",
+            "weeklyGoalMinutes": 0,
+            "priority": "media",
+            "active": true,
+            "system": false,
+            "createdAt": "2026-10-22T15:00:00.000Z"
+          }
+        ],
+        "weeklyBlocks": [],
+        "removedDefaultTrackIds": []
+      }
+    },
+    "healthData": {
+      "workouts": [],
+      "bodyMetrics": [
+        {
+          "id": "health-1792681200000-da9fe4dd6a261",
+          "date": "2026-10-22T15:00:00.000Z",
+          "weight": 70.5,
+          "waist": null,
+          "campaignId": 1
+        }
+      ],
+      "habits": [],
+      "goals": []
+    },
+    "balances": {
+      "xp": 635,
+      "coins": 0,
+      "energy": 100,
+      "combo": 0
+    }
+  },
+  "after": {
+    "studyData": {
+      "subjects": [
+        {
+          "id": 101,
+          "name": "Disciplina fictícia de QA",
+          "trackId": "carreira",
+          "color": "bg-cyan-500",
+          "createdAt": "2026-10-22T15:00:00.000Z"
+        }
+      ],
+      "sessions": [
+        {
+          "id": 201,
+          "subjectId": 101,
+          "duration": 30,
+          "qTotal": 10,
+          "qCorrect": 8,
+          "type": "leitura",
+          "topic": "Sessão fictícia sem confiança",
+          "date": "2026-10-22T10:00:00-03:00",
+          "confBefore": null,
+          "confAfter": null,
+          "xpAwarded": 20,
+          "xpCampaign": 1,
+          "energyDeltaApplied": -2,
+          "generatedReviewIds": [
+            "qa-today",
+            "qa-late",
+            "study-review-1792681200000-e0cd3e9361d74"
+          ],
+          "campaignId": 1
+        },
+        {
+          "id": 202,
+          "subjectId": 101,
+          "duration": 30,
+          "qTotal": 0,
+          "qCorrect": 0,
+          "type": "questoes",
+          "topic": "Sessão fictícia com confiança zero",
+          "date": "2026-10-21T10:00:00-03:00",
+          "confBefore": 0,
+          "confAfter": 2,
+          "xpAwarded": 20,
+          "xpCampaign": 1,
+          "energyDeltaApplied": -2,
+          "generatedReviewIds": [],
+          "campaignId": 1
+        }
+      ],
+      "reviews": [
+        {
+          "id": "qa-today",
+          "sourceSessionId": 201,
+          "subjectId": "101",
+          "topic": "Revisão de hoje às 23h59",
+          "dueDate": "2026-10-22T23:59:00-03:00",
+          "intervalDays": 30,
+          "cycleStep": 30,
+          "phase": "initial",
+          "status": "completed",
+          "xpAwarded": 35,
+          "campaignId": 1,
+          "completedAt": "2026-10-22T15:00:00.000Z",
+          "xpCampaign": 1,
+          "difficultyOrigin": "medium",
+          "nextReviewId": "study-review-1792681200000-e0cd3e9361d74"
+        },
+        {
+          "id": "qa-late",
+          "sourceSessionId": 201,
+          "subjectId": 101,
+          "topic": "Revisão atrasada fictícia",
+          "dueDate": "2026-10-21T10:00:00-03:00",
+          "intervalDays": 7,
+          "cycleStep": 7,
+          "phase": "initial",
+          "status": "pending",
+          "xpAwarded": 0,
+          "campaignId": 1
+        },
+        {
+          "id": "qa-future",
+          "sourceSessionId": 202,
+          "subjectId": 101,
+          "topic": "Revisão futura fictícia",
+          "dueDate": "2026-10-29T10:00:00-03:00",
+          "intervalDays": 7,
+          "cycleStep": 7,
+          "phase": "initial",
+          "status": "pending",
+          "xpAwarded": 0,
+          "campaignId": 1
+        },
+        {
+          "id": "qa-completed",
+          "sourceSessionId": 202,
+          "subjectId": 101,
+          "topic": "Revisão já concluída fictícia",
+          "dueDate": "2026-10-20T10:00:00-03:00",
+          "completedAt": "2026-10-20T10:00:00-03:00",
+          "intervalDays": 1,
+          "cycleStep": 1,
+          "status": "completed",
+          "xpAwarded": 20,
+          "xpCampaign": 1,
+          "campaignId": 1
+        },
+        {
+          "id": "qa-orphan",
+          "subjectId": "removed",
+          "topic": "Histórico de disciplina removida",
+          "dueDate": "2026-10-19T10:00:00-03:00",
+          "status": "archived",
+          "xpAwarded": 0,
+          "campaignId": 1
+        },
+        {
+          "id": "study-review-1792681200000-e0cd3e9361d74",
+          "sourceSessionId": 201,
+          "subjectId": "101",
+          "topic": "Revisão de hoje às 23h59",
+          "dueDate": "2026-11-21T15:00:00.000Z",
+          "intervalDays": 30,
+          "status": "pending",
+          "difficultyOrigin": "medium",
+          "phase": "initial",
+          "cycleStep": 30,
+          "xpAwarded": 0,
+          "campaignId": 1
+        }
+      ],
+      "errorLog": [],
+      "cycles": [
+        {
+          "id": 1792681200000,
+          "name": "Ciclo fictício da publicação",
+          "subjectIds": [
+            101
+          ],
+          "weeklyHoursGoal": 1.5,
+          "active": true
+        }
+      ],
+      "studyPlan": {
+        "tracks": [
+          {
+            "id": "ingles",
+            "name": "Inglês",
+            "icon": "languages",
+            "color": "text-blue-400",
+            "bg": "bg-blue-950/30",
+            "border": "border-blue-900/50",
+            "weeklyGoalMinutes": 180,
+            "priority": "alta",
+            "active": true,
+            "system": true
+          },
+          {
+            "id": "concurso",
+            "name": "Concurso",
+            "icon": "scale",
+            "color": "text-purple-400",
+            "bg": "bg-purple-950/30",
+            "border": "border-purple-900/50",
+            "weeklyGoalMinutes": 480,
+            "priority": "alta",
+            "active": true,
+            "system": true
+          },
+          {
+            "id": "carreira",
+            "name": "Carreira",
+            "icon": "shield-check",
+            "color": "text-emerald-400",
+            "bg": "bg-emerald-950/30",
+            "border": "border-emerald-900/50",
+            "weeklyGoalMinutes": 90,
+            "priority": "media",
+            "active": true,
+            "system": true
+          },
+          {
+            "id": "track-1792681200000-17a897610591",
+            "name": "Trilha fictícia da publicação",
+            "icon": "book-open",
+            "color": "text-cyan-400",
+            "bg": "bg-cyan-950/30",
+            "border": "border-cyan-900/50",
+            "weeklyGoalMinutes": 0,
+            "priority": "media",
+            "active": true,
+            "system": false,
+            "createdAt": "2026-10-22T15:00:00.000Z"
+          }
+        ],
+        "weeklyBlocks": [],
+        "removedDefaultTrackIds": []
+      }
+    },
+    "healthData": {
+      "workouts": [],
+      "bodyMetrics": [
+        {
+          "id": "health-1792681200000-da9fe4dd6a261",
+          "date": "2026-10-22T15:00:00.000Z",
+          "weight": 70.5,
+          "waist": null,
+          "campaignId": 1
+        }
+      ],
+      "habits": [],
+      "goals": []
+    },
+    "balances": {
+      "xp": 635,
+      "coins": 0,
+      "energy": 100,
+      "combo": 0
+    }
+  }
+}

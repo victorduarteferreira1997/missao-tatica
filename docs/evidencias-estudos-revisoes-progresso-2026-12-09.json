@@ -1,0 +1,564 @@
+{
+  "version": "v1.9.112",
+  "environment": "Local QA fixture; synthetic owner; mocked Firebase/auth; external requests blocked",
+  "layouts": [
+    {
+      "view": "progresso",
+      "viewport": 1280,
+      "textPercent": 100,
+      "client": 1022,
+      "clipped": [],
+      "scroll": 1022
+    },
+    {
+      "view": "revisoes",
+      "viewport": 1280,
+      "textPercent": 100,
+      "client": 1022,
+      "clipped": [],
+      "scroll": 1022
+    },
+    {
+      "view": "dificuldade",
+      "viewport": 1280,
+      "textPercent": 100,
+      "client": 446,
+      "clipped": [],
+      "font": "Inter, system-ui, sans-serif",
+      "height": 410,
+      "scroll": 446,
+      "scrollHeight": 410
+    },
+    {
+      "view": "progresso",
+      "viewport": 1280,
+      "textPercent": 200,
+      "client": 1199,
+      "clipped": [],
+      "scroll": 1199
+    },
+    {
+      "view": "revisoes",
+      "viewport": 1280,
+      "textPercent": 200,
+      "client": 1199,
+      "clipped": [],
+      "scroll": 1199
+    },
+    {
+      "view": "dificuldade",
+      "viewport": 1280,
+      "textPercent": 200,
+      "client": 879,
+      "clipped": [],
+      "font": "Inter, system-ui, sans-serif",
+      "height": 778,
+      "scroll": 879,
+      "scrollHeight": 1108
+    },
+    {
+      "view": "progresso",
+      "viewport": 768,
+      "textPercent": 100,
+      "client": 719,
+      "clipped": [],
+      "scroll": 719
+    },
+    {
+      "view": "revisoes",
+      "viewport": 768,
+      "textPercent": 100,
+      "client": 719,
+      "clipped": [],
+      "scroll": 719
+    },
+    {
+      "view": "dificuldade",
+      "viewport": 768,
+      "textPercent": 100,
+      "client": 446,
+      "clipped": [],
+      "font": "Inter, system-ui, sans-serif",
+      "height": 410,
+      "scroll": 446,
+      "scrollHeight": 410
+    },
+    {
+      "view": "progresso",
+      "viewport": 768,
+      "textPercent": 200,
+      "client": 687,
+      "clipped": [],
+      "scroll": 687
+    },
+    {
+      "view": "revisoes",
+      "viewport": 768,
+      "textPercent": 200,
+      "client": 687,
+      "clipped": [],
+      "scroll": 687
+    },
+    {
+      "view": "dificuldade",
+      "viewport": 768,
+      "textPercent": 200,
+      "client": 672,
+      "clipped": [],
+      "font": "Inter, system-ui, sans-serif",
+      "height": 778,
+      "scroll": 672,
+      "scrollHeight": 1108
+    },
+    {
+      "view": "progresso",
+      "viewport": 390,
+      "textPercent": 200,
+      "client": 388,
+      "clipped": [],
+      "scroll": 388
+    },
+    {
+      "view": "revisoes",
+      "viewport": 390,
+      "textPercent": 200,
+      "client": 388,
+      "clipped": [],
+      "scroll": 388
+    },
+    {
+      "view": "dificuldade",
+      "viewport": 390,
+      "textPercent": 200,
+      "client": 309,
+      "clipped": [],
+      "font": "Inter, system-ui, sans-serif",
+      "height": 778,
+      "scroll": 309,
+      "scrollHeight": 1340
+    },
+    {
+      "view": "progresso",
+      "viewport": 390,
+      "textPercent": 100,
+      "client": 388,
+      "clipped": [],
+      "scroll": 388
+    },
+    {
+      "view": "revisoes",
+      "viewport": 390,
+      "textPercent": 100,
+      "client": 388,
+      "clipped": [],
+      "scroll": 388
+    },
+    {
+      "view": "dificuldade",
+      "viewport": 390,
+      "textPercent": 100,
+      "client": 356,
+      "clipped": [],
+      "font": "Inter, system-ui, sans-serif",
+      "height": 410,
+      "scroll": 356,
+      "scrollHeight": 410
+    }
+  ],
+  "beforeReload": {
+    "studyData": {
+      "subjects": [
+        {
+          "id": 101,
+          "name": "Disciplina fictícia de QA",
+          "trackId": "carreira",
+          "color": "bg-cyan-500",
+          "createdAt": "2026-10-22T15:00:00.000Z"
+        }
+      ],
+      "sessions": [
+        {
+          "id": 201,
+          "subjectId": 101,
+          "duration": 30,
+          "qTotal": 10,
+          "qCorrect": 8,
+          "type": "leitura",
+          "topic": "Sessão fictícia sem confiança",
+          "date": "2026-10-22T10:00:00-03:00",
+          "confBefore": null,
+          "confAfter": null,
+          "xpAwarded": 20,
+          "xpCampaign": 1,
+          "energyDeltaApplied": -2,
+          "generatedReviewIds": [
+            "qa-today",
+            "qa-late",
+            "study-review-1792681200000-23b7f664730e2"
+          ],
+          "campaignId": 1
+        },
+        {
+          "id": 202,
+          "subjectId": 101,
+          "duration": 30,
+          "qTotal": 0,
+          "qCorrect": 0,
+          "type": "questoes",
+          "topic": "Sessão fictícia com confiança zero",
+          "date": "2026-10-21T10:00:00-03:00",
+          "confBefore": 0,
+          "confAfter": 2,
+          "xpAwarded": 20,
+          "xpCampaign": 1,
+          "energyDeltaApplied": -2,
+          "generatedReviewIds": [],
+          "campaignId": 1
+        }
+      ],
+      "reviews": [
+        {
+          "id": "qa-today",
+          "sourceSessionId": 201,
+          "subjectId": "101",
+          "topic": "Revisão de hoje às 23h59",
+          "dueDate": "2026-10-22T23:59:00-03:00",
+          "intervalDays": 30,
+          "cycleStep": 30,
+          "phase": "initial",
+          "status": "archived",
+          "xpAwarded": 35,
+          "completedAt": "2026-10-22T15:00:00.000Z",
+          "xpCampaign": 1,
+          "difficultyOrigin": "medium",
+          "nextReviewId": "study-review-1792681200000-23b7f664730e2",
+          "campaignId": 1,
+          "archivedAt": "2026-10-22T15:00:00.000Z"
+        },
+        {
+          "id": "qa-late",
+          "sourceSessionId": 201,
+          "subjectId": 101,
+          "topic": "Revisão atrasada fictícia",
+          "dueDate": "2026-10-21T10:00:00-03:00",
+          "intervalDays": 7,
+          "cycleStep": 7,
+          "phase": "initial",
+          "status": "pending",
+          "xpAwarded": 0,
+          "campaignId": 1
+        },
+        {
+          "id": "qa-future",
+          "sourceSessionId": 202,
+          "subjectId": 101,
+          "topic": "Revisão futura fictícia",
+          "dueDate": "2026-10-29T10:00:00-03:00",
+          "intervalDays": 7,
+          "cycleStep": 7,
+          "phase": "initial",
+          "status": "pending",
+          "xpAwarded": 0,
+          "campaignId": 1
+        },
+        {
+          "id": "qa-completed",
+          "sourceSessionId": 202,
+          "subjectId": 101,
+          "topic": "Revisão já concluída fictícia",
+          "dueDate": "2026-10-20T10:00:00-03:00",
+          "completedAt": "2026-10-20T10:00:00-03:00",
+          "intervalDays": 1,
+          "cycleStep": 1,
+          "status": "completed",
+          "xpAwarded": 20,
+          "xpCampaign": 1,
+          "campaignId": 1
+        },
+        {
+          "id": "qa-orphan",
+          "subjectId": "removed",
+          "topic": "Histórico de disciplina removida",
+          "dueDate": "2026-10-19T10:00:00-03:00",
+          "status": "archived",
+          "xpAwarded": 0,
+          "campaignId": 1
+        },
+        {
+          "id": "study-review-1792681200000-23b7f664730e2",
+          "sourceSessionId": 201,
+          "subjectId": "101",
+          "topic": "Revisão de hoje às 23h59",
+          "dueDate": "2026-11-21T15:00:00.000Z",
+          "intervalDays": 30,
+          "status": "pending",
+          "difficultyOrigin": "medium",
+          "phase": "initial",
+          "cycleStep": 30,
+          "xpAwarded": 0,
+          "campaignId": 1
+        }
+      ],
+      "errorLog": [],
+      "cycles": [],
+      "studyPlan": {
+        "tracks": [
+          {
+            "id": "ingles",
+            "name": "Inglês",
+            "icon": "languages",
+            "color": "text-blue-400",
+            "bg": "bg-blue-950/30",
+            "border": "border-blue-900/50",
+            "weeklyGoalMinutes": 180,
+            "priority": "alta",
+            "active": true,
+            "system": true
+          },
+          {
+            "id": "concurso",
+            "name": "Concurso",
+            "icon": "scale",
+            "color": "text-purple-400",
+            "bg": "bg-purple-950/30",
+            "border": "border-purple-900/50",
+            "weeklyGoalMinutes": 480,
+            "priority": "alta",
+            "active": true,
+            "system": true
+          },
+          {
+            "id": "carreira",
+            "name": "Carreira",
+            "icon": "shield-check",
+            "color": "text-emerald-400",
+            "bg": "bg-emerald-950/30",
+            "border": "border-emerald-900/50",
+            "weeklyGoalMinutes": 90,
+            "priority": "media",
+            "active": true,
+            "system": true
+          }
+        ],
+        "weeklyBlocks": [],
+        "removedDefaultTrackIds": []
+      }
+    },
+    "balances": {
+      "xp": 635,
+      "coins": 0,
+      "energy": 100,
+      "combo": 0
+    },
+    "unlockedBadges": [
+      "estudante_tatico",
+      "operador_1_7_30",
+      "memoria_em_dia",
+      "arquivo_organizado"
+    ],
+    "bonusClaimedBadgeIds": [
+      "estudante_tatico",
+      "operador_1_7_30",
+      "memoria_em_dia",
+      "arquivo_organizado"
+    ]
+  },
+  "afterReload": {
+    "studyData": {
+      "subjects": [
+        {
+          "id": 101,
+          "name": "Disciplina fictícia de QA",
+          "trackId": "carreira",
+          "color": "bg-cyan-500",
+          "createdAt": "2026-10-22T15:00:00.000Z"
+        }
+      ],
+      "sessions": [
+        {
+          "id": 201,
+          "subjectId": 101,
+          "duration": 30,
+          "qTotal": 10,
+          "qCorrect": 8,
+          "type": "leitura",
+          "topic": "Sessão fictícia sem confiança",
+          "date": "2026-10-22T10:00:00-03:00",
+          "confBefore": null,
+          "confAfter": null,
+          "xpAwarded": 20,
+          "xpCampaign": 1,
+          "energyDeltaApplied": -2,
+          "generatedReviewIds": [
+            "qa-today",
+            "qa-late",
+            "study-review-1792681200000-23b7f664730e2"
+          ],
+          "campaignId": 1
+        },
+        {
+          "id": 202,
+          "subjectId": 101,
+          "duration": 30,
+          "qTotal": 0,
+          "qCorrect": 0,
+          "type": "questoes",
+          "topic": "Sessão fictícia com confiança zero",
+          "date": "2026-10-21T10:00:00-03:00",
+          "confBefore": 0,
+          "confAfter": 2,
+          "xpAwarded": 20,
+          "xpCampaign": 1,
+          "energyDeltaApplied": -2,
+          "generatedReviewIds": [],
+          "campaignId": 1
+        }
+      ],
+      "reviews": [
+        {
+          "id": "qa-today",
+          "sourceSessionId": 201,
+          "subjectId": "101",
+          "topic": "Revisão de hoje às 23h59",
+          "dueDate": "2026-10-22T23:59:00-03:00",
+          "intervalDays": 30,
+          "cycleStep": 30,
+          "phase": "initial",
+          "status": "archived",
+          "xpAwarded": 35,
+          "completedAt": "2026-10-22T15:00:00.000Z",
+          "xpCampaign": 1,
+          "difficultyOrigin": "medium",
+          "nextReviewId": "study-review-1792681200000-23b7f664730e2",
+          "campaignId": 1,
+          "archivedAt": "2026-10-22T15:00:00.000Z"
+        },
+        {
+          "id": "qa-late",
+          "sourceSessionId": 201,
+          "subjectId": 101,
+          "topic": "Revisão atrasada fictícia",
+          "dueDate": "2026-10-21T10:00:00-03:00",
+          "intervalDays": 7,
+          "cycleStep": 7,
+          "phase": "initial",
+          "status": "pending",
+          "xpAwarded": 0,
+          "campaignId": 1
+        },
+        {
+          "id": "qa-future",
+          "sourceSessionId": 202,
+          "subjectId": 101,
+          "topic": "Revisão futura fictícia",
+          "dueDate": "2026-10-29T10:00:00-03:00",
+          "intervalDays": 7,
+          "cycleStep": 7,
+          "phase": "initial",
+          "status": "pending",
+          "xpAwarded": 0,
+          "campaignId": 1
+        },
+        {
+          "id": "qa-completed",
+          "sourceSessionId": 202,
+          "subjectId": 101,
+          "topic": "Revisão já concluída fictícia",
+          "dueDate": "2026-10-20T10:00:00-03:00",
+          "completedAt": "2026-10-20T10:00:00-03:00",
+          "intervalDays": 1,
+          "cycleStep": 1,
+          "status": "completed",
+          "xpAwarded": 20,
+          "xpCampaign": 1,
+          "campaignId": 1
+        },
+        {
+          "id": "qa-orphan",
+          "subjectId": "removed",
+          "topic": "Histórico de disciplina removida",
+          "dueDate": "2026-10-19T10:00:00-03:00",
+          "status": "archived",
+          "xpAwarded": 0,
+          "campaignId": 1
+        },
+        {
+          "id": "study-review-1792681200000-23b7f664730e2",
+          "sourceSessionId": 201,
+          "subjectId": "101",
+          "topic": "Revisão de hoje às 23h59",
+          "dueDate": "2026-11-21T15:00:00.000Z",
+          "intervalDays": 30,
+          "status": "pending",
+          "difficultyOrigin": "medium",
+          "phase": "initial",
+          "cycleStep": 30,
+          "xpAwarded": 0,
+          "campaignId": 1
+        }
+      ],
+      "errorLog": [],
+      "cycles": [],
+      "studyPlan": {
+        "tracks": [
+          {
+            "id": "ingles",
+            "name": "Inglês",
+            "icon": "languages",
+            "color": "text-blue-400",
+            "bg": "bg-blue-950/30",
+            "border": "border-blue-900/50",
+            "weeklyGoalMinutes": 180,
+            "priority": "alta",
+            "active": true,
+            "system": true
+          },
+          {
+            "id": "concurso",
+            "name": "Concurso",
+            "icon": "scale",
+            "color": "text-purple-400",
+            "bg": "bg-purple-950/30",
+            "border": "border-purple-900/50",
+            "weeklyGoalMinutes": 480,
+            "priority": "alta",
+            "active": true,
+            "system": true
+          },
+          {
+            "id": "carreira",
+            "name": "Carreira",
+            "icon": "shield-check",
+            "color": "text-emerald-400",
+            "bg": "bg-emerald-950/30",
+            "border": "border-emerald-900/50",
+            "weeklyGoalMinutes": 90,
+            "priority": "media",
+            "active": true,
+            "system": true
+          }
+        ],
+        "weeklyBlocks": [],
+        "removedDefaultTrackIds": []
+      }
+    },
+    "balances": {
+      "xp": 635,
+      "coins": 0,
+      "energy": 100,
+      "combo": 0
+    },
+    "unlockedBadges": [
+      "estudante_tatico",
+      "operador_1_7_30",
+      "memoria_em_dia",
+      "arquivo_organizado"
+    ],
+    "bonusClaimedBadgeIds": [
+      "estudante_tatico",
+      "operador_1_7_30",
+      "memoria_em_dia",
+      "arquivo_organizado"
+    ]
+  }
+}

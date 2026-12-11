@@ -1,0 +1,269 @@
+{
+  "environment": "local isolated fixture; synthetic data; mocked authentication and persistence",
+  "version": "v1.9.110",
+  "date": "2026-12-09",
+  "layouts": [
+    {
+      "form": "disciplina",
+      "width": 390,
+      "scale": 100,
+      "client": 388,
+      "clipped": [],
+      "focus": "new-subject-name",
+      "scroll": 388
+    },
+    {
+      "form": "bloco",
+      "width": 390,
+      "scale": 100,
+      "client": 388,
+      "clipped": [],
+      "focus": "study-block-title",
+      "scroll": 388
+    },
+    {
+      "form": "ciclo",
+      "width": 390,
+      "scale": 100,
+      "client": 388,
+      "clipped": [],
+      "focus": "cycle-name",
+      "scroll": 388
+    },
+    {
+      "form": "disciplina",
+      "width": 390,
+      "scale": 200,
+      "client": 388,
+      "clipped": [],
+      "focus": "new-subject-name",
+      "scroll": 388
+    },
+    {
+      "form": "bloco",
+      "width": 390,
+      "scale": 200,
+      "client": 388,
+      "clipped": [],
+      "focus": "study-block-title",
+      "scroll": 388
+    },
+    {
+      "form": "ciclo",
+      "width": 390,
+      "scale": 200,
+      "client": 388,
+      "clipped": [],
+      "focus": "cycle-name",
+      "scroll": 388
+    },
+    {
+      "form": "disciplina",
+      "width": 1280,
+      "scale": 100,
+      "client": 1022,
+      "clipped": [],
+      "focus": "new-subject-name",
+      "scroll": 1022
+    },
+    {
+      "form": "bloco",
+      "width": 1280,
+      "scale": 100,
+      "client": 1022,
+      "clipped": [],
+      "focus": "study-block-title",
+      "scroll": 1022
+    },
+    {
+      "form": "ciclo",
+      "width": 1280,
+      "scale": 100,
+      "client": 1022,
+      "clipped": [],
+      "focus": "cycle-name",
+      "scroll": 1022
+    },
+    {
+      "form": "disciplina",
+      "width": 1280,
+      "scale": 200,
+      "client": 1199,
+      "clipped": [],
+      "focus": "new-subject-name",
+      "scroll": 1199
+    },
+    {
+      "form": "bloco",
+      "width": 1280,
+      "scale": 200,
+      "client": 1199,
+      "clipped": [],
+      "focus": "study-block-title",
+      "scroll": 1199
+    },
+    {
+      "form": "ciclo",
+      "width": 1280,
+      "scale": 200,
+      "client": 1199,
+      "clipped": [],
+      "focus": "cycle-name",
+      "scroll": 1199
+    }
+  ],
+  "beforeReload": {
+    "subjects": [
+      {
+        "id": 101,
+        "name": "Disciplina fictícia de QA",
+        "trackId": "carreira",
+        "color": "bg-cyan-500",
+        "createdAt": "2026-10-22T15:00:00.000Z"
+      },
+      {
+        "id": 1792681200000,
+        "name": "Disciplina nova de QA",
+        "trackId": "carreira",
+        "color": "bg-cyan-500",
+        "createdAt": "2026-10-22T15:00:00.000Z"
+      }
+    ],
+    "weeklyBlocks": [
+      {
+        "id": 1792681200000.8884,
+        "seriesId": "study_series_1792681200000_z8ckxb",
+        "day": "tuesday",
+        "trackId": "carreira",
+        "subjectId": 101,
+        "title": "Bloco fictício de QA",
+        "studyType": "teoria",
+        "plannedMinutes": 45,
+        "priority": "media",
+        "energyLevel": "media",
+        "notes": "Observação preservada de QA",
+        "startTime": "10:00",
+        "endTime": "10:45",
+        "status": "planned",
+        "order": 1,
+        "linkedSessionId": null,
+        "createdAt": "2026-10-22T15:00:00.000Z",
+        "campaignId": 1
+      },
+      {
+        "id": 1792681200001.1077,
+        "seriesId": "study_series_1792681200000_z8ckxb",
+        "day": "thursday",
+        "trackId": "carreira",
+        "subjectId": 101,
+        "title": "Bloco fictício de QA",
+        "studyType": "teoria",
+        "plannedMinutes": 45,
+        "priority": "media",
+        "energyLevel": "media",
+        "notes": "Observação preservada de QA",
+        "startTime": "10:00",
+        "endTime": "10:45",
+        "status": "planned",
+        "order": 1,
+        "linkedSessionId": null,
+        "createdAt": "2026-10-22T15:00:00.000Z",
+        "campaignId": 1
+      }
+    ],
+    "cycles": [
+      {
+        "id": 1792681200000,
+        "name": "Ciclo fictício de QA",
+        "subjectIds": [
+          101
+        ],
+        "weeklyHoursGoal": 1.5,
+        "active": true
+      }
+    ],
+    "balances": {
+      "xp": 0,
+      "coins": 0,
+      "energy": 100,
+      "combo": 0
+    }
+  },
+  "afterReload": {
+    "subjects": [
+      {
+        "id": 101,
+        "name": "Disciplina fictícia de QA",
+        "trackId": "carreira",
+        "color": "bg-cyan-500",
+        "createdAt": "2026-10-22T15:00:00.000Z"
+      },
+      {
+        "id": 1792681200000,
+        "name": "Disciplina nova de QA",
+        "trackId": "carreira",
+        "color": "bg-cyan-500",
+        "createdAt": "2026-10-22T15:00:00.000Z"
+      }
+    ],
+    "weeklyBlocks": [
+      {
+        "id": 1792681200000.8884,
+        "seriesId": "study_series_1792681200000_z8ckxb",
+        "day": "tuesday",
+        "trackId": "carreira",
+        "subjectId": 101,
+        "title": "Bloco fictício de QA",
+        "studyType": "teoria",
+        "plannedMinutes": 45,
+        "priority": "media",
+        "energyLevel": "media",
+        "notes": "Observação preservada de QA",
+        "startTime": "10:00",
+        "endTime": "10:45",
+        "status": "planned",
+        "order": 1,
+        "linkedSessionId": null,
+        "createdAt": "2026-10-22T15:00:00.000Z",
+        "campaignId": 1
+      },
+      {
+        "id": 1792681200001.1077,
+        "seriesId": "study_series_1792681200000_z8ckxb",
+        "day": "thursday",
+        "trackId": "carreira",
+        "subjectId": 101,
+        "title": "Bloco fictício de QA",
+        "studyType": "teoria",
+        "plannedMinutes": 45,
+        "priority": "media",
+        "energyLevel": "media",
+        "notes": "Observação preservada de QA",
+        "startTime": "10:00",
+        "endTime": "10:45",
+        "status": "planned",
+        "order": 1,
+        "linkedSessionId": null,
+        "createdAt": "2026-10-22T15:00:00.000Z",
+        "campaignId": 1
+      }
+    ],
+    "cycles": [
+      {
+        "id": 1792681200000,
+        "name": "Ciclo fictício de QA",
+        "subjectIds": [
+          101
+        ],
+        "weeklyHoursGoal": 1.5,
+        "active": true
+      }
+    ],
+    "balances": {
+      "xp": 0,
+      "coins": 0,
+      "energy": 100,
+      "combo": 0
+    }
+  }
+}

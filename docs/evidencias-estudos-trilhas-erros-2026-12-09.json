@@ -1,0 +1,364 @@
+{
+  "version": "v1.9.111",
+  "environment": "local synthetic owner; mocked authentication and persistence",
+  "layouts": [
+    {
+      "form": "trilhas",
+      "viewport": 768,
+      "textPercent": 100,
+      "client": 719,
+      "clipped": [],
+      "focus": "study-track-goal",
+      "scroll": 719
+    },
+    {
+      "form": "erros",
+      "viewport": 768,
+      "textPercent": 100,
+      "client": 719,
+      "clipped": [],
+      "focus": "error-topic",
+      "scroll": 719
+    },
+    {
+      "form": "trilhas",
+      "viewport": 768,
+      "textPercent": 200,
+      "client": 687,
+      "clipped": [],
+      "focus": "study-track-goal",
+      "scroll": 687
+    },
+    {
+      "form": "erros",
+      "viewport": 768,
+      "textPercent": 200,
+      "client": 687,
+      "clipped": [],
+      "focus": "error-topic",
+      "scroll": 687
+    },
+    {
+      "form": "trilhas",
+      "viewport": 1280,
+      "textPercent": 100,
+      "client": 1022,
+      "clipped": [],
+      "focus": "study-track-goal",
+      "scroll": 1022
+    },
+    {
+      "form": "erros",
+      "viewport": 1280,
+      "textPercent": 100,
+      "client": 1022,
+      "clipped": [],
+      "focus": "error-topic",
+      "scroll": 1022
+    },
+    {
+      "form": "trilhas",
+      "viewport": 1280,
+      "textPercent": 200,
+      "client": 1199,
+      "clipped": [],
+      "focus": "study-track-goal",
+      "scroll": 1199
+    },
+    {
+      "form": "erros",
+      "viewport": 1280,
+      "textPercent": 200,
+      "client": 1199,
+      "clipped": [],
+      "focus": "error-topic",
+      "scroll": 1199
+    },
+    {
+      "form": "trilhas",
+      "viewport": 390,
+      "textPercent": 200,
+      "client": 388,
+      "clipped": [],
+      "focus": "study-track-goal",
+      "scroll": 388
+    },
+    {
+      "form": "erros",
+      "viewport": 390,
+      "textPercent": 200,
+      "client": 388,
+      "clipped": [],
+      "focus": "error-topic",
+      "scroll": 388
+    },
+    {
+      "form": "trilhas",
+      "viewport": 390,
+      "textPercent": 100,
+      "client": 388,
+      "clipped": [],
+      "focus": "study-track-goal",
+      "scroll": 388
+    },
+    {
+      "form": "erros",
+      "viewport": 390,
+      "textPercent": 100,
+      "client": 388,
+      "clipped": [],
+      "focus": "error-topic",
+      "scroll": 388
+    }
+  ],
+  "beforeReload": {
+    "tracks": [
+      {
+        "id": "ingles",
+        "name": "Inglês",
+        "icon": "languages",
+        "color": "text-blue-400",
+        "bg": "bg-blue-950/30",
+        "border": "border-blue-900/50",
+        "weeklyGoalMinutes": 180,
+        "priority": "alta",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "concurso",
+        "name": "Concurso",
+        "icon": "scale",
+        "color": "text-purple-400",
+        "bg": "bg-purple-950/30",
+        "border": "border-purple-900/50",
+        "weeklyGoalMinutes": 480,
+        "priority": "alta",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "carreira",
+        "name": "Carreira",
+        "icon": "shield-check",
+        "color": "text-emerald-400",
+        "bg": "bg-emerald-950/30",
+        "border": "border-emerald-900/50",
+        "weeklyGoalMinutes": 90,
+        "priority": "media",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "track-1792681200000-1fa8ec3b87386",
+        "name": "Trilha fictícia sem meta",
+        "icon": "book-open",
+        "color": "text-cyan-400",
+        "bg": "bg-cyan-950/30",
+        "border": "border-cyan-900/50",
+        "weeklyGoalMinutes": 0,
+        "priority": "media",
+        "active": true,
+        "system": false,
+        "createdAt": "2026-10-22T15:00:00.000Z"
+      },
+      {
+        "id": "track-1792681200000-5be764cb214908",
+        "name": "Trilha fictícia de leitura e revisão com nome extenso para QA",
+        "icon": "book-open",
+        "color": "text-cyan-400",
+        "bg": "bg-cyan-950/30",
+        "border": "border-cyan-900/50",
+        "weeklyGoalMinutes": 120,
+        "priority": "media",
+        "active": true,
+        "system": false,
+        "createdAt": "2026-10-22T15:00:00.000Z"
+      }
+    ],
+    "subjects": [
+      {
+        "id": 101,
+        "name": "Disciplina fictícia de QA",
+        "trackId": "carreira",
+        "color": "bg-cyan-500",
+        "createdAt": "2026-10-22T15:00:00.000Z"
+      }
+    ],
+    "errors": [
+      {
+        "id": "study-error-1792681200000-d64a11a3f5053",
+        "date": "2026-10-22T15:00:00.000Z",
+        "subjectId": 101,
+        "topic": "Erro fictício sobre conceito",
+        "questionSource": "Banco fictício #123",
+        "errorReason": "Não sabia",
+        "notes": "Anotação de correção fictícia preservada",
+        "status": "open",
+        "xpAwarded": 10,
+        "xpCampaign": 1,
+        "xpAwards": [
+          {
+            "amount": 10,
+            "campaign": 1
+          }
+        ],
+        "campaignId": 1
+      },
+      {
+        "id": "study-error-1792681200000-07f1697c5d6378",
+        "date": "2026-10-22T15:00:00.000Z",
+        "subjectId": 101,
+        "topic": "Segundo erro fictício a resolver",
+        "questionSource": "",
+        "errorReason": "Não sabia",
+        "notes": "",
+        "status": "resolved",
+        "xpAwarded": 10,
+        "xpCampaign": 1,
+        "xpAwards": [
+          {
+            "amount": 10,
+            "campaign": 1
+          },
+          {
+            "amount": 30,
+            "campaign": 1
+          }
+        ],
+        "campaignId": 1
+      }
+    ],
+    "balances": {
+      "xp": 50,
+      "coins": 0,
+      "energy": 100,
+      "combo": 0
+    }
+  },
+  "afterReload": {
+    "tracks": [
+      {
+        "id": "ingles",
+        "name": "Inglês",
+        "icon": "languages",
+        "color": "text-blue-400",
+        "bg": "bg-blue-950/30",
+        "border": "border-blue-900/50",
+        "weeklyGoalMinutes": 180,
+        "priority": "alta",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "concurso",
+        "name": "Concurso",
+        "icon": "scale",
+        "color": "text-purple-400",
+        "bg": "bg-purple-950/30",
+        "border": "border-purple-900/50",
+        "weeklyGoalMinutes": 480,
+        "priority": "alta",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "carreira",
+        "name": "Carreira",
+        "icon": "shield-check",
+        "color": "text-emerald-400",
+        "bg": "bg-emerald-950/30",
+        "border": "border-emerald-900/50",
+        "weeklyGoalMinutes": 90,
+        "priority": "media",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "track-1792681200000-1fa8ec3b87386",
+        "name": "Trilha fictícia sem meta",
+        "icon": "book-open",
+        "color": "text-cyan-400",
+        "bg": "bg-cyan-950/30",
+        "border": "border-cyan-900/50",
+        "weeklyGoalMinutes": 0,
+        "priority": "media",
+        "active": true,
+        "system": false,
+        "createdAt": "2026-10-22T15:00:00.000Z"
+      },
+      {
+        "id": "track-1792681200000-5be764cb214908",
+        "name": "Trilha fictícia de leitura e revisão com nome extenso para QA",
+        "icon": "book-open",
+        "color": "text-cyan-400",
+        "bg": "bg-cyan-950/30",
+        "border": "border-cyan-900/50",
+        "weeklyGoalMinutes": 120,
+        "priority": "media",
+        "active": true,
+        "system": false,
+        "createdAt": "2026-10-22T15:00:00.000Z"
+      }
+    ],
+    "subjects": [
+      {
+        "id": 101,
+        "name": "Disciplina fictícia de QA",
+        "trackId": "carreira",
+        "color": "bg-cyan-500",
+        "createdAt": "2026-10-22T15:00:00.000Z"
+      }
+    ],
+    "errors": [
+      {
+        "id": "study-error-1792681200000-d64a11a3f5053",
+        "date": "2026-10-22T15:00:00.000Z",
+        "subjectId": 101,
+        "topic": "Erro fictício sobre conceito",
+        "questionSource": "Banco fictício #123",
+        "errorReason": "Não sabia",
+        "notes": "Anotação de correção fictícia preservada",
+        "status": "open",
+        "xpAwarded": 10,
+        "xpCampaign": 1,
+        "xpAwards": [
+          {
+            "amount": 10,
+            "campaign": 1
+          }
+        ],
+        "campaignId": 1
+      },
+      {
+        "id": "study-error-1792681200000-07f1697c5d6378",
+        "date": "2026-10-22T15:00:00.000Z",
+        "subjectId": 101,
+        "topic": "Segundo erro fictício a resolver",
+        "questionSource": "",
+        "errorReason": "Não sabia",
+        "notes": "",
+        "status": "resolved",
+        "xpAwarded": 10,
+        "xpCampaign": 1,
+        "xpAwards": [
+          {
+            "amount": 10,
+            "campaign": 1
+          },
+          {
+            "amount": 30,
+            "campaign": 1
+          }
+        ],
+        "campaignId": 1
+      }
+    ],
+    "balances": {
+      "xp": 50,
+      "coins": 0,
+      "energy": 100,
+      "combo": 0
+    }
+  }
+}

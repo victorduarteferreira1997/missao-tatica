@@ -12,7 +12,7 @@ export function installStudyWorkspace(window,{document,getUiState}) {
  window.captureStudyWorkspace=dialog=>{
   const s=store(),k=key(dialog),body=dialog.querySelector('#study-modal-scroll');
   s.positions[k]={top:body?.scrollTop||0};
-  if(!['planning','subjects'].includes(dialog.dataset.workTab)||s.reset[k])return;
+  if(!['planning','subjects','erros'].includes(dialog.dataset.workTab)||s.reset[k])return;
   s.drafts[k]={fields:fields(dialog).map(el=>({id:el.id,name:el.name,value:el.value,checked:el.checked})),sections:sections(dialog).map(el=>({key:sectionKey(el),open:el.open}))};
  };
  window.restoreStudyWorkspace=dialog=>{

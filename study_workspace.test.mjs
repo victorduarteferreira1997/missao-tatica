@@ -10,6 +10,10 @@ test('disciplinas mantêm rascunho, trilha, seções e posição ao voltar à ab
  const {w}=fixture(),before=dialog('subjects',[field('new-subject-name','Privacidade'),field('new-subject-track','carreira')],[section('subject-create',true)],'new',280);w.captureStudyWorkspace(before);
  const after=dialog('subjects',[field('new-subject-name'),field('new-subject-track')],[section('subject-create')]);w.restoreStudyWorkspace(after);assert.equal(after.inputs[0].value,'Privacidade');assert.equal(after.inputs[1].value,'carreira');assert.equal(after.details[0].open,true);assert.equal(after.body.scrollTop,280);
 });
+test('caderno de erros preserva rascunho e seção sem restaurar disciplina removida',()=>{
+ const {w}=fixture();w.captureStudyWorkspace(dialog('erros',[field('error-subject','101'),field('error-topic','Rascunho'),field('error-notes','Correção')],[section('error-create',true)],'new',180));
+ const after=dialog('erros',[field('error-subject','',{tagName:'SELECT',options:[{value:''}]}),field('error-topic'),field('error-notes')],[section('error-create')]);w.restoreStudyWorkspace(after);assert.equal(after.inputs[0].value,'');assert.equal(after.inputs[1].value,'Rascunho');assert.equal(after.inputs[2].value,'Correção');assert.equal(after.details[0].open,true);assert.equal(after.body.scrollTop,180);
+});
 test('dias escolhidos e detalhes opcionais sobrevivem à abertura de confirmação',()=>{
  const {w}=fixture(),days=()=>[field('study-block-title','Leitura'),field('', 'monday',{name:'study-block-days',type:'checkbox',checked:true}),field('', 'friday',{name:'study-block-days',type:'checkbox',checked:false})];
  w.captureStudyWorkspace(dialog('planning',days(),[section('plan-options',true)]));const next=dialog('planning',days().map(el=>({...el,value:el.id?'':el.value,checked:!el.checked})),[section('plan-options')]);w.restoreStudyWorkspace(next);assert.equal(next.inputs[0].value,'Leitura');assert.equal(next.inputs[1].checked,true);assert.equal(next.inputs[2].checked,false);assert.equal(next.details[0].open,true);

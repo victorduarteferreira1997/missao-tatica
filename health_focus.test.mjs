@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 import test from 'node:test';
+import {installWorkFieldFeedback} from './ui/form_dialogs.v3.js';
 const app=await readFile(new URL('./app.html',import.meta.url),'utf8');
 const section=(start,end)=>{const a=app.indexOf(start),b=app.indexOf(end,a+start.length);assert.ok(a>=0&&b>a,start);return app.slice(a,b);};
 const plain=v=>JSON.parse(JSON.stringify(v));
@@ -25,6 +26,7 @@ function engine(){
  section('window.changeFocusedTask =','window.toggleStatsModal ='),
  'window.healthView=renderHealthContent;'
  ].join('\n'),c);
+ installWorkFieldFeedback(c.window,c.document);
  c.field=(id,value,extra={})=>elements[id]={id,value:String(value),...extra};return c;
 }
 test('Corpo começa com resumo vazio claro e formulários recolhidos, sem diagnóstico pela bateria',()=>{

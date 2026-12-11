@@ -14,4 +14,4 @@
 
 .work-field-error{margin:6px 0 0;color:#fca5a5;font-size:0.875rem;line-height:1.5;overflow-wrap:anywhere}
 .work-field-error[hidden]{display:none}
-#finance-module-dialog [aria-invalid=true]{border-color:#fca5a5}
+:is(#finance-module-dialog,#study-module-dialog,#health-module-dialog) [aria-invalid=true]{border-color:#fca5a5}
