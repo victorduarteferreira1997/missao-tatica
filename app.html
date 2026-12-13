@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Missão Tática da Semana</title>
-    <meta name="app-build" content="v1.9.112-study-review-progress">
+    <meta name="app-build" content="v1.9.113-subtask-drag-stale">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <!-- Ícone simplificado para abas, favoritos e atalhos -->
     <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon-v2.svg">
@@ -153,7 +153,7 @@
         import { installRadarMissions } from './ui/radar_missions.v3.js';
         import { installRadarWorkspace } from './ui/radar_workspace.v1.js?v=1.9.95';
         import {operationalSignals,deadlineHorizon} from './radar_attention.v1.js';
-        import { installSubtasks } from './ui/subtasks.v1.js?v=1.9.65';
+        import { installSubtasks } from './ui/subtasks.v1.js?v=1.9.113';
         import {applyMissionSchedule,planMissionSchedule,scheduleForDate,formatMissionDate,assertScheduleWeekOpen} from './mission_schedule.v1.js?v=1.9.73';
         import {installMissionScheduling} from './ui/mission_schedule.v1.js?v=1.9.73';
         import { installTransientDialogs } from './ui/transient_dialogs.v2.js?v=1.9.88';
@@ -200,7 +200,7 @@
         // ==========================================
         // CONFIGURAÇÕES FIREBASE
         // ==========================================
-        const APP_VERSION = 'v1.9.112';
+        const APP_VERSION = 'v1.9.113';
         const updateAppView = createViewUpdater(document);
         window.renderMissionRowIsland=(id,html)=>updateAppView.island(id,html);
         const firebaseConfig = {
