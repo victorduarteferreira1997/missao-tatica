@@ -1,0 +1,8 @@
+/* Keep useful form space when text is enlarged, including narrow dialogs. */
+#ritual-module-dialog>header{padding:16px;gap:12px}
+#ritual-module-dialog>header>div{min-width:0;flex:1}
+#ritual-module-close{width:44px;height:44px}
+#ritual-module-close i,#ritual-module-close svg{width:20px;height:20px}
+#ritual-module-body{padding:16px}
+#ritual-create-section{padding:16px}
+#ritual-module-body input{scroll-margin-block:3rem}

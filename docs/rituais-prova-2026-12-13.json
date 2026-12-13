@@ -1,0 +1,225 @@
+{
+  "baseline": {
+    "rituals": [
+      {
+        "id": 1792681200000,
+        "title": "QA Ritual fracionado",
+        "period": "morning",
+        "xp": 2,
+        "energyDelta": 0,
+        "active": true,
+        "createdAt": "2026-10-22T15:00:00.000Z"
+      }
+    ],
+    "logs": []
+  },
+  "invalid": {
+    "writes": 0,
+    "rituals": 0,
+    "energy": 45
+  },
+  "errors": [
+    {
+      "focus": true,
+      "id": "ritual-xp",
+      "invalid": "true",
+      "message": "Informe o XP de 0 a 100, em número inteiro."
+    },
+    {
+      "focus": true,
+      "id": "ritual-xp",
+      "invalid": "true",
+      "message": "Informe o XP de 0 a 100, em número inteiro."
+    },
+    {
+      "focus": true,
+      "id": "ritual-energy",
+      "invalid": "true",
+      "message": "Informe a variação de HP de -100 a 100, em número inteiro."
+    },
+    {
+      "focus": true,
+      "id": "ritual-energy",
+      "invalid": "true",
+      "message": "Informe a variação de HP de -100 a 100, em número inteiro."
+    }
+  ],
+  "empty": [
+    {
+      "width": 1280,
+      "text": 200,
+      "bodyScroll": 1184,
+      "bodyWidth": 1184,
+      "docScroll": 1265,
+      "docWidth": 1280,
+      "focus": "ritual-title",
+      "font": "Inter, \"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "invalid": "true"
+    },
+    {
+      "width": 1280,
+      "text": 100,
+      "bodyScroll": 879,
+      "bodyWidth": 879,
+      "docScroll": 1265,
+      "docWidth": 1280,
+      "focus": "ritual-title",
+      "font": "Inter, \"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "invalid": "true"
+    },
+    {
+      "width": 768,
+      "text": 200,
+      "bodyScroll": 672,
+      "bodyWidth": 672,
+      "docScroll": 753,
+      "docWidth": 768,
+      "focus": "ritual-title",
+      "font": "Inter, \"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "invalid": "true"
+    },
+    {
+      "width": 768,
+      "text": 100,
+      "bodyScroll": 704,
+      "bodyWidth": 704,
+      "docScroll": 753,
+      "docWidth": 768,
+      "focus": "ritual-title",
+      "font": "Inter, \"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "invalid": "true"
+    },
+    {
+      "width": 390,
+      "text": 200,
+      "bodyScroll": 309,
+      "bodyWidth": 309,
+      "docScroll": 390,
+      "docWidth": 390,
+      "focus": "ritual-title",
+      "font": "Inter, \"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "invalid": "true"
+    },
+    {
+      "width": 390,
+      "text": 100,
+      "bodyScroll": 341,
+      "bodyWidth": 341,
+      "docScroll": 390,
+      "docWidth": 390,
+      "focus": "ritual-title",
+      "font": "Inter, \"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "invalid": "true"
+    }
+  ],
+  "filled": [
+    {
+      "viewportWidth": 1280,
+      "text": 200,
+      "bodyWidth": 1184,
+      "bodyScroll": 1184,
+      "focus": "ritual-title"
+    },
+    {
+      "viewportWidth": 1280,
+      "text": 100,
+      "bodyWidth": 879,
+      "bodyScroll": 879,
+      "focus": "ritual-title"
+    },
+    {
+      "viewportWidth": 768,
+      "text": 200,
+      "bodyWidth": 672,
+      "bodyScroll": 672,
+      "focus": "ritual-title"
+    },
+    {
+      "viewportWidth": 768,
+      "text": 100,
+      "bodyWidth": 704,
+      "bodyScroll": 704,
+      "focus": "ritual-title"
+    },
+    {
+      "viewportWidth": 390,
+      "text": 200,
+      "bodyWidth": 309,
+      "bodyScroll": 309,
+      "focus": "ritual-title"
+    },
+    {
+      "viewportWidth": 390,
+      "text": 100,
+      "bodyWidth": 341,
+      "bodyScroll": 341,
+      "focus": "ritual-title"
+    }
+  ],
+  "fullSavedStatePreserved": true,
+  "saved": {
+    "rituals": [
+      {
+        "id": 1792681200000,
+        "title": "QA Ritual noturno",
+        "period": "night",
+        "xp": 0,
+        "energyDelta": -5,
+        "active": true,
+        "createdAt": "2026-10-22T15:00:00.000Z"
+      }
+    ],
+    "logs": [
+      {
+        "id": 1792681200000,
+        "ritualId": 1792681200000,
+        "title": "QA Ritual noturno",
+        "period": "night",
+        "date": "2026-10-22T15:00:00.000Z",
+        "completedAt": "2026-10-22T15:00:00.000Z",
+        "xpAwarded": 0,
+        "xpCampaign": 1,
+        "energyDeltaPlanned": -5,
+        "energyDeltaApplied": -5,
+        "beforeEnergy": 45,
+        "afterEnergy": 40,
+        "campaignId": 1
+      }
+    ]
+  },
+  "reloaded": {
+    "rituals": [
+      {
+        "id": 1792681200000,
+        "title": "QA Ritual noturno",
+        "period": "night",
+        "xp": 0,
+        "energyDelta": -5,
+        "active": true,
+        "createdAt": "2026-10-22T15:00:00.000Z"
+      }
+    ],
+    "logs": [
+      {
+        "id": 1792681200000,
+        "ritualId": 1792681200000,
+        "title": "QA Ritual noturno",
+        "period": "night",
+        "date": "2026-10-22T15:00:00.000Z",
+        "completedAt": "2026-10-22T15:00:00.000Z",
+        "xpAwarded": 0,
+        "xpCampaign": 1,
+        "energyDeltaPlanned": -5,
+        "energyDeltaApplied": -5,
+        "beforeEnergy": 45,
+        "afterEnergy": 40,
+        "campaignId": 1
+      }
+    ]
+  },
+  "balances": {
+    "energy": 40,
+    "xp": 0,
+    "coins": 0
+  }
+}
