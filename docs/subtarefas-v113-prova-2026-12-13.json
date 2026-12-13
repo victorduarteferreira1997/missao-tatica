@@ -1,0 +1,469 @@
+{
+  "recreated": {
+    "tasks": [
+      {
+        "id": 1,
+        "text": "Missão exclusiva do proprietário",
+        "day": "monday",
+        "category": "life",
+        "completed": false,
+        "time": "30 min",
+        "subtasks": [],
+        "planningWeekStart": "2026-10-19",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "order": 1,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": "",
+        "dependsOnTaskIds": []
+      },
+      {
+        "id": 2,
+        "text": "Fornecedor A análise",
+        "planningWeekStart": "2026-10-19",
+        "day": "monday",
+        "radarDemandId": "fornecedores",
+        "category": "work",
+        "completed": false,
+        "time": "30 min",
+        "activityType": "task",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "priority": "media",
+        "complexity": 2,
+        "subtasks": [
+          {
+            "id": 201,
+            "text": "Conferir documentação",
+            "completed": true,
+            "customFlag": "preservar-A"
+          },
+          {
+            "id": 202,
+            "text": "Validar evidências",
+            "completed": true,
+            "customFlag": "preservar-B"
+          }
+        ],
+        "dependsOnTaskIds": [],
+        "order": 2,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": ""
+      },
+      {
+        "id": 3,
+        "text": "Fornecedor B análise",
+        "planningWeekStart": "2026-10-19",
+        "day": "tuesday",
+        "radarDemandId": null,
+        "category": "work",
+        "completed": false,
+        "time": "30 min",
+        "activityType": "task",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "priority": "media",
+        "complexity": 2,
+        "subtasks": [
+          {
+            "id": 101,
+            "text": "Passo preservado",
+            "completed": true,
+            "customFlag": "keep"
+          }
+        ],
+        "dependsOnTaskIds": [],
+        "order": 1,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": ""
+      },
+      {
+        "id": 4,
+        "text": "Fornecedor C análise",
+        "planningWeekStart": "2026-10-19",
+        "day": "wednesday",
+        "radarDemandId": null,
+        "category": "work",
+        "completed": false,
+        "time": "30 min",
+        "activityType": "task",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "priority": "media",
+        "complexity": 2,
+        "subtasks": [
+          {
+            "id": 102,
+            "text": "Passo preservado",
+            "completed": true,
+            "customFlag": "keep"
+          }
+        ],
+        "dependsOnTaskIds": [],
+        "order": 1,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": ""
+      }
+    ],
+    "writes": 0
+  },
+  "removed": {
+    "tasks": [
+      {
+        "id": 1,
+        "text": "Missão exclusiva do proprietário",
+        "day": "monday",
+        "category": "life",
+        "completed": false,
+        "time": "30 min",
+        "subtasks": [],
+        "planningWeekStart": "2026-10-19",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "order": 1,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": "",
+        "dependsOnTaskIds": []
+      },
+      {
+        "id": 3,
+        "text": "Fornecedor B análise",
+        "planningWeekStart": "2026-10-19",
+        "day": "tuesday",
+        "radarDemandId": null,
+        "category": "work",
+        "completed": false,
+        "time": "30 min",
+        "activityType": "task",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "priority": "media",
+        "complexity": 2,
+        "subtasks": [
+          {
+            "id": 101,
+            "text": "Passo preservado",
+            "completed": true,
+            "customFlag": "keep"
+          }
+        ],
+        "dependsOnTaskIds": [],
+        "order": 1,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": ""
+      },
+      {
+        "id": 4,
+        "text": "Fornecedor C análise",
+        "planningWeekStart": "2026-10-19",
+        "day": "wednesday",
+        "radarDemandId": null,
+        "category": "work",
+        "completed": false,
+        "time": "30 min",
+        "activityType": "task",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "priority": "media",
+        "complexity": 2,
+        "subtasks": [
+          {
+            "id": 102,
+            "text": "Passo preservado",
+            "completed": true,
+            "customFlag": "keep"
+          }
+        ],
+        "dependsOnTaskIds": [],
+        "order": 1,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": ""
+      }
+    ],
+    "writes": 0
+  },
+  "saved": {
+    "tasks": [
+      {
+        "id": 1,
+        "text": "Missão exclusiva do proprietário",
+        "day": "monday",
+        "category": "life",
+        "completed": false,
+        "time": "30 min",
+        "subtasks": [],
+        "planningWeekStart": "2026-10-19",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "order": 1,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": "",
+        "dependsOnTaskIds": [],
+        "campaignId": 1
+      },
+      {
+        "id": 2,
+        "text": "Fornecedor A análise",
+        "planningWeekStart": "2026-10-19",
+        "day": "monday",
+        "radarDemandId": "fornecedores",
+        "category": "work",
+        "completed": false,
+        "time": "30 min",
+        "activityType": "task",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "priority": "media",
+        "complexity": 2,
+        "subtasks": [
+          {
+            "id": 202,
+            "text": "Validar evidências",
+            "completed": true,
+            "customFlag": "preservar-B"
+          },
+          {
+            "id": 201,
+            "text": "Conferir documentação",
+            "completed": true,
+            "customFlag": "preservar-A"
+          }
+        ],
+        "dependsOnTaskIds": [],
+        "order": 2,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": "",
+        "campaignId": 1
+      },
+      {
+        "id": 3,
+        "text": "Fornecedor B análise",
+        "planningWeekStart": "2026-10-19",
+        "day": "tuesday",
+        "radarDemandId": null,
+        "category": "work",
+        "completed": false,
+        "time": "30 min",
+        "activityType": "task",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "priority": "media",
+        "complexity": 2,
+        "subtasks": [
+          {
+            "id": 101,
+            "text": "Passo preservado",
+            "completed": true,
+            "customFlag": "keep"
+          }
+        ],
+        "dependsOnTaskIds": [],
+        "order": 1,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": "",
+        "campaignId": 1
+      },
+      {
+        "id": 4,
+        "text": "Fornecedor C análise",
+        "planningWeekStart": "2026-10-19",
+        "day": "wednesday",
+        "radarDemandId": null,
+        "category": "work",
+        "completed": false,
+        "time": "30 min",
+        "activityType": "task",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "priority": "media",
+        "complexity": 2,
+        "subtasks": [
+          {
+            "id": 102,
+            "text": "Passo preservado",
+            "completed": true,
+            "customFlag": "keep"
+          }
+        ],
+        "dependsOnTaskIds": [],
+        "order": 1,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": "",
+        "campaignId": 1
+      }
+    ],
+    "writes": 2
+  },
+  "reloaded": {
+    "tasks": [
+      {
+        "id": 1,
+        "text": "Missão exclusiva do proprietário",
+        "day": "monday",
+        "category": "life",
+        "completed": false,
+        "time": "30 min",
+        "subtasks": [],
+        "planningWeekStart": "2026-10-19",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "order": 1,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": "",
+        "dependsOnTaskIds": [],
+        "campaignId": 1
+      },
+      {
+        "id": 2,
+        "text": "Fornecedor A análise",
+        "planningWeekStart": "2026-10-19",
+        "day": "monday",
+        "radarDemandId": "fornecedores",
+        "category": "work",
+        "completed": false,
+        "time": "30 min",
+        "activityType": "task",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "priority": "media",
+        "complexity": 2,
+        "subtasks": [
+          {
+            "id": 202,
+            "text": "Validar evidências",
+            "completed": true,
+            "customFlag": "preservar-B"
+          },
+          {
+            "id": 201,
+            "text": "Conferir documentação",
+            "completed": true,
+            "customFlag": "preservar-A"
+          }
+        ],
+        "dependsOnTaskIds": [],
+        "order": 2,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": "",
+        "campaignId": 1
+      },
+      {
+        "id": 3,
+        "text": "Fornecedor B análise",
+        "planningWeekStart": "2026-10-19",
+        "day": "tuesday",
+        "radarDemandId": null,
+        "category": "work",
+        "completed": false,
+        "time": "30 min",
+        "activityType": "task",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "priority": "media",
+        "complexity": 2,
+        "subtasks": [
+          {
+            "id": 101,
+            "text": "Passo preservado",
+            "completed": true,
+            "customFlag": "keep"
+          }
+        ],
+        "dependsOnTaskIds": [],
+        "order": 1,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": "",
+        "campaignId": 1
+      },
+      {
+        "id": 4,
+        "text": "Fornecedor C análise",
+        "planningWeekStart": "2026-10-19",
+        "day": "wednesday",
+        "radarDemandId": null,
+        "category": "work",
+        "completed": false,
+        "time": "30 min",
+        "activityType": "task",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "priority": "media",
+        "complexity": 2,
+        "subtasks": [
+          {
+            "id": 102,
+            "text": "Passo preservado",
+            "completed": true,
+            "customFlag": "keep"
+          }
+        ],
+        "dependsOnTaskIds": [],
+        "order": 1,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": "",
+        "campaignId": 1
+      }
+    ],
+    "writes": 0
+  }
+}

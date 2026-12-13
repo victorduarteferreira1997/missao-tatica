@@ -16,6 +16,15 @@ test('inserir no meio, excluir e cancelar não altera a missão antes de salvar'
 test('arrastar e botões usam a mesma ordem persistente, sem copiar subtarefas',()=>{
  const f=fixture();f.w.openSubtaskEditor('missão-teste');f.w.dragSubtaskDraft(2,{dataTransfer:{setData(){}}});f.w.dropSubtaskDraft(0,{preventDefault(){},stopPropagation(){}});f.w.saveSubtaskEditor();assert.deepEqual(f.state.tasks[0].subtasks.map(s=>s.id),[3,1,2]);assert.equal(new Set(f.state.tasks[0].subtasks.map(s=>s.id)).size,3);const rows=f.state.tasks[0].subtasks;assert.equal(moveSubtask(rows,-1,0),false);assert.equal(moveSubtask(rows,1,4),false);
 });
+test('arraste cancelado não deixa origem para um drop posterior',()=>{
+ const f=fixture();f.w.openSubtaskEditor('missão-teste');f.w.dragSubtaskDraft(2,{dataTransfer:{setData(){}}});f.w.endSubtaskDrag();f.w.dropSubtaskDraft(0,{preventDefault(){},stopPropagation(){}});assert.deepEqual(f.ui.subtaskEditor.rows.map(r=>r.id),[1,2,3]);assert.equal(f.writes.length,0);assert.match(f.w.renderSubtaskEditor(),/ondragend="window.endSubtaskDrag\(\)"/);
+});
+test('missão recriada com mesmo ID e subtarefas não recebe rascunho da missão antiga',()=>{
+ const f=fixture();f.w.openSubtaskEditor('missão-teste');f.w.editSubtaskDraft(0,'Rascunho antigo');f.state.tasks[0]=structuredClone(f.state.tasks[0]);const before=structuredClone(f.state);f.w.saveSubtaskEditor();assert.match(f.w.error,/mudaram/);assert.deepEqual(f.state,before);assert.equal(f.writes.length,0);
+});
+test('missão removida durante a edição não reaparece ao salvar',()=>{
+ const f=fixture();f.w.openSubtaskEditor('missão-teste');f.state.tasks=[];f.w.saveSubtaskEditor();assert.deepEqual(f.state.tasks,[]);assert.equal(f.writes.length,0);assert.match(f.w.error,/mudaram/);
+});
 test('rascunho de criação mantém textos, ordem e conclusões sem cadastrar missão antes da confirmação',()=>{
  const f=fixture(),before=structuredClone(f.state);f.w.openSubtaskEditor(null);f.w.moveSubtaskDraft(1,-1);f.w.toggleSubtaskDraft(0);f.w.saveSubtaskEditor();assert.equal(f.field.value,'B\nA');assert.equal(f.ui.createTaskSubtasks[0].completed,true);assert.equal(f.writes.length,0);assert.deepEqual(f.state,before);
 });
