@@ -8,7 +8,7 @@ const plain=v=>JSON.parse(JSON.stringify(v));
 function engine(overrides={}) {
  const elements={},c={state:{coins:100,energy:60,xp:12345,stats:{},customRewards:[],rewardPurchases:[],unlockedBadges:[],prestige:{campaign:3},economy:{tacticalReserve:250,weeklyCoinsEarned:240},...overrides},uiState:{statsTab:'shop',confirm:{},alert:{},customPrompt:{}},
  document:{activeElement:null,getElementById:id=>elements[id]||null},render(){c.renders=(c.renders||0)+1;},
- window:{getCurrentCalendarWeekStartKey:()=> '2026-10-05',normalizePrestige:()=>c.state.prestige,changeEnergy:n=>c.state.energy=Math.min(100,c.state.energy+n),recordCampaignStat:()=>c.campaignStats=(c.campaignStats||0)+1,checkGameTriggers(){},unlockBadge:id=>{if(!c.state.unlockedBadges.includes(id))c.state.unlockedBadges.push(id);},showAlertModal:message=>c.alert=message,showToast(){},saveState:()=>c.saves=(c.saves||0)+1,showConfirmModal:(message,callback)=>{c.confirm=callback;c.message=message;},toggleStatsModal(){},bindFormDialog:(root,options)=>c.binding=options}};
+ window:{renderWorkFieldError:id=>`<p id="${id}-error" hidden></p>`,clearWorkFieldErrors(){},showWorkFieldError:(id,message)=>c.fieldError={id,message},getCurrentCalendarWeekStartKey:()=> '2026-10-05',normalizePrestige:()=>c.state.prestige,changeEnergy:n=>c.state.energy=Math.min(100,c.state.energy+n),recordCampaignStat:()=>c.campaignStats=(c.campaignStats||0)+1,checkGameTriggers(){},unlockBadge:id=>{if(!c.state.unlockedBadges.includes(id))c.state.unlockedBadges.push(id);},showAlertModal:message=>c.alert=message,showToast(){},saveState:()=>c.saves=(c.saves||0)+1,showConfirmModal:(message,callback)=>{c.confirm=callback;c.message=message;},toggleStatsModal(){},bindFormDialog:(root,options)=>c.binding=options}};
  runInNewContext([
  section('const REWARDS_SHOP =','const TASK_NATURES ='),section('window.normalizeEconomy =','window.getTaskNature ='),section('window.setRewardTarget =','window.resetTacticalCoins ='),
  section('window.getRewardSource =','window.endDay ='),section('window.escapeHtml =','// Ponte temporária'),section('window.formatCampaignDate =','window.renderNextCampaignBadge ='),section('window.captureQGDialog =','function renderQGContent()'),
@@ -129,10 +129,29 @@ test('alterar configurações invalida resgate pendente e editores antigos não 
 });
 test('configurações persistidas são aplicadas na inicialização, antes dos handlers visuais, e exportam em JSON',()=>{
  const c=engine();c.window.setRewardTarget('default','r2');c.window.openRewardEditor('default','r2');c.window.setRewardEditDraft('duration','120');c.window.setRewardEditDraft('cost','450');c.window.saveRewardConfiguration();const exported=JSON.stringify(c.state);
- const early={state:JSON.parse(exported),window:{getCurrentCalendarWeekStartKey:()=> '2026-10-05'}};
+ const early={state:JSON.parse(exported),window:{renderWorkFieldError:id=>`<p id="${id}-error" hidden></p>`,clearWorkFieldErrors(){},showWorkFieldError:(id,message)=>c.fieldError={id,message},getCurrentCalendarWeekStartKey:()=> '2026-10-05'}};
  runInNewContext(section('const REWARDS_SHOP =','const TASK_NATURES =')+section('window.normalizeEconomy =','window.getTaskNature ='),early);
  assert.equal(early.window.getRewardSource,undefined);assert.ok(app.indexOf('window.getOfficialReward =')<app.indexOf('window.validateState();'));
  early.window.normalizeEconomy();assert.equal(early.state.economy.targetReward.cost,450);assert.equal(early.state.economy.targetReward.title,'Videogame · 2 h');assert.equal(early.window.getOfficialReward('r2').durationMinutes,120);
  const reloaded=engine(JSON.parse(exported));assert.match(reloaded.window.renderRewardCatalog().split('<details')[0],/Pequenas/);reloaded.window.setRewardGroup('medium');assert.match(reloaded.window.renderRewardCatalog(),/450 MT/);assert.match(reloaded.window.renderRewardCatalog(),/2 h/);
  early.state.rewardOverrides.r2={cost:0,durationMinutes:-1,name:'',icon:'<img>'};const fallback=early.window.getOfficialReward('r2');assert.equal(fallback.cost,220);assert.equal(fallback.durationMinutes,30);assert.equal(fallback.name,'Videogame');assert.equal(fallback.icon,'gamepad-2');
+});
+
+
+test('erro de cadastro aponta o primeiro campo inválido sem gravar nem apagar o rascunho',()=>{
+ const c=engine();const before=JSON.stringify(c.state);c.uiState.rewardDraft={title:'',cost:'1.5',duration:'-2'};
+ c.field('custom-reward-title','');c.field('custom-reward-cost','1.5');c.field('custom-reward-duration','-2');
+ c.window.addCustomReward();assert.equal(c.fieldError.id,'custom-reward-title');
+ c.field('custom-reward-title','Opção fictícia');c.window.addCustomReward();assert.equal(c.fieldError.id,'custom-reward-cost');
+ c.field('custom-reward-cost','50');c.window.addCustomReward();assert.equal(c.fieldError.id,'custom-reward-duration');
+ assert.equal(JSON.stringify(c.state),before);assert.equal(c.saves,undefined);assert.equal(c.uiState.rewardDraft.duration,'-2');
+});
+
+test('erro de edição mantém alvo, saldos, histórico e rascunho sem salvamento',()=>{
+ const c=engine();c.window.setRewardTarget('default','r1');c.window.openRewardEditor('default','r1');const before=JSON.stringify(c.state),saves=c.saves;
+ for(const [field,value,id] of [['name','','reward-edit-name'],['cost','49','reward-edit-cost'],['duration','2.5','reward-edit-duration']]){
+  c.window.setRewardEditDraft(field,value);c.window.saveRewardConfiguration();assert.equal(c.fieldError.id,id);
+  assert.equal(JSON.stringify(c.state),before);assert.equal(c.saves,saves);assert.equal(c.uiState.rewardEditor.draft[field],value);
+  c.window.setRewardEditDraft(field,field==='name'?'Opção fictícia':field==='cost'?'50':'');
+ }
 });

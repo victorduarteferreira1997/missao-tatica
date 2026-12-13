@@ -20,7 +20,7 @@ function engine(overrides = {}) {
         state, uiState: { statsTab: 'roadmap' },
         daysOfWeek: [{ id: 'monday' }, { id: 'tuesday' }],
         setTimeout: () => 0, render() {},
-        window: { guardAccountCallback:fn=>fn,
+        window: { renderWorkFieldError:id=>`<p id="${id}-error" hidden></p>`, guardAccountCallback:fn=>fn,
             getCurrentCalendarWeekStartKey: () => '2026-10-05',
             showToast() {}, showAlertModal(message) { this.alertForTest = message; },
             showConfirmModal(message, callback) { this.confirmMessageForTest = message; this.confirmForTest = callback; },

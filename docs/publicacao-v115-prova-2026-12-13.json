@@ -1,0 +1,26 @@
+{
+  "version": "v1.9.115-ritual-field-feedback",
+  "checks": [
+    {
+      "resource": "app.html",
+      "status": 200,
+      "matchesLocal": true,
+      "sha256": "5790af7701c557e40e5428d7eb7b487b4b0440ebd4fb478f02a5430e59181fc5"
+    },
+    {
+      "resource": "ui/ritual_experience.v1.css?v=1.9.115",
+      "status": 200,
+      "matchesLocal": true,
+      "sha256": "fa2b1316fb199b57f2edd03bb41de539055ff7b2cd9251a9ac22c11fb0d3bf8e"
+    },
+    {
+      "resource": "ui/mission_feedback.v1.css?v=1.9.115",
+      "status": 200,
+      "matchesLocal": true,
+      "sha256": "b2a66abbbdcdf5880e78786991ddaaf1845dd046c5352e205a6e57edd1a70bce"
+    }
+  ],
+  "deploymentRun": 49180542674,
+  "merge": "4e81a4dca9c6e5a57a3394a33bdd247fdd84e40d",
+  "pr": 60
+}
