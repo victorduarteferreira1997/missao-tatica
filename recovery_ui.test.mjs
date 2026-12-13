@@ -125,6 +125,8 @@ test('sugestões preenchem o formulário sem cadastrar automaticamente; valores 
     ctx.window.chooseRitualSuggestion(1); assert.equal(ctx.state.routineData.rituals.length,0);
     assert.equal(ctx.document.getElementById('ritual-title').value,'Planejar 3 prioridades');
     ctx.document.getElementById('ritual-xp').value='500'; ctx.document.getElementById('ritual-energy').value='-200';
+    ctx.window.addRitual(); assert.equal(ctx.state.routineData.rituals.length,0); assert.equal(ctx.window.fieldError.id,'ritual-xp');
+    ctx.document.getElementById('ritual-xp').value='100'; ctx.document.getElementById('ritual-energy').value='-100';
     ctx.window.addRitual(); const ritual=ctx.state.routineData.rituals[0]; assert.equal(ritual.xp,100); assert.equal(ritual.energyDelta,-100);
     assert.equal(ctx.uiState.recoverySections['ritual-create'],false);
 });
@@ -187,4 +189,24 @@ test('corrigir recarga inválida salva os números informados e aceita XP opcion
     ctx.window.addRechargeAction();const action=ctx.state.rechargeData.actions.at(-1);
     assert.equal(action.duration,240);assert.equal(action.energyGain,100);assert.equal(action.xp,0);
     assert.equal(ctx.window.saves,1);
+});
+
+
+test('ritual inválido não arredonda XP/HP nem modifica registros ou saldos', () => {
+    const ctx=engine();
+    const valid={'ritual-title':'Ritual fictício','ritual-period':'night','ritual-xp':'0','ritual-energy':'-5'};
+    for(const [id,value] of Object.entries(valid))ctx.field(id,value);
+    const before=JSON.stringify(ctx.state);
+    for(const [id,value] of [['ritual-title',' '],['ritual-period','invalid'],['ritual-xp','2.5'],['ritual-xp',''],['ritual-xp','101'],['ritual-energy','-2.5'],['ritual-energy',''],['ritual-energy','-101'],['ritual-energy','101']]){
+        ctx.field(id,value);ctx.window.addRitual();assert.equal(ctx.window.fieldError.id,id);
+        assert.equal(JSON.stringify(ctx.state),before);assert.equal(ctx.window.saves,undefined);ctx.field(id,valid[id]);
+    }
+});
+
+test('ritual válido conserva XP zero e consumo de HP e não repete conclusão diária', () => {
+    const ctx=engine({energy:50});
+    for(const [id,value] of Object.entries({'ritual-title':'Ritual fictício','ritual-period':'night','ritual-xp':'0','ritual-energy':'-5'}))ctx.field(id,value);
+    ctx.window.addRitual();const ritual=ctx.state.routineData.rituals.at(-1);
+    assert.equal(ritual.xp,0);assert.equal(ritual.energyDelta,-5);ctx.window.completeRitual(ritual.id);ctx.window.completeRitual(ritual.id);
+    assert.equal(ctx.state.energy,45);assert.equal(ctx.state.xp,200);assert.equal(ctx.state.routineData.logs.length,1);
 });
