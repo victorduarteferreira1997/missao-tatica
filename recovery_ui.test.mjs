@@ -13,7 +13,7 @@ function engine(overrides={}) {
             rechargeData: { actions: [], logs: [] }, routineData: { rituals: [], logs: [] }, ...overrides },
         uiState: { confirm: {}, alert: {} }, document: { getElementById: id => elements[id] || null, activeElement: null },
         Date: FixedDate, render() {},
-        window: { showToast() {}, showAlertModal(message) { this.alertMessage = message; },
+        window: { renderWorkFieldError: id => `<p id="${id}-error" hidden></p>`, clearWorkFieldErrors() {}, showWorkFieldError(id,message) { this.fieldError={id,message}; }, showToast() {}, showAlertModal(message) { this.alertMessage = message; },
             showConfirmModal(message, callback) { this.confirmMessage = message; this.confirmCallback = callback; },
             normalizePrestige: () => ctx.state.prestige, checkLevelUp() {}, checkGameTriggers() {},
             saveState() { this.saves = (this.saves || 0) + 1; }, bindFormDialog() {} }
@@ -164,4 +164,27 @@ test('reconstruir a tela mantém campos, rolagem e foco; salvar não ressuscita 
     ctx.window.clearRecoveryDraft('recharge'); ctx.window.captureRecoveryDialogs(root);
     assert.equal(ctx.uiState.recoveryDrafts.recharge,undefined);
     input.value=''; ctx.window.bindRecoveryDialogs(root,snapshots); assert.equal(input.value,'');
+});
+
+
+test('recarga inválida não trunca números, limita valores silenciosamente nem altera dados', () => {
+    const ctx=engine();
+    const valid={'recharge-title':'Pausa fictícia','recharge-energy':'10','recharge-duration':'5','recharge-xp':'0'};
+    for(const [id,value] of Object.entries(valid))ctx.field(id,value);
+    const before=JSON.stringify(ctx.state);
+    for(const [id,value] of [['recharge-title','  '],['recharge-duration','2.5'],['recharge-duration',''],['recharge-duration','241'],['recharge-energy','101'],['recharge-energy','-1'],['recharge-energy','1.5'],['recharge-xp','0.5'],['recharge-xp','101']]){
+        ctx.field(id,value);ctx.window.addRechargeAction();
+        assert.equal(ctx.window.fieldError.id,id);
+        assert.equal(JSON.stringify(ctx.state),before);
+        assert.equal(ctx.window.saves,undefined);
+        ctx.field(id,valid[id]);
+    }
+});
+
+test('corrigir recarga inválida salva os números informados e aceita XP opcional vazio', () => {
+    const ctx=engine();
+    for(const [id,value] of Object.entries({'recharge-title':'Pausa fictícia','recharge-energy':'100','recharge-duration':'240','recharge-xp':''}))ctx.field(id,value);
+    ctx.window.addRechargeAction();const action=ctx.state.rechargeData.actions.at(-1);
+    assert.equal(action.duration,240);assert.equal(action.energyGain,100);assert.equal(action.xp,0);
+    assert.equal(ctx.window.saves,1);
 });

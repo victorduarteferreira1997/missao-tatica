@@ -1,0 +1,20 @@
+{
+  "version": "v1.9.113-subtask-drag-stale",
+  "checks": [
+    {
+      "resource": "app.html",
+      "status": 200,
+      "matchesLocal": true,
+      "sha256": "f2d4bc449da6686d35cef15fff63501bcc01ef776eaeddfeada5f0d9e8a25a62"
+    },
+    {
+      "resource": "ui/subtasks.v1.js?v=1.9.113",
+      "status": 200,
+      "matchesLocal": true,
+      "sha256": "a1bcf37f38b7bd77ec4e14f43208b31c701b9a0ec14993d0bf19df4fcdbf0a63"
+    }
+  ],
+  "deploymentRun": 49177515079,
+  "merge": "366f99d214cd880e9f1827aeadea1aa42d67831b",
+  "pr": 58
+}
