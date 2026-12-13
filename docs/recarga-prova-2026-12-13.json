@@ -1,0 +1,406 @@
+{
+  "baselineBug": [
+    {
+      "id": "custom-recharge-1792681200000",
+      "title": "QA Recarga duração fracionada",
+      "description": "Recarga personalizada para recuperar bateria executiva.",
+      "icon": "battery-charging",
+      "energyGain": 10,
+      "duration": 2,
+      "xp": 0,
+      "type": "custom",
+      "active": true,
+      "isDefault": false,
+      "createdAt": "2026-10-22T15:00:00.000Z"
+    }
+  ],
+  "invalid": {
+    "writes": 0,
+    "energy": 100,
+    "actions": 9
+  },
+  "errors": [
+    {
+      "focus": true,
+      "id": "recharge-duration",
+      "invalid": "true",
+      "message": "Informe uma duração inteira de 1 a 240 minutos."
+    },
+    {
+      "focus": true,
+      "id": "recharge-energy",
+      "invalid": "true",
+      "message": "Informe o HP recuperado de 1 a 100, em número inteiro."
+    },
+    {
+      "focus": true,
+      "id": "recharge-xp",
+      "invalid": "true",
+      "message": "Informe o XP de 0 a 100, em número inteiro."
+    }
+  ],
+  "matrix": [
+    {
+      "width": 1280,
+      "text": 200,
+      "bodyScroll": 1184,
+      "bodyWidth": 1184,
+      "docScroll": 1265,
+      "docWidth": 1280,
+      "focus": "recharge-title",
+      "font": "Inter, \"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "headerHeight": 187.546875,
+      "invalid": "true"
+    },
+    {
+      "width": 1280,
+      "text": 100,
+      "bodyScroll": 879,
+      "bodyWidth": 879,
+      "docScroll": 1265,
+      "docWidth": 1280,
+      "focus": "recharge-title",
+      "font": "Inter, \"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "headerHeight": 100.984375,
+      "invalid": "true"
+    },
+    {
+      "width": 768,
+      "text": 200,
+      "bodyScroll": 672,
+      "bodyWidth": 672,
+      "docScroll": 753,
+      "docWidth": 768,
+      "focus": "recharge-title",
+      "font": "Inter, \"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "headerHeight": 187.546875,
+      "invalid": "true"
+    },
+    {
+      "width": 768,
+      "text": 100,
+      "bodyScroll": 704,
+      "bodyWidth": 704,
+      "docScroll": 753,
+      "docWidth": 768,
+      "focus": "recharge-title",
+      "font": "Inter, \"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "headerHeight": 94.265625,
+      "invalid": "true"
+    },
+    {
+      "width": 390,
+      "text": 200,
+      "bodyScroll": 309,
+      "bodyWidth": 309,
+      "docScroll": 390,
+      "docWidth": 390,
+      "focus": "recharge-title",
+      "font": "Inter, \"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "headerHeight": 305.9375,
+      "invalid": "true"
+    },
+    {
+      "width": 390,
+      "text": 100,
+      "bodyScroll": 341,
+      "bodyWidth": 341,
+      "docScroll": 390,
+      "docWidth": 390,
+      "focus": "recharge-title",
+      "font": "Inter, \"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "headerHeight": 108.65625,
+      "invalid": "true"
+    }
+  ],
+  "fullSavedStatePreserved": true,
+  "saved": {
+    "actions": [
+      {
+        "id": "pausa-consciente",
+        "title": "Pausa consciente",
+        "icon": "pause-circle",
+        "description": "Pausa curta, sem tela, olhando para longe e reduzindo carga mental.",
+        "energyGain": 12,
+        "duration": 5,
+        "xp": 0,
+        "type": "pause",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "almoco-sem-tela",
+        "title": "Almoço sem tela",
+        "icon": "utensils",
+        "description": "Refeição com pausa real. Ideal para sair do modo execução contínua.",
+        "energyGain": 30,
+        "duration": 30,
+        "xp": 0,
+        "type": "meal",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "cochilo-curto",
+        "title": "Cochilo curto",
+        "icon": "bed",
+        "description": "Descanso breve para recuperar alerta sem transformar a tarde em hibernação.",
+        "energyGain": 35,
+        "duration": 20,
+        "xp": 0,
+        "type": "nap",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "caminhada-leve",
+        "title": "Caminhada leve",
+        "icon": "footprints",
+        "description": "Movimento leve para oxigenar, mudar contexto e baixar tensão acumulada.",
+        "energyGain": 20,
+        "duration": 10,
+        "xp": 0,
+        "type": "movement",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "alongamento-mobilidade",
+        "title": "Alongamento rápido",
+        "icon": "accessibility",
+        "description": "Soltar pescoço, ombros, lombar e respiração antes de voltar ao foco.",
+        "energyGain": 15,
+        "duration": 7,
+        "xp": 0,
+        "type": "movement",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "respiracao-baixa-carga",
+        "title": "Respiração 4–6",
+        "icon": "wind",
+        "description": "Respirar de forma lenta por alguns minutos para reduzir ativação e retomar controle.",
+        "energyGain": 12,
+        "duration": 4,
+        "xp": 0,
+        "type": "breathing",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "jogo-curto",
+        "title": "Partida curta controlada",
+        "icon": "gamepad-2",
+        "description": "Lazer breve e intencional. Use com limite de tempo para não virar fuga.",
+        "energyGain": 15,
+        "duration": 15,
+        "xp": 0,
+        "type": "leisure",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "luz-natural",
+        "title": "Luz natural",
+        "icon": "sun",
+        "description": "Alguns minutos de claridade natural para sinalizar vigília e quebrar a inércia.",
+        "energyGain": 10,
+        "duration": 5,
+        "xp": 0,
+        "type": "environment",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "oracao-meditacao",
+        "title": "Oração ou meditação",
+        "icon": "sparkles",
+        "description": "Silêncio, presença e respiração para recuperar direção antes da próxima missão.",
+        "energyGain": 14,
+        "duration": 8,
+        "xp": 0,
+        "type": "mental",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "custom-recharge-1792681200000",
+        "title": "QA Pausa de leitura",
+        "description": "Recarga personalizada para recuperar bateria executiva.",
+        "icon": "battery-charging",
+        "energyGain": 10,
+        "duration": 7,
+        "xp": 0,
+        "type": "custom",
+        "active": true,
+        "isDefault": false,
+        "createdAt": "2026-10-22T15:00:00.000Z"
+      }
+    ],
+    "logs": [
+      {
+        "id": 1792681200000,
+        "actionId": "custom-recharge-1792681200000",
+        "title": "QA Pausa de leitura",
+        "type": "custom",
+        "duration": 7,
+        "energyGainPlanned": 10,
+        "energyGainApplied": 10,
+        "xpAwarded": 0,
+        "xpCampaign": 1,
+        "beforeEnergy": 45,
+        "afterEnergy": 55,
+        "date": "2026-10-22T15:00:00.000Z",
+        "campaignId": 1
+      }
+    ]
+  },
+  "reloaded": {
+    "actions": [
+      {
+        "id": "pausa-consciente",
+        "title": "Pausa consciente",
+        "icon": "pause-circle",
+        "description": "Pausa curta, sem tela, olhando para longe e reduzindo carga mental.",
+        "energyGain": 12,
+        "duration": 5,
+        "xp": 0,
+        "type": "pause",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "almoco-sem-tela",
+        "title": "Almoço sem tela",
+        "icon": "utensils",
+        "description": "Refeição com pausa real. Ideal para sair do modo execução contínua.",
+        "energyGain": 30,
+        "duration": 30,
+        "xp": 0,
+        "type": "meal",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "cochilo-curto",
+        "title": "Cochilo curto",
+        "icon": "bed",
+        "description": "Descanso breve para recuperar alerta sem transformar a tarde em hibernação.",
+        "energyGain": 35,
+        "duration": 20,
+        "xp": 0,
+        "type": "nap",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "caminhada-leve",
+        "title": "Caminhada leve",
+        "icon": "footprints",
+        "description": "Movimento leve para oxigenar, mudar contexto e baixar tensão acumulada.",
+        "energyGain": 20,
+        "duration": 10,
+        "xp": 0,
+        "type": "movement",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "alongamento-mobilidade",
+        "title": "Alongamento rápido",
+        "icon": "accessibility",
+        "description": "Soltar pescoço, ombros, lombar e respiração antes de voltar ao foco.",
+        "energyGain": 15,
+        "duration": 7,
+        "xp": 0,
+        "type": "movement",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "respiracao-baixa-carga",
+        "title": "Respiração 4–6",
+        "icon": "wind",
+        "description": "Respirar de forma lenta por alguns minutos para reduzir ativação e retomar controle.",
+        "energyGain": 12,
+        "duration": 4,
+        "xp": 0,
+        "type": "breathing",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "jogo-curto",
+        "title": "Partida curta controlada",
+        "icon": "gamepad-2",
+        "description": "Lazer breve e intencional. Use com limite de tempo para não virar fuga.",
+        "energyGain": 15,
+        "duration": 15,
+        "xp": 0,
+        "type": "leisure",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "luz-natural",
+        "title": "Luz natural",
+        "icon": "sun",
+        "description": "Alguns minutos de claridade natural para sinalizar vigília e quebrar a inércia.",
+        "energyGain": 10,
+        "duration": 5,
+        "xp": 0,
+        "type": "environment",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "oracao-meditacao",
+        "title": "Oração ou meditação",
+        "icon": "sparkles",
+        "description": "Silêncio, presença e respiração para recuperar direção antes da próxima missão.",
+        "energyGain": 14,
+        "duration": 8,
+        "xp": 0,
+        "type": "mental",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "custom-recharge-1792681200000",
+        "title": "QA Pausa de leitura",
+        "description": "Recarga personalizada para recuperar bateria executiva.",
+        "icon": "battery-charging",
+        "energyGain": 10,
+        "duration": 7,
+        "xp": 0,
+        "type": "custom",
+        "active": true,
+        "isDefault": false,
+        "createdAt": "2026-10-22T15:00:00.000Z"
+      }
+    ],
+    "logs": [
+      {
+        "id": 1792681200000,
+        "actionId": "custom-recharge-1792681200000",
+        "title": "QA Pausa de leitura",
+        "type": "custom",
+        "duration": 7,
+        "energyGainPlanned": 10,
+        "energyGainApplied": 10,
+        "xpAwarded": 0,
+        "xpCampaign": 1,
+        "beforeEnergy": 45,
+        "afterEnergy": 55,
+        "date": "2026-10-22T15:00:00.000Z",
+        "campaignId": 1
+      }
+    ]
+  },
+  "balances": {
+    "energy": 55,
+    "xp": 0,
+    "coins": 0
+  }
+}

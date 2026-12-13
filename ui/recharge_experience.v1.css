@@ -1,0 +1,8 @@
+/* Keep useful form space when text is enlarged, including narrow dialogs. */
+#recharge-module-dialog>header{padding:16px;gap:12px}
+#recharge-module-dialog>header>div{min-width:0;flex:1}
+#recharge-module-close{width:44px;height:44px}
+#recharge-module-close i,#recharge-module-close svg{width:20px;height:20px}
+#recharge-module-body{padding:16px}
+#recharge-create-section{padding:16px}
+#recharge-module-body input{scroll-margin-block:3rem}
