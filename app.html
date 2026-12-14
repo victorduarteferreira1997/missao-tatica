@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Missão Tática da Semana</title>
-    <meta name="app-build" content="v1.9.115-ritual-field-feedback">
+    <meta name="app-build" content="v1.9.116-qg-field-feedback">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <!-- Ícone simplificado para abas, favoritos e atalhos -->
     <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon-v2.svg">
@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="ui/experience.v2.css?v=1.9.107">
     <link rel="stylesheet" href="ui/radar_experience.v1.css?v=1.9.107">
     <link rel="stylesheet" href="ui/planning_experience.v1.css?v=1.9.107">
-    <link rel="stylesheet" href="ui/mission_feedback.v1.css?v=1.9.115">
+    <link rel="stylesheet" href="ui/mission_feedback.v1.css?v=1.9.116">
     <link rel="stylesheet" href="ui/settings_experience.v1.css?v=1.9.107">
     <link rel="stylesheet" href="ui/study_experience.v1.css?v=1.9.112">
     <link rel="stylesheet" href="ui/library_experience.v1.css?v=1.9.107">
@@ -202,7 +202,7 @@
         // ==========================================
         // CONFIGURAÇÕES FIREBASE
         // ==========================================
-        const APP_VERSION = 'v1.9.115';
+        const APP_VERSION = 'v1.9.116';
         const updateAppView = createViewUpdater(document);
         window.renderMissionRowIsland=(id,html)=>updateAppView.island(id,html);
         const firebaseConfig = {
@@ -3026,11 +3026,12 @@
         window.saveRewardConfiguration = function() {
             const editor = uiState.rewardEditor;
             if (!window.isCurrentRewardEditor(editor)) { window.showAlertModal('A recompensa ou a campanha mudou. Reabra a configuração para continuar.'); return; }
+            window.clearWorkFieldErrors('reward-edit-name', 'reward-edit-cost', 'reward-edit-duration');
             const name = String(editor.draft.name || '').trim(), desc = String(editor.draft.desc || '').trim();
             const cost = Number(editor.draft.cost), durationMinutes = window.parseRewardDuration(editor.draft.duration);
-            if (!name) { window.showAlertModal('Informe o nome da recompensa.'); return; }
-            if (!window.isValidRewardCost(cost)) { window.showAlertModal('Informe um custo inteiro de pelo menos 50 MT.'); return; }
-            if (durationMinutes === undefined) { window.showAlertModal('A duração deve ser um número inteiro positivo de minutos. Deixe em branco se não houver duração.'); return; }
+            if (!name) { window.showWorkFieldError('reward-edit-name', 'Informe o nome da recompensa.'); return; }
+            if (!window.isValidRewardCost(cost)) { window.showWorkFieldError('reward-edit-cost', 'Informe um custo inteiro de pelo menos 50 MT.'); return; }
+            if (durationMinutes === undefined) { window.showWorkFieldError('reward-edit-duration', 'A duração deve ser um número inteiro positivo de minutos. Deixe em branco se não houver duração.'); return; }
             const version = `${Date.now()}-${Math.random().toString(36).slice(2,9)}`;
             if (editor.type === 'default') {
                 if (!state.rewardOverrides || typeof state.rewardOverrides !== 'object' || Array.isArray(state.rewardOverrides)) state.rewardOverrides = {};
@@ -3089,9 +3090,10 @@
             const cost = Number(document.getElementById('custom-reward-cost')?.value);
             const desc = document.getElementById('custom-reward-desc')?.value.trim() || '';
             const durationMinutes = window.parseRewardDuration(document.getElementById('custom-reward-duration')?.value);
-            if (durationMinutes === undefined) { window.showAlertModal('Informe uma duração inteira positiva, ou deixe em branco.'); return; }
-            if (!title) { window.showAlertModal('Informe um título para a recompensa.'); return; }
-            if (!window.isValidRewardCost(cost)) { window.showAlertModal('Informe um custo inteiro de pelo menos 50 MT.'); return; }
+            window.clearWorkFieldErrors('custom-reward-title', 'custom-reward-cost', 'custom-reward-duration');
+            if (!title) { window.showWorkFieldError('custom-reward-title', 'Informe um título para a recompensa.'); return; }
+            if (!window.isValidRewardCost(cost)) { window.showWorkFieldError('custom-reward-cost', 'Informe um custo inteiro de pelo menos 50 MT.'); return; }
+            if (durationMinutes === undefined) { window.showWorkFieldError('custom-reward-duration', 'Informe uma duração inteira positiva, ou deixe em branco.'); return; }
             state.customRewards ||= [];
             state.customRewards.push({ id: `custom-${Date.now()}-${Math.random().toString(36).slice(2,9)}`, name:title, title:window.formatRewardTitle(title,durationMinutes), durationMinutes, cost, desc, icon: 'gift', createdAt: new Date().toISOString(), active: true });
             uiState.rewardDraft = {}; uiState.rewardGroup = 'custom';
@@ -7630,7 +7632,7 @@
         window.renderRewardEditor = function() {
             const editor = uiState.rewardEditor;
             if (!editor) return '';
-            const field = (key,label,type='text',extra='') => `<label for="reward-edit-${key}" class="block text-xs font-semibold text-slate-400">${label}<input id="reward-edit-${key}" type="${type}" value="${window.escapeHtml(editor.draft[key] ?? '')}" oninput="window.setRewardEditDraft('${key}',this.value)" ${extra} class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm text-white focus:border-indigo-400 outline-none"></label>`;
+            const field = (key,label,type='text',extra='') => `<div><label for="reward-edit-${key}" class="block text-xs font-semibold text-slate-400">${label}<input id="reward-edit-${key}" type="${type}" value="${window.escapeHtml(editor.draft[key] ?? '')}" oninput="window.setRewardEditDraft('${key}',this.value);window.clearWorkFieldError(this)" ${extra} class="min-h-11 min-w-0 mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm text-white focus:border-indigo-400 outline-none"></label>${window.renderWorkFieldError('reward-edit-'+key)}</div>`;
             return `<section id="reward-editor" aria-labelledby="reward-editor-title" class="rounded-xl border border-indigo-700/70 bg-indigo-950/20 p-4 mb-5"><h4 id="reward-editor-title" class="font-bold text-white text-sm">Configurar recompensa</h4><p class="text-xs text-slate-400 mt-1 mb-4">Defina uma opção que faça sentido para você. Alterações valem para próximos resgates e atualizam o alvo correspondente. As moedas já gastas e o histórico ficam preservados.</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${field('name','Nome')}${field('cost','Custo em MT (mínimo 50)','number','min="50" step="1"')}${field('duration','Duração em minutos (opcional)','number','min="1" step="1"')}${field('desc','Descrição (opcional)')}</div><p class="text-xs text-slate-500 mt-2">Ex.: 120 minutos = 2 horas. Você escolhe o custo em MT; ele não muda automaticamente com a duração.</p><div class="flex flex-wrap gap-2 mt-4"><button type="button" onclick="window.saveRewardConfiguration()" class="px-4 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold">Salvar ajustes</button><button type="button" onclick="window.closeRewardEditor()" class="px-4 py-2.5 rounded-lg border border-slate-700 text-slate-300 text-sm">Cancelar</button>${editor.type==='default' ? '<button type="button" onclick="window.restoreOfficialRewardDefaults()" class="px-3 py-2.5 rounded-lg text-slate-400 hover:text-slate-200 text-xs sm:ml-auto">Restaurar padrão</button>' : ''}</div></section>`;
         };
         window.renderRewardCard = function(reward, type, total) {
@@ -7650,7 +7652,7 @@
             const rewards = group === 'custom' ? custom.filter(r => r.active !== false).map(r => ({reward:r,type:'custom'})) : group === 'all' ? [...official.map(r=>({reward:r,type:'default'})),...custom.filter(r=>r.active!==false).map(r=>({reward:r,type:'custom'}))] : official.filter(r=>group==='small' ? r.cost<=250 : group==='medium' ? r.cost>250&&r.cost<=900 : r.cost>900).map(r=>({reward:r,type:'default'}));
             const section = (key,title,body) => `<details ${uiState.rewardSections?.[key] ? 'open' : ''} ontoggle="if(this.isConnected)window.setRewardSection('${key}',this.open)" class="rounded-xl border border-slate-800 px-4 py-3 mt-4"><summary class="cursor-pointer text-sm font-semibold text-slate-300">${title}</summary><div class="pt-4">${body}</div></details>`;
             let html = `<section id="qg-rewards" class="scroll-mt-6"><h3 class="text-lg font-bold text-white">Escolha sua próxima recompensa</h3><p class="text-sm text-slate-400 mt-1 mb-4">MT são moedas do aplicativo. Resgatar registra sua escolha; você realiza a recompensa. Descanso e necessidades básicas continuam livres, sem gastar moedas.</p>${window.renderRewardEditor()}<div class="flex flex-wrap gap-2 mb-4" aria-label="Filtrar recompensas">${[['small','Pequenas · até 250 MT'],['medium','Médias · 251–900 MT'],['large','Grandes · acima de 900 MT'],['custom','Suas recompensas'],['all','Todas']].map(([id,label])=>`<button type="button" aria-pressed="${group===id}" onclick="window.setRewardGroup('${id}')" class="px-3 py-2 rounded-lg text-xs font-semibold border focus-visible:ring-2 focus-visible:ring-indigo-300 ${group===id ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-slate-950 border-slate-700 text-slate-300 hover:bg-slate-800'}">${label}</button>`).join('')}</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${rewards.map(r=>window.renderRewardCard(r.reward,r.type,total)).join('') || '<p class="text-sm text-slate-400 sm:col-span-2">Você ainda não tem recompensas personalizadas. Crie uma abaixo.</p>'}</div>`;
-            const draft = uiState.rewardDraft || {}, field = (id,label,type,value,extra='') => `<label for="custom-reward-${id}" class="block text-xs font-semibold text-slate-400">${label}<input id="custom-reward-${id}" type="${type}" value="${window.escapeHtml(value || '')}" oninput="window.setRewardDraft('${id}',this.value)" ${extra} class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm text-white focus:border-indigo-400 outline-none"></label>`;
+            const draft = uiState.rewardDraft || {}, field = (id,label,type,value,extra='') => `<div><label for="custom-reward-${id}" class="block text-xs font-semibold text-slate-400">${label}<input id="custom-reward-${id}" type="${type}" value="${window.escapeHtml(value || '')}" oninput="window.setRewardDraft('${id}',this.value);window.clearWorkFieldError(this)" ${extra} class="min-h-11 min-w-0 mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm text-white focus:border-indigo-400 outline-none"></label>${window.renderWorkFieldError('custom-reward-'+id)}</div>`;
             html += section('create','Criar recompensa personalizada',`<div class="space-y-3"><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${field('title','Título','text',draft.title)}${field('cost','Custo em MT (mínimo 50)','number',draft.cost,'min="50" step="1"')}</div>${field('duration','Duração em minutos (opcional)','number',draft.duration,'min="1" step="1"')}${field('desc','Descrição (opcional)','text',draft.desc)}<button type="button" onclick="window.addCustomReward()" class="px-4 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold">Criar recompensa</button></div>`);
             if (custom.length) html += section('manage','Gerenciar personalizadas',`<p class="text-xs text-slate-400 mb-3">Arquivar retira a opção do catálogo e preserva seus resgates.</p><div class="space-y-2">${custom.map(r=>`<div class="flex flex-wrap items-center justify-between gap-3 border border-slate-800 rounded-lg p-3"><div class="min-w-0 flex-1"><p class="text-sm text-slate-200 break-words">${window.escapeHtml(r.title)}</p><p class="text-xs text-slate-400">${window.escapeHtml(r.cost)} MT · ${r.active===false ? 'Arquivada' : 'Ativa'}</p></div><button type="button" onclick="window.${r.active===false ? 'restoreCustomReward' : 'deleteCustomReward'}(${window.rewardArgument(r.id)})" class="text-xs font-semibold text-slate-300 border border-slate-700 rounded-lg px-3 py-2">${r.active===false ? 'Restaurar' : 'Arquivar'}</button></div>`).join('')}</div>`);
             html += section('legacy','Catálogo anterior',`<p class="text-xs text-slate-400 mb-3">Opções mantidas para preservar alvos e resgates antigos. Você pode descansar e se alimentar independentemente de moedas.</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${REWARDS_SHOP.filter(r=>r.legacy).map(r=>window.renderRewardCard(window.getOfficialReward(r.id),'default',total)).join('')}</div>`);
