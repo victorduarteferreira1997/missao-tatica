@@ -1,0 +1,1104 @@
+{
+  "activeTab": "monday",
+  "focusMode": false,
+  "focusedTaskId": null,
+  "xp": 5088,
+  "level": 5,
+  "energy": 45,
+  "coins": 230,
+  "combo": 0,
+  "unlockedBadges": [
+    "primeiro_sangue",
+    "estrategista",
+    "frenesi",
+    "pomo_master",
+    "shopaholic",
+    "work_demon",
+    "legal_eagle",
+    "home_architect",
+    "deep_focus",
+    "perfect_day",
+    "estudante_tatico",
+    "operador_1_7_30",
+    "memoria_em_dia",
+    "arquivo_organizado",
+    "corpo_em_movimento",
+    "tesoureiro_tatico",
+    "blindagem_financeira",
+    "comandante_integrado",
+    "campanha_completa",
+    "veterano",
+    "legado",
+    "campaign_focus10",
+    "campaign_missions20"
+  ],
+  "tasks": [
+    {
+      "id": 100,
+      "text": "Missão fictícia 1 com histórico de execução",
+      "day": "monday",
+      "planningWeekStart": "2026-10-19",
+      "completed": true,
+      "completedAt": "2026-10-20T15:00:00Z",
+      "category": "work",
+      "time": "30 min",
+      "activityType": "task",
+      "xp": 0,
+      "energyCost": 0,
+      "subtasks": [],
+      "campaignId": 3
+    },
+    {
+      "id": 101,
+      "text": "Missão fictícia 2 com histórico de execução",
+      "day": "monday",
+      "planningWeekStart": "2026-10-19",
+      "completed": false,
+      "completedAt": null,
+      "category": "work",
+      "time": "30 min",
+      "activityType": "task",
+      "xp": 0,
+      "energyCost": 0,
+      "subtasks": [],
+      "campaignId": 3
+    },
+    {
+      "id": 102,
+      "text": "Missão fictícia 3 com histórico de execução",
+      "day": "tuesday",
+      "planningWeekStart": "2026-10-19",
+      "completed": true,
+      "completedAt": "2026-10-20T15:00:00Z",
+      "category": "work",
+      "time": "30 min",
+      "activityType": "task",
+      "xp": 0,
+      "energyCost": 0,
+      "subtasks": [],
+      "campaignId": 3
+    },
+    {
+      "id": 103,
+      "text": "Missão fictícia 4 com histórico de execução",
+      "day": "tuesday",
+      "planningWeekStart": "2026-10-19",
+      "completed": false,
+      "completedAt": null,
+      "category": "work",
+      "time": "30 min",
+      "activityType": "task",
+      "xp": 0,
+      "energyCost": 0,
+      "subtasks": [],
+      "campaignId": 3
+    },
+    {
+      "id": 104,
+      "text": "Missão fictícia 5 com histórico de execução",
+      "day": "wednesday",
+      "planningWeekStart": "2026-10-19",
+      "completed": true,
+      "completedAt": "2026-10-20T15:00:00Z",
+      "category": "work",
+      "time": "30 min",
+      "activityType": "task",
+      "xp": 0,
+      "energyCost": 0,
+      "subtasks": [],
+      "campaignId": 3
+    },
+    {
+      "id": 105,
+      "text": "Missão fictícia 6 com histórico de execução",
+      "day": "wednesday",
+      "planningWeekStart": "2026-10-19",
+      "completed": false,
+      "completedAt": null,
+      "category": "work",
+      "time": "30 min",
+      "activityType": "task",
+      "xp": 0,
+      "energyCost": 0,
+      "subtasks": [],
+      "campaignId": 3
+    },
+    {
+      "id": 106,
+      "text": "Missão fictícia 7 com histórico de execução",
+      "day": "thursday",
+      "planningWeekStart": "2026-10-19",
+      "completed": true,
+      "completedAt": "2026-10-20T15:00:00Z",
+      "category": "work",
+      "time": "30 min",
+      "activityType": "task",
+      "xp": 0,
+      "energyCost": 0,
+      "subtasks": [],
+      "campaignId": 3
+    },
+    {
+      "id": 107,
+      "text": "Missão fictícia 8 com histórico de execução",
+      "day": "thursday",
+      "planningWeekStart": "2026-10-19",
+      "completed": false,
+      "completedAt": null,
+      "category": "work",
+      "time": "30 min",
+      "activityType": "task",
+      "xp": 0,
+      "energyCost": 0,
+      "subtasks": [],
+      "campaignId": 3
+    },
+    {
+      "id": 108,
+      "text": "Missão fictícia 9 com histórico de execução",
+      "day": "friday",
+      "planningWeekStart": "2026-10-19",
+      "completed": true,
+      "completedAt": "2026-10-20T15:00:00Z",
+      "category": "work",
+      "time": "30 min",
+      "activityType": "task",
+      "xp": 0,
+      "energyCost": 0,
+      "subtasks": [],
+      "campaignId": 3
+    },
+    {
+      "id": 109,
+      "text": "Missão fictícia 10 com histórico de execução",
+      "day": "friday",
+      "planningWeekStart": "2026-10-19",
+      "completed": false,
+      "completedAt": null,
+      "category": "work",
+      "time": "30 min",
+      "activityType": "task",
+      "xp": 0,
+      "energyCost": 0,
+      "subtasks": [],
+      "campaignId": 3
+    },
+    {
+      "id": 110,
+      "text": "Missão fictícia 11 com histórico de execução",
+      "day": "saturday",
+      "planningWeekStart": "2026-10-19",
+      "completed": true,
+      "completedAt": "2026-10-20T15:00:00Z",
+      "category": "work",
+      "time": "30 min",
+      "activityType": "task",
+      "xp": 0,
+      "energyCost": 0,
+      "subtasks": [],
+      "campaignId": 3
+    },
+    {
+      "id": 111,
+      "text": "Missão fictícia 12 com histórico de execução",
+      "day": "saturday",
+      "planningWeekStart": "2026-10-19",
+      "completed": false,
+      "completedAt": null,
+      "category": "work",
+      "time": "30 min",
+      "activityType": "task",
+      "xp": 0,
+      "energyCost": 0,
+      "subtasks": [],
+      "campaignId": 3
+    },
+    {
+      "id": 112,
+      "text": "Missão fictícia 13 com histórico de execução",
+      "day": "sunday",
+      "planningWeekStart": "2026-10-19",
+      "completed": true,
+      "completedAt": "2026-10-20T15:00:00Z",
+      "category": "work",
+      "time": "30 min",
+      "activityType": "task",
+      "xp": 0,
+      "energyCost": 0,
+      "subtasks": [],
+      "campaignId": 3
+    },
+    {
+      "id": 113,
+      "text": "Missão fictícia 14 com histórico de execução",
+      "day": "sunday",
+      "planningWeekStart": "2026-10-19",
+      "completed": false,
+      "completedAt": null,
+      "category": "work",
+      "time": "30 min",
+      "activityType": "task",
+      "xp": 0,
+      "energyCost": 0,
+      "subtasks": [],
+      "campaignId": 3
+    }
+  ],
+  "quickTasks": [],
+  "currentFilter": "all",
+  "taskCategories": [
+    {
+      "id": "work",
+      "label": "Trabalho",
+      "icon": "briefcase",
+      "color": "text-blue-400",
+      "active": true,
+      "system": true
+    },
+    {
+      "id": "law",
+      "label": "Advocacia",
+      "icon": "scale",
+      "color": "text-indigo-400",
+      "active": true,
+      "system": true
+    },
+    {
+      "id": "study",
+      "label": "Estudos",
+      "icon": "book-open",
+      "color": "text-cyan-400",
+      "active": true,
+      "system": true
+    },
+    {
+      "id": "home",
+      "label": "Casa/Infra",
+      "icon": "home",
+      "color": "text-emerald-400",
+      "active": true,
+      "system": true
+    },
+    {
+      "id": "life",
+      "label": "Pessoal/Vida",
+      "icon": "heart",
+      "color": "text-pink-400",
+      "active": true,
+      "system": true
+    },
+    {
+      "id": "health",
+      "label": "Saúde",
+      "icon": "pill",
+      "color": "text-rose-400",
+      "active": true,
+      "system": true
+    },
+    {
+      "id": "finance",
+      "label": "Finanças",
+      "icon": "dollar-sign",
+      "color": "text-yellow-400",
+      "active": true,
+      "system": true
+    },
+    {
+      "id": "leisure",
+      "label": "Lazer",
+      "icon": "gamepad-2",
+      "color": "text-orange-400",
+      "active": true,
+      "system": true
+    }
+  ],
+  "pomodoroSettings": {
+    "focus": 25,
+    "shortBreak": 5,
+    "longBreak": 15,
+    "cycles": 4
+  },
+  "focusData": {
+    "cycles": [
+      {
+        "id": 500,
+        "taskId": "100",
+        "taskText": "Missão fictícia 1",
+        "date": "2026-10-16T15:00:00Z",
+        "efficiency": 60,
+        "distractions": 0,
+        "campaignId": 3
+      },
+      {
+        "id": 501,
+        "taskId": "101",
+        "taskText": "Missão fictícia 2",
+        "date": "2026-10-16T15:00:00Z",
+        "efficiency": 100,
+        "distractions": 2,
+        "campaignId": 3
+      },
+      {
+        "id": 502,
+        "taskId": "102",
+        "taskText": "Missão fictícia 3",
+        "date": "2026-10-17T15:00:00Z",
+        "efficiency": 60,
+        "distractions": 0,
+        "campaignId": 3
+      },
+      {
+        "id": 503,
+        "taskId": "103",
+        "taskText": "Missão fictícia 4",
+        "date": "2026-10-17T15:00:00Z",
+        "efficiency": 100,
+        "distractions": 2,
+        "campaignId": 3
+      },
+      {
+        "id": 504,
+        "taskId": "104",
+        "taskText": "Missão fictícia 5",
+        "date": "2026-10-18T15:00:00Z",
+        "efficiency": 60,
+        "distractions": 0,
+        "campaignId": 3
+      },
+      {
+        "id": 505,
+        "taskId": "105",
+        "taskText": "Missão fictícia 6",
+        "date": "2026-10-18T15:00:00Z",
+        "efficiency": 100,
+        "distractions": 2,
+        "campaignId": 3
+      },
+      {
+        "id": 506,
+        "taskId": "106",
+        "taskText": "Missão fictícia 7",
+        "date": "2026-10-19T15:00:00Z",
+        "efficiency": 60,
+        "distractions": 0,
+        "campaignId": 3
+      },
+      {
+        "id": 507,
+        "taskId": "107",
+        "taskText": "Missão fictícia 8",
+        "date": "2026-10-19T15:00:00Z",
+        "efficiency": 100,
+        "distractions": 2,
+        "campaignId": 3
+      },
+      {
+        "id": 508,
+        "taskId": "108",
+        "taskText": "Missão fictícia 9",
+        "date": "2026-10-20T15:00:00Z",
+        "efficiency": 60,
+        "distractions": 0,
+        "campaignId": 3
+      },
+      {
+        "id": 509,
+        "taskId": "109",
+        "taskText": "Missão fictícia 10",
+        "date": "2026-10-20T15:00:00Z",
+        "efficiency": 100,
+        "distractions": 2,
+        "campaignId": 3
+      },
+      {
+        "id": 510,
+        "taskId": "110",
+        "taskText": "Missão fictícia 11",
+        "date": "2026-10-21T15:00:00Z",
+        "efficiency": 60,
+        "distractions": 0,
+        "campaignId": 3
+      },
+      {
+        "id": 511,
+        "taskId": "111",
+        "taskText": "Missão fictícia 12",
+        "date": "2026-10-21T15:00:00Z",
+        "efficiency": 100,
+        "distractions": 2,
+        "campaignId": 3
+      },
+      {
+        "id": 512,
+        "taskId": "112",
+        "taskText": "Missão fictícia 13",
+        "date": "2026-10-22T15:00:00Z",
+        "efficiency": 60,
+        "distractions": 0,
+        "campaignId": 3
+      },
+      {
+        "id": 513,
+        "taskId": "113",
+        "taskText": "Missão fictícia 14",
+        "date": "2026-10-22T15:00:00Z",
+        "efficiency": 100,
+        "distractions": 2,
+        "campaignId": 3
+      }
+    ]
+  },
+  "rechargeData": {
+    "actions": [
+      {
+        "id": "pausa-consciente",
+        "title": "Pausa consciente",
+        "icon": "pause-circle",
+        "description": "Pausa curta, sem tela, olhando para longe e reduzindo carga mental.",
+        "energyGain": 12,
+        "duration": 5,
+        "xp": 0,
+        "type": "pause",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "almoco-sem-tela",
+        "title": "Almoço sem tela",
+        "icon": "utensils",
+        "description": "Refeição com pausa real. Ideal para sair do modo execução contínua.",
+        "energyGain": 30,
+        "duration": 30,
+        "xp": 0,
+        "type": "meal",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "cochilo-curto",
+        "title": "Cochilo curto",
+        "icon": "bed",
+        "description": "Descanso breve para recuperar alerta sem transformar a tarde em hibernação.",
+        "energyGain": 35,
+        "duration": 20,
+        "xp": 0,
+        "type": "nap",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "caminhada-leve",
+        "title": "Caminhada leve",
+        "icon": "footprints",
+        "description": "Movimento leve para oxigenar, mudar contexto e baixar tensão acumulada.",
+        "energyGain": 20,
+        "duration": 10,
+        "xp": 0,
+        "type": "movement",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "alongamento-mobilidade",
+        "title": "Alongamento rápido",
+        "icon": "accessibility",
+        "description": "Soltar pescoço, ombros, lombar e respiração antes de voltar ao foco.",
+        "energyGain": 15,
+        "duration": 7,
+        "xp": 0,
+        "type": "movement",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "respiracao-baixa-carga",
+        "title": "Respiração 4–6",
+        "icon": "wind",
+        "description": "Respirar de forma lenta por alguns minutos para reduzir ativação e retomar controle.",
+        "energyGain": 12,
+        "duration": 4,
+        "xp": 0,
+        "type": "breathing",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "jogo-curto",
+        "title": "Partida curta controlada",
+        "icon": "gamepad-2",
+        "description": "Lazer breve e intencional. Use com limite de tempo para não virar fuga.",
+        "energyGain": 15,
+        "duration": 15,
+        "xp": 0,
+        "type": "leisure",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "luz-natural",
+        "title": "Luz natural",
+        "icon": "sun",
+        "description": "Alguns minutos de claridade natural para sinalizar vigília e quebrar a inércia.",
+        "energyGain": 10,
+        "duration": 5,
+        "xp": 0,
+        "type": "environment",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "oracao-meditacao",
+        "title": "Oração ou meditação",
+        "icon": "sparkles",
+        "description": "Silêncio, presença e respiração para recuperar direção antes da próxima missão.",
+        "energyGain": 14,
+        "duration": 8,
+        "xp": 0,
+        "type": "mental",
+        "isDefault": true,
+        "active": true
+      }
+    ],
+    "logs": []
+  },
+  "operationalControl": {
+    "version": "1.0",
+    "demands": [
+      {
+        "id": "clienteAguardando",
+        "title": "Cliente Exemplo · teste",
+        "workflowStatus": "waiting",
+        "waitingFor": "Cliente responsável",
+        "followUpAt": "2026-10-21",
+        "nextReviewAt": "2026-10-22",
+        "dueDate": "2026-10-23",
+        "nextAction": "Aguardar versão revisada do RIPD"
+      },
+      {
+        "id": "fornecedores",
+        "title": "Homologação Empresa Exemplo · teste",
+        "workflowStatus": "active",
+        "dueDate": "2026-10-22",
+        "nextAction": "Analisar fornecedores"
+      },
+      {
+        "id": "backlog",
+        "title": "Futuro · teste",
+        "workflowStatus": "backlog",
+        "nextReviewAt": "2026-10-24"
+      },
+      {
+        "id": "sem-acao",
+        "title": "Frente sem ação · teste",
+        "workflowStatus": "active"
+      }
+    ],
+    "scans": [],
+    "shutdowns": [],
+    "config": {
+      "wipLimit": 3,
+      "dueSoonDays": 2,
+      "staleDays": 5,
+      "waitingDays": 3
+    }
+  },
+  "stats": {
+    "pomodorosCompleted": 0,
+    "tasksMoved": 0,
+    "maxComboReached": 0,
+    "rewardsBought": 0
+  },
+  "libraryData": {
+    "version": 1,
+    "books": [],
+    "editions": [],
+    "readings": [],
+    "plans": [],
+    "sessions": [],
+    "imports": []
+  },
+  "userProfile": {
+    "displayName": "Proprietário fictício",
+    "gender": "neutro",
+    "configured": true
+  },
+  "taskDeletionLog": [],
+  "prestige": {
+    "version": 3,
+    "campaign": 3,
+    "themeId": "original",
+    "startedAt": "2026-10-01T15:00:00Z",
+    "badgeEvents": [
+      {
+        "id": "primeiro_sangue",
+        "date": null
+      },
+      {
+        "id": "estrategista",
+        "date": "2026-10-20T15:00:00Z"
+      },
+      {
+        "id": "frenesi",
+        "date": "2026-10-20T15:00:00Z"
+      },
+      {
+        "id": "pomo_master",
+        "date": "2026-10-20T15:00:00Z"
+      },
+      {
+        "id": "shopaholic",
+        "date": null
+      },
+      {
+        "id": "work_demon",
+        "date": "2026-10-20T15:00:00Z"
+      },
+      {
+        "id": "legal_eagle",
+        "date": "2026-10-20T15:00:00Z"
+      },
+      {
+        "id": "home_architect",
+        "date": "2026-10-20T15:00:00Z"
+      },
+      {
+        "id": "deep_focus",
+        "date": null
+      },
+      {
+        "id": "perfect_day",
+        "date": "2026-10-20T15:00:00Z"
+      },
+      {
+        "id": "estudante_tatico",
+        "date": "2026-10-20T15:00:00Z"
+      },
+      {
+        "id": "operador_1_7_30",
+        "date": "2026-10-20T15:00:00Z"
+      },
+      {
+        "id": "memoria_em_dia",
+        "date": null
+      },
+      {
+        "id": "arquivo_organizado",
+        "date": "2026-10-20T15:00:00Z"
+      },
+      {
+        "id": "corpo_em_movimento",
+        "date": "2026-10-20T15:00:00Z"
+      },
+      {
+        "id": "tesoureiro_tatico",
+        "date": "2026-10-20T15:00:00Z"
+      },
+      {
+        "id": "blindagem_financeira",
+        "date": null
+      },
+      {
+        "id": "comandante_integrado",
+        "date": "2026-10-20T15:00:00Z"
+      },
+      {
+        "id": "campanha_completa",
+        "date": "2026-10-20T15:00:00Z"
+      },
+      {
+        "id": "campaign_focus10",
+        "date": "2026-10-20T15:00:00Z"
+      },
+      {
+        "id": "campaign_missions20",
+        "date": null
+      }
+    ],
+    "bonusClaimedBadgeIds": [
+      "primeiro_sangue",
+      "estrategista",
+      "frenesi",
+      "pomo_master",
+      "shopaholic",
+      "work_demon",
+      "legal_eagle",
+      "home_architect",
+      "deep_focus",
+      "perfect_day",
+      "estudante_tatico",
+      "operador_1_7_30",
+      "memoria_em_dia",
+      "arquivo_organizado",
+      "corpo_em_movimento",
+      "tesoureiro_tatico",
+      "blindagem_financeira",
+      "comandante_integrado",
+      "campanha_completa",
+      "veterano",
+      "legado",
+      "campaign_focus10",
+      "campaign_missions20"
+    ],
+    "protectedBadgeIds": [
+      "primeiro_sangue",
+      "estrategista",
+      "frenesi",
+      "pomo_master",
+      "shopaholic",
+      "work_demon",
+      "legal_eagle",
+      "home_architect",
+      "deep_focus",
+      "perfect_day",
+      "estudante_tatico",
+      "operador_1_7_30",
+      "memoria_em_dia",
+      "arquivo_organizado",
+      "corpo_em_movimento",
+      "tesoureiro_tatico",
+      "blindagem_financeira",
+      "comandante_integrado",
+      "campanha_completa",
+      "veterano",
+      "legado",
+      "campaign_focus10",
+      "campaign_missions20"
+    ],
+    "levelEvents": [
+      {
+        "level": 1,
+        "date": "2026-10-20T15:00:00Z"
+      },
+      {
+        "level": 2,
+        "date": "2026-10-20T15:00:00Z"
+      },
+      {
+        "level": 3,
+        "date": "2026-10-20T15:00:00Z"
+      },
+      {
+        "level": 4,
+        "date": "2026-10-20T15:00:00Z"
+      },
+      {
+        "level": 5,
+        "date": "2026-10-20T15:00:00Z"
+      }
+    ],
+    "missionEvents": [],
+    "currentStats": {},
+    "campaigns": [
+      {
+        "number": 1,
+        "themeId": "original",
+        "themeName": "Jornada fictícia de validação concluída",
+        "status": "completed",
+        "xp": 90000,
+        "rankLevel": 15,
+        "startedAt": "2026-01-01T15:00:00Z",
+        "endedAt": "2026-06-01T15:00:00Z",
+        "badgeEvents": [
+          {
+            "id": "primeiro_sangue",
+            "date": null
+          },
+          {
+            "id": "estrategista",
+            "date": "2026-10-20T15:00:00Z"
+          },
+          {
+            "id": "frenesi",
+            "date": "2026-10-20T15:00:00Z"
+          },
+          {
+            "id": "pomo_master",
+            "date": "2026-10-20T15:00:00Z"
+          },
+          {
+            "id": "shopaholic",
+            "date": null
+          },
+          {
+            "id": "work_demon",
+            "date": "2026-10-20T15:00:00Z"
+          },
+          {
+            "id": "legal_eagle",
+            "date": "2026-10-20T15:00:00Z"
+          },
+          {
+            "id": "home_architect",
+            "date": "2026-10-20T15:00:00Z"
+          },
+          {
+            "id": "deep_focus",
+            "date": null
+          },
+          {
+            "id": "perfect_day",
+            "date": "2026-10-20T15:00:00Z"
+          },
+          {
+            "id": "estudante_tatico",
+            "date": "2026-10-20T15:00:00Z"
+          },
+          {
+            "id": "operador_1_7_30",
+            "date": "2026-10-20T15:00:00Z"
+          },
+          {
+            "id": "memoria_em_dia",
+            "date": null
+          },
+          {
+            "id": "arquivo_organizado",
+            "date": "2026-10-20T15:00:00Z"
+          },
+          {
+            "id": "corpo_em_movimento",
+            "date": "2026-10-20T15:00:00Z"
+          },
+          {
+            "id": "tesoureiro_tatico",
+            "date": "2026-10-20T15:00:00Z"
+          },
+          {
+            "id": "blindagem_financeira",
+            "date": null
+          },
+          {
+            "id": "comandante_integrado",
+            "date": "2026-10-20T15:00:00Z"
+          },
+          {
+            "id": "campanha_completa",
+            "date": "2026-10-20T15:00:00Z"
+          },
+          {
+            "id": "campaign_focus10",
+            "date": "2026-10-20T15:00:00Z"
+          },
+          {
+            "id": "campaign_missions20",
+            "date": null
+          }
+        ],
+        "levelEvents": [
+          {
+            "level": 1,
+            "date": "2026-05-20T15:00:00Z"
+          },
+          {
+            "level": 2,
+            "date": "2026-05-20T15:00:00Z"
+          },
+          {
+            "level": 3,
+            "date": "2026-05-20T15:00:00Z"
+          },
+          {
+            "level": 4,
+            "date": null
+          },
+          {
+            "level": 5,
+            "date": "2026-05-20T15:00:00Z"
+          },
+          {
+            "level": 6,
+            "date": "2026-05-20T15:00:00Z"
+          },
+          {
+            "level": 7,
+            "date": "2026-05-20T15:00:00Z"
+          },
+          {
+            "level": 8,
+            "date": null
+          },
+          {
+            "level": 9,
+            "date": "2026-05-20T15:00:00Z"
+          },
+          {
+            "level": 10,
+            "date": "2026-05-20T15:00:00Z"
+          },
+          {
+            "level": 11,
+            "date": "2026-05-20T15:00:00Z"
+          },
+          {
+            "level": 12,
+            "date": null
+          },
+          {
+            "level": 13,
+            "date": "2026-05-20T15:00:00Z"
+          },
+          {
+            "level": 14,
+            "date": "2026-05-20T15:00:00Z"
+          },
+          {
+            "level": 15,
+            "date": "2026-05-20T15:00:00Z"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "themeId": "avengers",
+        "themeName": "Jornada fictícia de validação encerrada",
+        "status": "archived",
+        "xp": 3000,
+        "rankLevel": 4,
+        "startedAt": null,
+        "endedAt": "2026-09-01T15:00:00Z",
+        "badgeEvents": [
+          {
+            "id": "primeiro_sangue",
+            "date": null
+          },
+          {
+            "id": "estrategista",
+            "date": "2026-10-20T15:00:00Z"
+          },
+          {
+            "id": "frenesi",
+            "date": "2026-10-20T15:00:00Z"
+          }
+        ],
+        "levelEvents": [
+          {
+            "level": 1,
+            "date": null
+          }
+        ]
+      }
+    ],
+    "emblems": [
+      {
+        "themeId": "original",
+        "campaign": 1
+      }
+    ]
+  },
+  "currentPlanningWeekStart": "2026-10-19",
+  "deletedTaskCategoryIds": [],
+  "planning": {
+    "legacyWeek": "2026-10-19",
+    "history": [],
+    "dailyMinutes": 360,
+    "dailyTasks": 6
+  },
+  "customRewards": [],
+  "rewardPurchases": [],
+  "rewardOverrides": {},
+  "economy": {
+    "version": "2.0",
+    "weeklyCap": 250,
+    "reserveCap": 1000,
+    "tacticalReserve": 0,
+    "weeklyCoinsEarned": 0,
+    "weekStartKey": "2026-10-05",
+    "rules": {
+      "taskCoins": {
+        "baixa": 2,
+        "media": 5,
+        "alta": 10,
+        "essencial": 15,
+        "critica": 15
+      },
+      "studyCoins": {
+        "baixa": 3,
+        "media": 4,
+        "alta": 5
+      },
+      "quickTaskCoins": 1,
+      "pomodoroCoins": 2,
+      "recurringFollowupMultiplier": 0.5
+    },
+    "history": [],
+    "resetLog": []
+  },
+  "routineData": {
+    "rituals": [],
+    "logs": []
+  },
+  "studyData": {
+    "subjects": [
+      {
+        "id": 101,
+        "name": "Disciplina fictícia de QA",
+        "trackId": "carreira"
+      }
+    ],
+    "sessions": [],
+    "reviews": [],
+    "errorLog": [],
+    "cycles": [],
+    "studyPlan": {
+      "tracks": [
+        {
+          "id": "ingles",
+          "name": "Inglês",
+          "icon": "languages",
+          "color": "text-blue-400",
+          "bg": "bg-blue-950/30",
+          "border": "border-blue-900/50",
+          "weeklyGoalMinutes": 180,
+          "priority": "alta",
+          "active": true,
+          "system": true
+        },
+        {
+          "id": "concurso",
+          "name": "Concurso",
+          "icon": "scale",
+          "color": "text-purple-400",
+          "bg": "bg-purple-950/30",
+          "border": "border-purple-900/50",
+          "weeklyGoalMinutes": 480,
+          "priority": "alta",
+          "active": true,
+          "system": true
+        },
+        {
+          "id": "carreira",
+          "name": "Carreira",
+          "icon": "shield-check",
+          "color": "text-emerald-400",
+          "bg": "bg-emerald-950/30",
+          "border": "border-emerald-900/50",
+          "weeklyGoalMinutes": 90,
+          "priority": "media",
+          "active": true,
+          "system": true
+        }
+      ],
+      "weeklyBlocks": [],
+      "removedDefaultTrackIds": []
+    }
+  },
+  "healthData": {
+    "workouts": [],
+    "bodyMetrics": [],
+    "habits": [],
+    "goals": []
+  },
+  "financeData": {
+    "incomes": [],
+    "fixedExpenses": [],
+    "variableExpenses": [],
+    "debts": [],
+    "goals": [],
+    "moneyJournal": [],
+    "categoryBudgets": []
+  },
+  "ownerUid": "qa-qg-rich-20261213",
+  "aiAppliedProposals": {
+    "fixtureProof": 1
+  }
+}

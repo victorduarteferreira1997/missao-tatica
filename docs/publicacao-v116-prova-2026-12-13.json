@@ -1,0 +1,20 @@
+{
+  "version": "v1.9.116-qg-field-feedback",
+  "checks": [
+    {
+      "resource": "app.html",
+      "status": 200,
+      "matchesLocal": true,
+      "sha256": "bf74b8464e4786b92a1a476d18cedb24b22bbc3b53a3b555bf1a28d1809b88ab"
+    },
+    {
+      "resource": "ui/mission_feedback.v1.css?v=1.9.116",
+      "status": 200,
+      "matchesLocal": true,
+      "sha256": "26855d4f07fe31d91cb3132b2c99f9f8e77416f517710809436075c455513fed"
+    }
+  ],
+  "deploymentRun": 49183123149,
+  "merge": "59c711065400eec0abadaabe41bdb8a78d240b29",
+  "pr": 61
+}
