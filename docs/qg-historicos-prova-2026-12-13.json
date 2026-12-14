@@ -1,0 +1,560 @@
+{
+  "matrix": [
+    {
+      "viewport": 1280,
+      "text": 100,
+      "area": "progress",
+      "scroll": 894,
+      "width": 894
+    },
+    {
+      "viewport": 1280,
+      "text": 100,
+      "area": "history-1",
+      "unknownDates": true,
+      "scroll": 894,
+      "width": 894
+    },
+    {
+      "viewport": 1280,
+      "text": 100,
+      "area": "history-2",
+      "unknownDates": true,
+      "scroll": 894,
+      "width": 894
+    },
+    {
+      "viewport": 1280,
+      "text": 100,
+      "area": "current-collection",
+      "scroll": 894,
+      "width": 894
+    },
+    {
+      "viewport": 1280,
+      "text": 100,
+      "area": "career-collection",
+      "scroll": 894,
+      "width": 894
+    },
+    {
+      "viewport": 1280,
+      "text": 100,
+      "area": "performance",
+      "values": [
+        "Eficiência tarefas 50% 7/14 missões concluídas",
+        "Foco médio 80% 14 ciclos avaliados",
+        "Distrações 14 Média 1.0 por ciclo",
+        "Hoje 2 Pomodoros avaliados"
+      ],
+      "scroll": 894,
+      "width": 894
+    },
+    {
+      "viewport": 1280,
+      "text": 200,
+      "area": "progress",
+      "scroll": 1152,
+      "width": 1152
+    },
+    {
+      "viewport": 1280,
+      "text": 200,
+      "area": "history-1",
+      "unknownDates": true,
+      "scroll": 1152,
+      "width": 1152
+    },
+    {
+      "viewport": 1280,
+      "text": 200,
+      "area": "history-2",
+      "unknownDates": true,
+      "scroll": 1152,
+      "width": 1152
+    },
+    {
+      "viewport": 1280,
+      "text": 200,
+      "area": "current-collection",
+      "scroll": 1152,
+      "width": 1152
+    },
+    {
+      "viewport": 1280,
+      "text": 200,
+      "area": "career-collection",
+      "scroll": 1152,
+      "width": 1152
+    },
+    {
+      "viewport": 1280,
+      "text": 200,
+      "area": "performance",
+      "values": [
+        "Eficiência tarefas 50% 7/14 missões concluídas",
+        "Foco médio 80% 14 ciclos avaliados",
+        "Distrações 14 Média 1.0 por ciclo",
+        "Hoje 2 Pomodoros avaliados"
+      ],
+      "scroll": 1152,
+      "width": 1152
+    },
+    {
+      "viewport": 768,
+      "text": 100,
+      "area": "progress",
+      "scroll": 688,
+      "width": 688
+    },
+    {
+      "viewport": 768,
+      "text": 100,
+      "area": "history-1",
+      "unknownDates": true,
+      "scroll": 688,
+      "width": 688
+    },
+    {
+      "viewport": 768,
+      "text": 100,
+      "area": "history-2",
+      "unknownDates": true,
+      "scroll": 688,
+      "width": 688
+    },
+    {
+      "viewport": 768,
+      "text": 100,
+      "area": "current-collection",
+      "scroll": 688,
+      "width": 688
+    },
+    {
+      "viewport": 768,
+      "text": 100,
+      "area": "career-collection",
+      "scroll": 688,
+      "width": 688
+    },
+    {
+      "viewport": 768,
+      "text": 100,
+      "area": "performance",
+      "values": [
+        "Eficiência tarefas 50% 7/14 missões concluídas",
+        "Foco médio 80% 14 ciclos avaliados",
+        "Distrações 14 Média 1.0 por ciclo",
+        "Hoje 2 Pomodoros avaliados"
+      ],
+      "scroll": 688,
+      "width": 688
+    },
+    {
+      "viewport": 768,
+      "text": 200,
+      "area": "progress",
+      "scroll": 640,
+      "width": 640
+    },
+    {
+      "viewport": 768,
+      "text": 200,
+      "area": "history-1",
+      "unknownDates": true,
+      "scroll": 640,
+      "width": 640
+    },
+    {
+      "viewport": 768,
+      "text": 200,
+      "area": "history-2",
+      "unknownDates": true,
+      "scroll": 640,
+      "width": 640
+    },
+    {
+      "viewport": 768,
+      "text": 200,
+      "area": "current-collection",
+      "scroll": 640,
+      "width": 640
+    },
+    {
+      "viewport": 768,
+      "text": 200,
+      "area": "career-collection",
+      "scroll": 640,
+      "width": 640
+    },
+    {
+      "viewport": 768,
+      "text": 200,
+      "area": "performance",
+      "values": [
+        "Eficiência tarefas 50% 7/14 missões concluídas",
+        "Foco médio 80% 14 ciclos avaliados",
+        "Distrações 14 Média 1.0 por ciclo",
+        "Hoje 2 Pomodoros avaliados"
+      ],
+      "scroll": 640,
+      "width": 640
+    },
+    {
+      "viewport": 390,
+      "text": 100,
+      "area": "progress",
+      "scroll": 357,
+      "width": 357
+    },
+    {
+      "viewport": 390,
+      "text": 100,
+      "area": "history-1",
+      "unknownDates": true,
+      "scroll": 357,
+      "width": 357
+    },
+    {
+      "viewport": 390,
+      "text": 100,
+      "area": "history-2",
+      "unknownDates": true,
+      "scroll": 357,
+      "width": 357
+    },
+    {
+      "viewport": 390,
+      "text": 100,
+      "area": "current-collection",
+      "scroll": 357,
+      "width": 357
+    },
+    {
+      "viewport": 390,
+      "text": 100,
+      "area": "career-collection",
+      "scroll": 357,
+      "width": 357
+    },
+    {
+      "viewport": 390,
+      "text": 100,
+      "area": "performance",
+      "values": [
+        "Eficiência tarefas 50% 7/14 missões concluídas",
+        "Foco médio 80% 14 ciclos avaliados",
+        "Distrações 14 Média 1.0 por ciclo",
+        "Hoje 2 Pomodoros avaliados"
+      ],
+      "scroll": 357,
+      "width": 357
+    },
+    {
+      "viewport": 390,
+      "text": 200,
+      "area": "progress",
+      "scroll": 341,
+      "width": 341
+    },
+    {
+      "viewport": 390,
+      "text": 200,
+      "area": "history-1",
+      "unknownDates": true,
+      "scroll": 341,
+      "width": 341
+    },
+    {
+      "viewport": 390,
+      "text": 200,
+      "area": "history-2",
+      "unknownDates": true,
+      "scroll": 341,
+      "width": 341
+    },
+    {
+      "viewport": 390,
+      "text": 200,
+      "area": "current-collection",
+      "scroll": 341,
+      "width": 341
+    },
+    {
+      "viewport": 390,
+      "text": 200,
+      "area": "career-collection",
+      "scroll": 341,
+      "width": 341
+    },
+    {
+      "viewport": 390,
+      "text": 200,
+      "area": "performance",
+      "values": [
+        "Eficiência tarefas 50% 7/14 missões concluídas",
+        "Foco médio 80% 14 ciclos avaliados",
+        "Distrações 14 Média 1.0 por ciclo",
+        "Hoje 2 Pomodoros avaliados"
+      ],
+      "scroll": 341,
+      "width": 341
+    }
+  ],
+  "complete": [
+    {
+      "viewport": 1280,
+      "text": 100,
+      "complete": true,
+      "scroll": 894,
+      "width": 894
+    },
+    {
+      "viewport": 1280,
+      "text": 200,
+      "complete": true,
+      "scroll": 1152,
+      "width": 1152
+    },
+    {
+      "viewport": 768,
+      "text": 100,
+      "complete": true,
+      "scroll": 688,
+      "width": 688
+    },
+    {
+      "viewport": 768,
+      "text": 200,
+      "complete": true,
+      "scroll": 640,
+      "width": 640
+    },
+    {
+      "viewport": 390,
+      "text": 100,
+      "complete": true,
+      "scroll": 357,
+      "width": 357
+    },
+    {
+      "viewport": 390,
+      "text": 200,
+      "complete": true,
+      "scroll": 341,
+      "width": 341
+    }
+  ],
+  "tabFit": [
+    {
+      "viewport": 1280,
+      "text": 100,
+      "columns": "213.5px 213.5px 213.5px 213.5px 0px 0px",
+      "labels": [
+        {
+          "lines": 1,
+          "text": "Progressão"
+        },
+        {
+          "lines": 1,
+          "text": "Coleção"
+        },
+        {
+          "lines": 1,
+          "text": "Desempenho"
+        },
+        {
+          "lines": 1,
+          "text": "Recompensas"
+        }
+      ],
+      "scroll": 854,
+      "width": 854
+    },
+    {
+      "viewport": 1280,
+      "text": 200,
+      "columns": "268px 268px 268px 268px",
+      "labels": [
+        {
+          "lines": 1,
+          "text": "Progressão"
+        },
+        {
+          "lines": 1,
+          "text": "Coleção"
+        },
+        {
+          "lines": 1,
+          "text": "Desempenho"
+        },
+        {
+          "lines": 1,
+          "text": "Recompensas"
+        }
+      ],
+      "scroll": 1072,
+      "width": 1072
+    },
+    {
+      "viewport": 768,
+      "text": 100,
+      "columns": "162px 162px 162px 162px 0px",
+      "labels": [
+        {
+          "lines": 1,
+          "text": "Progressão"
+        },
+        {
+          "lines": 1,
+          "text": "Coleção"
+        },
+        {
+          "lines": 1,
+          "text": "Desempenho"
+        },
+        {
+          "lines": 1,
+          "text": "Recompensas"
+        }
+      ],
+      "scroll": 648,
+      "width": 648
+    },
+    {
+      "viewport": 768,
+      "text": 200,
+      "columns": "280px 280px",
+      "labels": [
+        {
+          "lines": 1,
+          "text": "Progressão"
+        },
+        {
+          "lines": 1,
+          "text": "Coleção"
+        },
+        {
+          "lines": 1,
+          "text": "Desempenho"
+        },
+        {
+          "lines": 1,
+          "text": "Recompensas"
+        }
+      ],
+      "scroll": 560,
+      "width": 560
+    },
+    {
+      "viewport": 390,
+      "text": 100,
+      "columns": "162.5px 162.5px",
+      "labels": [
+        {
+          "lines": 1,
+          "text": "Progressão"
+        },
+        {
+          "lines": 1,
+          "text": "Coleção"
+        },
+        {
+          "lines": 1,
+          "text": "Desempenho"
+        },
+        {
+          "lines": 1,
+          "text": "Recompensas"
+        }
+      ],
+      "scroll": 325,
+      "width": 325
+    },
+    {
+      "viewport": 390,
+      "text": 200,
+      "columns": "277px",
+      "labels": [
+        {
+          "lines": 1,
+          "text": "Progressão"
+        },
+        {
+          "lines": 1,
+          "text": "Coleção"
+        },
+        {
+          "lines": 1,
+          "text": "Desempenho"
+        },
+        {
+          "lines": 1,
+          "text": "Recompensas"
+        }
+      ],
+      "scroll": 277,
+      "width": 277
+    }
+  ],
+  "preservation": {
+    "round17": {
+      "sameDocument": true,
+      "newWrites": 0,
+      "xp": 5088,
+      "coins": 0,
+      "reserve": 115
+    },
+    "round17full": {
+      "sameDocument": true,
+      "newWrites": 0,
+      "xp": 90000,
+      "coins": 0,
+      "reserve": 115
+    }
+  },
+  "baseline": {
+    "round17": {
+      "sha256": "cd73e9be683479e6f352351806c78b53528e2ecd000bf8978ef84ebcdd2b13f6",
+      "xp": 5088,
+      "coins": 0,
+      "reserve": 115,
+      "tasks": 14,
+      "cycles": 14,
+      "campaigns": 2,
+      "badgeEvents": 20
+    },
+    "round17full": {
+      "sha256": "65bb61e4ae616fff92532200951b0f5779c28a94148001a2d41b3650eee26bcd",
+      "xp": 90000,
+      "coins": 0,
+      "reserve": 115,
+      "tasks": 14,
+      "cycles": 14,
+      "campaigns": 2,
+      "badgeEvents": 21
+    }
+  },
+  "after": {
+    "round17": {
+      "sha256": "cd73e9be683479e6f352351806c78b53528e2ecd000bf8978ef84ebcdd2b13f6",
+      "xp": 5088,
+      "coins": 0,
+      "reserve": 115,
+      "tasks": 14,
+      "cycles": 14,
+      "campaigns": 2,
+      "badgeEvents": 20
+    },
+    "round17full": {
+      "sha256": "65bb61e4ae616fff92532200951b0f5779c28a94148001a2d41b3650eee26bcd",
+      "xp": 90000,
+      "coins": 0,
+      "reserve": 115,
+      "tasks": 14,
+      "cycles": 14,
+      "campaigns": 2,
+      "badgeEvents": 21
+    }
+  }
+}
