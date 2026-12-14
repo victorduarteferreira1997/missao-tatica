@@ -1,0 +1,1774 @@
+{
+  "errors": [
+    {
+      "focus": true,
+      "id": "reward-edit-name",
+      "invalid": "true",
+      "message": "Informe o nome da recompensa."
+    },
+    {
+      "focus": true,
+      "id": "reward-edit-cost",
+      "invalid": "true",
+      "message": "Informe um custo inteiro de pelo menos 50 MT."
+    },
+    {
+      "focus": true,
+      "id": "reward-edit-duration",
+      "invalid": "true",
+      "message": "A duração deve ser um número inteiro positivo de minutos. Deixe em branco se não houver duração."
+    },
+    {
+      "focus": true,
+      "id": "custom-reward-title",
+      "invalid": "true",
+      "message": "Informe um título para a recompensa."
+    },
+    {
+      "focus": true,
+      "id": "custom-reward-cost",
+      "invalid": "true",
+      "message": "Informe um custo inteiro de pelo menos 50 MT."
+    },
+    {
+      "focus": true,
+      "id": "custom-reward-duration",
+      "invalid": "true",
+      "message": "Informe uma duração inteira positiva, ou deixe em branco."
+    }
+  ],
+  "invalid": {
+    "writes": 0,
+    "coins": 0,
+    "custom": [],
+    "overrides": {}
+  },
+  "qg": [
+    {
+      "viewport": 1280,
+      "text": 100,
+      "area": "roadmap",
+      "scroll": 894,
+      "width": 894
+    },
+    {
+      "viewport": 1280,
+      "text": 100,
+      "area": "badges",
+      "scroll": 894,
+      "width": 894
+    },
+    {
+      "viewport": 1280,
+      "text": 100,
+      "area": "performance",
+      "scroll": 894,
+      "width": 894
+    },
+    {
+      "viewport": 1280,
+      "text": 100,
+      "area": "shop",
+      "scroll": 894,
+      "width": 894
+    },
+    {
+      "viewport": 1280,
+      "text": 200,
+      "area": "roadmap",
+      "scroll": 1152,
+      "width": 1152
+    },
+    {
+      "viewport": 1280,
+      "text": 200,
+      "area": "badges",
+      "scroll": 1152,
+      "width": 1152
+    },
+    {
+      "viewport": 1280,
+      "text": 200,
+      "area": "performance",
+      "scroll": 1152,
+      "width": 1152
+    },
+    {
+      "viewport": 1280,
+      "text": 200,
+      "area": "shop",
+      "scroll": 1152,
+      "width": 1152
+    },
+    {
+      "viewport": 768,
+      "text": 100,
+      "area": "roadmap",
+      "scroll": 688,
+      "width": 688
+    },
+    {
+      "viewport": 768,
+      "text": 100,
+      "area": "badges",
+      "scroll": 688,
+      "width": 688
+    },
+    {
+      "viewport": 768,
+      "text": 100,
+      "area": "performance",
+      "scroll": 688,
+      "width": 688
+    },
+    {
+      "viewport": 768,
+      "text": 100,
+      "area": "shop",
+      "scroll": 688,
+      "width": 688
+    },
+    {
+      "viewport": 768,
+      "text": 200,
+      "area": "roadmap",
+      "scroll": 640,
+      "width": 640
+    },
+    {
+      "viewport": 768,
+      "text": 200,
+      "area": "badges",
+      "scroll": 640,
+      "width": 640
+    },
+    {
+      "viewport": 768,
+      "text": 200,
+      "area": "performance",
+      "scroll": 640,
+      "width": 640
+    },
+    {
+      "viewport": 768,
+      "text": 200,
+      "area": "shop",
+      "scroll": 640,
+      "width": 640
+    },
+    {
+      "viewport": 390,
+      "text": 100,
+      "area": "roadmap",
+      "scroll": 357,
+      "width": 357
+    },
+    {
+      "viewport": 390,
+      "text": 100,
+      "area": "badges",
+      "scroll": 357,
+      "width": 357
+    },
+    {
+      "viewport": 390,
+      "text": 100,
+      "area": "performance",
+      "scroll": 357,
+      "width": 357
+    },
+    {
+      "viewport": 390,
+      "text": 100,
+      "area": "shop",
+      "scroll": 357,
+      "width": 357
+    },
+    {
+      "viewport": 390,
+      "text": 200,
+      "area": "roadmap",
+      "scroll": 341,
+      "width": 341
+    },
+    {
+      "viewport": 390,
+      "text": 200,
+      "area": "badges",
+      "scroll": 341,
+      "width": 341
+    },
+    {
+      "viewport": 390,
+      "text": 200,
+      "area": "performance",
+      "scroll": 341,
+      "width": 341
+    },
+    {
+      "viewport": 390,
+      "text": 200,
+      "area": "shop",
+      "scroll": 341,
+      "width": 341
+    }
+  ],
+  "forms": [
+    {
+      "viewport": 1280,
+      "text": 100,
+      "form": "editor",
+      "focus": "reward-edit-name",
+      "scroll": 894,
+      "width": 894
+    },
+    {
+      "viewport": 1280,
+      "text": 100,
+      "form": "create",
+      "focus": "custom-reward-title",
+      "font": "Inter, \"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "scroll": 894,
+      "width": 894
+    },
+    {
+      "viewport": 1280,
+      "text": 200,
+      "form": "editor",
+      "focus": "reward-edit-name",
+      "scroll": 1152,
+      "width": 1152
+    },
+    {
+      "viewport": 1280,
+      "text": 200,
+      "form": "create",
+      "focus": "custom-reward-title",
+      "font": "Inter, \"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "scroll": 1152,
+      "width": 1152
+    },
+    {
+      "viewport": 768,
+      "text": 100,
+      "form": "editor",
+      "focus": "reward-edit-name",
+      "scroll": 688,
+      "width": 688
+    },
+    {
+      "viewport": 768,
+      "text": 100,
+      "form": "create",
+      "focus": "custom-reward-title",
+      "font": "Inter, \"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "scroll": 688,
+      "width": 688
+    },
+    {
+      "viewport": 768,
+      "text": 200,
+      "form": "editor",
+      "focus": "reward-edit-name",
+      "scroll": 640,
+      "width": 640
+    },
+    {
+      "viewport": 768,
+      "text": 200,
+      "form": "create",
+      "focus": "custom-reward-title",
+      "font": "Inter, \"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "scroll": 640,
+      "width": 640
+    },
+    {
+      "viewport": 390,
+      "text": 100,
+      "form": "editor",
+      "focus": "reward-edit-name",
+      "scroll": 357,
+      "width": 357
+    },
+    {
+      "viewport": 390,
+      "text": 100,
+      "form": "create",
+      "focus": "custom-reward-title",
+      "font": "Inter, \"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "scroll": 357,
+      "width": 357
+    },
+    {
+      "viewport": 390,
+      "text": 200,
+      "form": "editor",
+      "focus": "reward-edit-name",
+      "scroll": 341,
+      "width": 341
+    },
+    {
+      "viewport": 390,
+      "text": 200,
+      "form": "create",
+      "focus": "custom-reward-title",
+      "font": "Inter, \"Segoe UI\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "scroll": 341,
+      "width": 341
+    }
+  ],
+  "settings": [
+    {
+      "viewport": 1280,
+      "text": 100,
+      "area": "account",
+      "dialogScroll": 678,
+      "dialogWidth": 678,
+      "focus": "settings-tab-account",
+      "scroll": 678,
+      "width": 678
+    },
+    {
+      "viewport": 1280,
+      "text": 100,
+      "area": "connections",
+      "dialogScroll": 678,
+      "dialogWidth": 678,
+      "focus": "settings-tab-connections",
+      "scroll": 678,
+      "width": 678
+    },
+    {
+      "viewport": 1280,
+      "text": 100,
+      "area": "backups",
+      "dialogScroll": 678,
+      "dialogWidth": 678,
+      "focus": "settings-tab-backups",
+      "scroll": 678,
+      "width": 678
+    },
+    {
+      "viewport": 1280,
+      "text": 200,
+      "area": "account",
+      "dialogScroll": 678,
+      "dialogWidth": 678,
+      "focus": "settings-tab-account",
+      "scroll": 663,
+      "width": 663
+    },
+    {
+      "viewport": 1280,
+      "text": 200,
+      "area": "connections",
+      "dialogScroll": 678,
+      "dialogWidth": 678,
+      "focus": "settings-tab-connections",
+      "scroll": 663,
+      "width": 663
+    },
+    {
+      "viewport": 1280,
+      "text": 200,
+      "area": "backups",
+      "dialogScroll": 678,
+      "dialogWidth": 678,
+      "focus": "settings-tab-backups",
+      "scroll": 663,
+      "width": 663
+    },
+    {
+      "viewport": 768,
+      "text": 100,
+      "area": "account",
+      "dialogScroll": 678,
+      "dialogWidth": 678,
+      "focus": "settings-tab-account",
+      "scroll": 678,
+      "width": 678
+    },
+    {
+      "viewport": 768,
+      "text": 100,
+      "area": "connections",
+      "dialogScroll": 678,
+      "dialogWidth": 678,
+      "focus": "settings-tab-connections",
+      "scroll": 678,
+      "width": 678
+    },
+    {
+      "viewport": 768,
+      "text": 100,
+      "area": "backups",
+      "dialogScroll": 678,
+      "dialogWidth": 678,
+      "focus": "settings-tab-backups",
+      "scroll": 678,
+      "width": 678
+    },
+    {
+      "viewport": 768,
+      "text": 200,
+      "area": "account",
+      "dialogScroll": 678,
+      "dialogWidth": 678,
+      "focus": "settings-tab-account",
+      "scroll": 663,
+      "width": 663
+    },
+    {
+      "viewport": 768,
+      "text": 200,
+      "area": "connections",
+      "dialogScroll": 678,
+      "dialogWidth": 678,
+      "focus": "settings-tab-connections",
+      "scroll": 663,
+      "width": 663
+    },
+    {
+      "viewport": 768,
+      "text": 200,
+      "area": "backups",
+      "dialogScroll": 678,
+      "dialogWidth": 678,
+      "focus": "settings-tab-backups",
+      "scroll": 663,
+      "width": 663
+    },
+    {
+      "viewport": 390,
+      "text": 100,
+      "area": "account",
+      "dialogScroll": 368,
+      "dialogWidth": 368,
+      "focus": "settings-tab-account",
+      "scroll": 368,
+      "width": 368
+    },
+    {
+      "viewport": 390,
+      "text": 100,
+      "area": "connections",
+      "dialogScroll": 368,
+      "dialogWidth": 368,
+      "focus": "settings-tab-connections",
+      "scroll": 368,
+      "width": 368
+    },
+    {
+      "viewport": 390,
+      "text": 100,
+      "area": "backups",
+      "dialogScroll": 368,
+      "dialogWidth": 368,
+      "focus": "settings-tab-backups",
+      "scroll": 368,
+      "width": 368
+    },
+    {
+      "viewport": 390,
+      "text": 200,
+      "area": "account",
+      "dialogScroll": 368,
+      "dialogWidth": 368,
+      "focus": "settings-tab-account",
+      "scroll": 353,
+      "width": 353
+    },
+    {
+      "viewport": 390,
+      "text": 200,
+      "area": "connections",
+      "dialogScroll": 368,
+      "dialogWidth": 368,
+      "focus": "settings-tab-connections",
+      "scroll": 353,
+      "width": 353
+    },
+    {
+      "viewport": 390,
+      "text": 200,
+      "area": "backups",
+      "dialogScroll": 368,
+      "dialogWidth": 368,
+      "focus": "settings-tab-backups",
+      "scroll": 353,
+      "width": 353
+    }
+  ],
+  "saved": {
+    "activeTab": "monday",
+    "focusMode": false,
+    "focusedTaskId": null,
+    "xp": 0,
+    "level": 1,
+    "energy": 45,
+    "coins": 0,
+    "combo": 0,
+    "unlockedBadges": [],
+    "tasks": [
+      {
+        "id": 1,
+        "text": "Missão exclusiva do proprietário",
+        "day": "monday",
+        "category": "life",
+        "completed": false,
+        "time": "30 min",
+        "subtasks": [],
+        "planningWeekStart": "2026-10-19",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "order": 1,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": "",
+        "dependsOnTaskIds": [],
+        "campaignId": 1
+      },
+      {
+        "id": 2,
+        "text": "Fornecedor A análise",
+        "planningWeekStart": "2026-10-19",
+        "day": "monday",
+        "radarDemandId": "fornecedores",
+        "category": "work",
+        "completed": false,
+        "time": "30 min",
+        "activityType": "task",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "priority": "media",
+        "complexity": 2,
+        "subtasks": [
+          {
+            "id": 201,
+            "text": "Conferir documentação",
+            "completed": true,
+            "customFlag": "preservar-A"
+          },
+          {
+            "id": 202,
+            "text": "Validar evidências",
+            "completed": true,
+            "customFlag": "preservar-B"
+          }
+        ],
+        "dependsOnTaskIds": [],
+        "order": 2,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": "",
+        "campaignId": 1
+      },
+      {
+        "id": 3,
+        "text": "Fornecedor B análise",
+        "planningWeekStart": "2026-10-19",
+        "day": "tuesday",
+        "radarDemandId": null,
+        "category": "work",
+        "completed": false,
+        "time": "30 min",
+        "activityType": "task",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "priority": "media",
+        "complexity": 2,
+        "subtasks": [
+          {
+            "id": 101,
+            "text": "Passo preservado",
+            "completed": true,
+            "customFlag": "keep"
+          }
+        ],
+        "dependsOnTaskIds": [],
+        "order": 1,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": "",
+        "campaignId": 1
+      },
+      {
+        "id": 4,
+        "text": "Fornecedor C análise",
+        "planningWeekStart": "2026-10-19",
+        "day": "wednesday",
+        "radarDemandId": null,
+        "category": "work",
+        "completed": false,
+        "time": "30 min",
+        "activityType": "task",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "priority": "media",
+        "complexity": 2,
+        "subtasks": [
+          {
+            "id": 102,
+            "text": "Passo preservado",
+            "completed": true,
+            "customFlag": "keep"
+          }
+        ],
+        "dependsOnTaskIds": [],
+        "order": 1,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": "",
+        "campaignId": 1
+      }
+    ],
+    "quickTasks": [],
+    "currentFilter": "all",
+    "taskCategories": [
+      {
+        "id": "work",
+        "label": "Trabalho",
+        "icon": "briefcase",
+        "color": "text-blue-400",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "law",
+        "label": "Advocacia",
+        "icon": "scale",
+        "color": "text-indigo-400",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "study",
+        "label": "Estudos",
+        "icon": "book-open",
+        "color": "text-cyan-400",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "home",
+        "label": "Casa/Infra",
+        "icon": "home",
+        "color": "text-emerald-400",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "life",
+        "label": "Pessoal/Vida",
+        "icon": "heart",
+        "color": "text-pink-400",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "health",
+        "label": "Saúde",
+        "icon": "pill",
+        "color": "text-rose-400",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "finance",
+        "label": "Finanças",
+        "icon": "dollar-sign",
+        "color": "text-yellow-400",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "leisure",
+        "label": "Lazer",
+        "icon": "gamepad-2",
+        "color": "text-orange-400",
+        "active": true,
+        "system": true
+      }
+    ],
+    "pomodoroSettings": {
+      "focus": 25,
+      "shortBreak": 5,
+      "longBreak": 15,
+      "cycles": 4
+    },
+    "focusData": {
+      "cycles": []
+    },
+    "rechargeData": {
+      "actions": [
+        {
+          "id": "pausa-consciente",
+          "title": "Pausa consciente",
+          "icon": "pause-circle",
+          "description": "Pausa curta, sem tela, olhando para longe e reduzindo carga mental.",
+          "energyGain": 12,
+          "duration": 5,
+          "xp": 0,
+          "type": "pause",
+          "isDefault": true,
+          "active": true
+        },
+        {
+          "id": "almoco-sem-tela",
+          "title": "Almoço sem tela",
+          "icon": "utensils",
+          "description": "Refeição com pausa real. Ideal para sair do modo execução contínua.",
+          "energyGain": 30,
+          "duration": 30,
+          "xp": 0,
+          "type": "meal",
+          "isDefault": true,
+          "active": true
+        },
+        {
+          "id": "cochilo-curto",
+          "title": "Cochilo curto",
+          "icon": "bed",
+          "description": "Descanso breve para recuperar alerta sem transformar a tarde em hibernação.",
+          "energyGain": 35,
+          "duration": 20,
+          "xp": 0,
+          "type": "nap",
+          "isDefault": true,
+          "active": true
+        },
+        {
+          "id": "caminhada-leve",
+          "title": "Caminhada leve",
+          "icon": "footprints",
+          "description": "Movimento leve para oxigenar, mudar contexto e baixar tensão acumulada.",
+          "energyGain": 20,
+          "duration": 10,
+          "xp": 0,
+          "type": "movement",
+          "isDefault": true,
+          "active": true
+        },
+        {
+          "id": "alongamento-mobilidade",
+          "title": "Alongamento rápido",
+          "icon": "accessibility",
+          "description": "Soltar pescoço, ombros, lombar e respiração antes de voltar ao foco.",
+          "energyGain": 15,
+          "duration": 7,
+          "xp": 0,
+          "type": "movement",
+          "isDefault": true,
+          "active": true
+        },
+        {
+          "id": "respiracao-baixa-carga",
+          "title": "Respiração 4–6",
+          "icon": "wind",
+          "description": "Respirar de forma lenta por alguns minutos para reduzir ativação e retomar controle.",
+          "energyGain": 12,
+          "duration": 4,
+          "xp": 0,
+          "type": "breathing",
+          "isDefault": true,
+          "active": true
+        },
+        {
+          "id": "jogo-curto",
+          "title": "Partida curta controlada",
+          "icon": "gamepad-2",
+          "description": "Lazer breve e intencional. Use com limite de tempo para não virar fuga.",
+          "energyGain": 15,
+          "duration": 15,
+          "xp": 0,
+          "type": "leisure",
+          "isDefault": true,
+          "active": true
+        },
+        {
+          "id": "luz-natural",
+          "title": "Luz natural",
+          "icon": "sun",
+          "description": "Alguns minutos de claridade natural para sinalizar vigília e quebrar a inércia.",
+          "energyGain": 10,
+          "duration": 5,
+          "xp": 0,
+          "type": "environment",
+          "isDefault": true,
+          "active": true
+        },
+        {
+          "id": "oracao-meditacao",
+          "title": "Oração ou meditação",
+          "icon": "sparkles",
+          "description": "Silêncio, presença e respiração para recuperar direção antes da próxima missão.",
+          "energyGain": 14,
+          "duration": 8,
+          "xp": 0,
+          "type": "mental",
+          "isDefault": true,
+          "active": true
+        }
+      ],
+      "logs": []
+    },
+    "operationalControl": {
+      "version": "1.0",
+      "demands": [
+        {
+          "id": "clienteAguardando",
+          "title": "Cliente Exemplo · teste",
+          "workflowStatus": "waiting",
+          "waitingFor": "Cliente responsável",
+          "followUpAt": "2026-10-21",
+          "nextReviewAt": "2026-10-22",
+          "dueDate": "2026-10-23",
+          "nextAction": "Aguardar versão revisada do RIPD",
+          "area": "",
+          "project": "",
+          "owner": "",
+          "requester": "",
+          "waitingSince": "",
+          "source": "manual",
+          "attentionLevel": "controlled",
+          "createdAt": "2026-10-22T15:00:00.000Z",
+          "updatedAt": "2026-10-22T15:00:00.000Z",
+          "lastReviewedAt": "2026-10-22T15:00:00.000Z",
+          "lastProgressAt": "2026-10-22T15:00:00.000Z"
+        },
+        {
+          "id": "fornecedores",
+          "title": "Homologação Empresa Exemplo · teste",
+          "workflowStatus": "active",
+          "dueDate": "2026-10-22",
+          "nextAction": "Analisar fornecedores",
+          "area": "",
+          "project": "",
+          "nextReviewAt": "",
+          "owner": "",
+          "requester": "",
+          "waitingFor": "",
+          "waitingSince": "",
+          "followUpAt": "",
+          "source": "manual",
+          "attentionLevel": "controlled",
+          "createdAt": "2026-10-22T15:00:00.000Z",
+          "updatedAt": "2026-10-22T15:00:00.000Z",
+          "lastReviewedAt": "2026-10-22T15:00:00.000Z",
+          "lastProgressAt": "2026-10-22T15:00:00.000Z"
+        },
+        {
+          "id": "backlog",
+          "title": "Futuro · teste",
+          "workflowStatus": "backlog",
+          "nextReviewAt": "2026-10-24",
+          "area": "",
+          "project": "",
+          "nextAction": "",
+          "dueDate": "",
+          "owner": "",
+          "requester": "",
+          "waitingFor": "",
+          "waitingSince": "",
+          "followUpAt": "",
+          "source": "manual",
+          "attentionLevel": "controlled",
+          "createdAt": "2026-10-22T15:00:00.000Z",
+          "updatedAt": "2026-10-22T15:00:00.000Z",
+          "lastReviewedAt": "2026-10-22T15:00:00.000Z",
+          "lastProgressAt": "2026-10-22T15:00:00.000Z"
+        },
+        {
+          "id": "sem-acao",
+          "title": "Frente sem ação · teste",
+          "workflowStatus": "active",
+          "area": "",
+          "project": "",
+          "nextAction": "",
+          "dueDate": "",
+          "nextReviewAt": "",
+          "owner": "",
+          "requester": "",
+          "waitingFor": "",
+          "waitingSince": "",
+          "followUpAt": "",
+          "source": "manual",
+          "attentionLevel": "controlled",
+          "createdAt": "2026-10-22T15:00:00.000Z",
+          "updatedAt": "2026-10-22T15:00:00.000Z",
+          "lastReviewedAt": "2026-10-22T15:00:00.000Z",
+          "lastProgressAt": "2026-10-22T15:00:00.000Z"
+        }
+      ],
+      "scans": [],
+      "shutdowns": [],
+      "config": {
+        "wipLimit": 3,
+        "dueSoonDays": 2,
+        "staleDays": 5,
+        "waitingDays": 3
+      }
+    },
+    "stats": {
+      "pomodorosCompleted": 0,
+      "tasksMoved": 0,
+      "maxComboReached": 0,
+      "rewardsBought": 0
+    },
+    "libraryData": {
+      "version": 1,
+      "books": [],
+      "editions": [],
+      "readings": [],
+      "plans": [],
+      "sessions": [],
+      "imports": []
+    },
+    "userProfile": {
+      "displayName": "Proprietário fictício",
+      "gender": "neutro",
+      "configured": true
+    },
+    "taskDeletionLog": [],
+    "prestige": {
+      "version": 3,
+      "campaigns": [],
+      "campaign": 1,
+      "nextCampaignNumber": 2,
+      "protectedBadgeIds": [],
+      "maxCampaigns": [],
+      "startedAt": null,
+      "themeId": "original",
+      "emblems": [],
+      "bonusClaimedBadgeIds": [],
+      "badgeEvents": [],
+      "levelEvents": [
+        {
+          "level": 1,
+          "date": null
+        }
+      ],
+      "missionEvents": [],
+      "currentStats": {
+        "pomodorosCompleted": 0,
+        "tasksMoved": 0,
+        "maxComboReached": 0,
+        "rewardsBought": 0
+      },
+      "deletedCampaignIds": [],
+      "recordOriginsInitialized": true
+    },
+    "currentPlanningWeekStart": "2026-10-19",
+    "deletedTaskCategoryIds": [],
+    "planning": {
+      "legacyWeek": "2026-10-19",
+      "history": [],
+      "dailyMinutes": 360,
+      "dailyTasks": 6
+    },
+    "customRewards": [
+      {
+        "id": "custom-1792681200000-r81j33p",
+        "name": "QA Recompensa fictícia",
+        "title": "QA Recompensa fictícia · 20 min",
+        "durationMinutes": 20,
+        "cost": 80,
+        "desc": "",
+        "icon": "gift",
+        "createdAt": "2026-10-22T15:00:00.000Z",
+        "active": true,
+        "configurationVersion": "1792681200000-yogkm1f",
+        "updatedAt": "2026-10-22T15:00:00.000Z"
+      }
+    ],
+    "rewardPurchases": [],
+    "rewardOverrides": {
+      "r2": {
+        "name": "QA Videogame",
+        "cost": 180,
+        "durationMinutes": 45,
+        "desc": "Uma sessão de jogo escolhida por você.",
+        "version": "1792681200000-bg7ifkv"
+      }
+    },
+    "economy": {
+      "version": "2.0",
+      "weeklyCap": 250,
+      "reserveCap": 1000,
+      "tacticalReserve": 0,
+      "weeklyCoinsEarned": 0,
+      "weekStartKey": "2026-10-19",
+      "rules": {
+        "taskCoins": {
+          "baixa": 2,
+          "media": 5,
+          "alta": 10,
+          "essencial": 15,
+          "critica": 15
+        },
+        "studyCoins": {
+          "baixa": 3,
+          "media": 4,
+          "alta": 5
+        },
+        "quickTaskCoins": 1,
+        "pomodoroCoins": 2,
+        "recurringFollowupMultiplier": 0.5
+      },
+      "history": [
+        {
+          "id": 1792681200000,
+          "type": "weekly-rollover",
+          "weekFrom": "2026-10-05",
+          "weekTo": "2026-10-19",
+          "leftover": 0,
+          "transferredToReserve": 0,
+          "expired": 0,
+          "date": "2026-10-22T15:00:00.000Z",
+          "campaignId": 1
+        }
+      ],
+      "resetLog": [],
+      "targetReward": {
+        "type": "custom",
+        "id": "custom-1792681200000-r81j33p",
+        "title": "QA Recompensa fictícia · 20 min",
+        "cost": 80,
+        "icon": "gift",
+        "durationMinutes": 20,
+        "updatedAt": "2026-10-22T15:00:00.000Z"
+      }
+    },
+    "routineData": {
+      "rituals": [],
+      "logs": []
+    },
+    "studyData": {
+      "subjects": [
+        {
+          "id": 101,
+          "name": "Disciplina fictícia de QA",
+          "trackId": "carreira",
+          "color": "bg-cyan-500",
+          "createdAt": "2026-10-22T15:00:00.000Z"
+        }
+      ],
+      "sessions": [],
+      "reviews": [],
+      "errorLog": [],
+      "cycles": [],
+      "studyPlan": {
+        "tracks": [
+          {
+            "id": "ingles",
+            "name": "Inglês",
+            "icon": "languages",
+            "color": "text-blue-400",
+            "bg": "bg-blue-950/30",
+            "border": "border-blue-900/50",
+            "weeklyGoalMinutes": 180,
+            "priority": "alta",
+            "active": true,
+            "system": true
+          },
+          {
+            "id": "concurso",
+            "name": "Concurso",
+            "icon": "scale",
+            "color": "text-purple-400",
+            "bg": "bg-purple-950/30",
+            "border": "border-purple-900/50",
+            "weeklyGoalMinutes": 480,
+            "priority": "alta",
+            "active": true,
+            "system": true
+          },
+          {
+            "id": "carreira",
+            "name": "Carreira",
+            "icon": "shield-check",
+            "color": "text-emerald-400",
+            "bg": "bg-emerald-950/30",
+            "border": "border-emerald-900/50",
+            "weeklyGoalMinutes": 90,
+            "priority": "media",
+            "active": true,
+            "system": true
+          }
+        ],
+        "weeklyBlocks": [],
+        "removedDefaultTrackIds": []
+      }
+    },
+    "healthData": {
+      "workouts": [],
+      "bodyMetrics": [],
+      "habits": [],
+      "goals": []
+    },
+    "financeData": {
+      "incomes": [],
+      "fixedExpenses": [],
+      "variableExpenses": [],
+      "debts": [],
+      "goals": [],
+      "moneyJournal": [],
+      "categoryBudgets": []
+    },
+    "ownerUid": "qa-qg-settings-20261213",
+    "aiAppliedProposals": {
+      "fixtureProof": 1
+    },
+    "updatedAt": "2026-10-22T15:00:00.000Z",
+    "lastSavedAt": "2026-10-22T15:00:00.000Z"
+  },
+  "reloaded": {
+    "activeTab": "monday",
+    "focusMode": false,
+    "focusedTaskId": null,
+    "xp": 0,
+    "level": 1,
+    "energy": 45,
+    "coins": 0,
+    "combo": 0,
+    "unlockedBadges": [],
+    "tasks": [
+      {
+        "id": 1,
+        "text": "Missão exclusiva do proprietário",
+        "day": "monday",
+        "category": "life",
+        "completed": false,
+        "time": "30 min",
+        "subtasks": [],
+        "planningWeekStart": "2026-10-19",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "order": 1,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": "",
+        "dependsOnTaskIds": [],
+        "campaignId": 1
+      },
+      {
+        "id": 2,
+        "text": "Fornecedor A análise",
+        "planningWeekStart": "2026-10-19",
+        "day": "monday",
+        "radarDemandId": "fornecedores",
+        "category": "work",
+        "completed": false,
+        "time": "30 min",
+        "activityType": "task",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "priority": "media",
+        "complexity": 2,
+        "subtasks": [
+          {
+            "id": 201,
+            "text": "Conferir documentação",
+            "completed": true,
+            "customFlag": "preservar-A"
+          },
+          {
+            "id": 202,
+            "text": "Validar evidências",
+            "completed": true,
+            "customFlag": "preservar-B"
+          }
+        ],
+        "dependsOnTaskIds": [],
+        "order": 2,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": "",
+        "campaignId": 1
+      },
+      {
+        "id": 3,
+        "text": "Fornecedor B análise",
+        "planningWeekStart": "2026-10-19",
+        "day": "tuesday",
+        "radarDemandId": null,
+        "category": "work",
+        "completed": false,
+        "time": "30 min",
+        "activityType": "task",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "priority": "media",
+        "complexity": 2,
+        "subtasks": [
+          {
+            "id": 101,
+            "text": "Passo preservado",
+            "completed": true,
+            "customFlag": "keep"
+          }
+        ],
+        "dependsOnTaskIds": [],
+        "order": 1,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": "",
+        "campaignId": 1
+      },
+      {
+        "id": 4,
+        "text": "Fornecedor C análise",
+        "planningWeekStart": "2026-10-19",
+        "day": "wednesday",
+        "radarDemandId": null,
+        "category": "work",
+        "completed": false,
+        "time": "30 min",
+        "activityType": "task",
+        "missionNature": "neutral",
+        "xp": 0,
+        "energyCost": 0,
+        "priority": "media",
+        "complexity": 2,
+        "subtasks": [
+          {
+            "id": 102,
+            "text": "Passo preservado",
+            "completed": true,
+            "customFlag": "keep"
+          }
+        ],
+        "dependsOnTaskIds": [],
+        "order": 1,
+        "recurrenceDays": [],
+        "isRecurring": false,
+        "impactType": "drain",
+        "startTime": "",
+        "endTime": "",
+        "campaignId": 1
+      }
+    ],
+    "quickTasks": [],
+    "currentFilter": "all",
+    "taskCategories": [
+      {
+        "id": "work",
+        "label": "Trabalho",
+        "icon": "briefcase",
+        "color": "text-blue-400",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "law",
+        "label": "Advocacia",
+        "icon": "scale",
+        "color": "text-indigo-400",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "study",
+        "label": "Estudos",
+        "icon": "book-open",
+        "color": "text-cyan-400",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "home",
+        "label": "Casa/Infra",
+        "icon": "home",
+        "color": "text-emerald-400",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "life",
+        "label": "Pessoal/Vida",
+        "icon": "heart",
+        "color": "text-pink-400",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "health",
+        "label": "Saúde",
+        "icon": "pill",
+        "color": "text-rose-400",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "finance",
+        "label": "Finanças",
+        "icon": "dollar-sign",
+        "color": "text-yellow-400",
+        "active": true,
+        "system": true
+      },
+      {
+        "id": "leisure",
+        "label": "Lazer",
+        "icon": "gamepad-2",
+        "color": "text-orange-400",
+        "active": true,
+        "system": true
+      }
+    ],
+    "pomodoroSettings": {
+      "focus": 25,
+      "shortBreak": 5,
+      "longBreak": 15,
+      "cycles": 4
+    },
+    "focusData": {
+      "cycles": []
+    },
+    "rechargeData": {
+      "actions": [
+        {
+          "id": "pausa-consciente",
+          "title": "Pausa consciente",
+          "icon": "pause-circle",
+          "description": "Pausa curta, sem tela, olhando para longe e reduzindo carga mental.",
+          "energyGain": 12,
+          "duration": 5,
+          "xp": 0,
+          "type": "pause",
+          "isDefault": true,
+          "active": true
+        },
+        {
+          "id": "almoco-sem-tela",
+          "title": "Almoço sem tela",
+          "icon": "utensils",
+          "description": "Refeição com pausa real. Ideal para sair do modo execução contínua.",
+          "energyGain": 30,
+          "duration": 30,
+          "xp": 0,
+          "type": "meal",
+          "isDefault": true,
+          "active": true
+        },
+        {
+          "id": "cochilo-curto",
+          "title": "Cochilo curto",
+          "icon": "bed",
+          "description": "Descanso breve para recuperar alerta sem transformar a tarde em hibernação.",
+          "energyGain": 35,
+          "duration": 20,
+          "xp": 0,
+          "type": "nap",
+          "isDefault": true,
+          "active": true
+        },
+        {
+          "id": "caminhada-leve",
+          "title": "Caminhada leve",
+          "icon": "footprints",
+          "description": "Movimento leve para oxigenar, mudar contexto e baixar tensão acumulada.",
+          "energyGain": 20,
+          "duration": 10,
+          "xp": 0,
+          "type": "movement",
+          "isDefault": true,
+          "active": true
+        },
+        {
+          "id": "alongamento-mobilidade",
+          "title": "Alongamento rápido",
+          "icon": "accessibility",
+          "description": "Soltar pescoço, ombros, lombar e respiração antes de voltar ao foco.",
+          "energyGain": 15,
+          "duration": 7,
+          "xp": 0,
+          "type": "movement",
+          "isDefault": true,
+          "active": true
+        },
+        {
+          "id": "respiracao-baixa-carga",
+          "title": "Respiração 4–6",
+          "icon": "wind",
+          "description": "Respirar de forma lenta por alguns minutos para reduzir ativação e retomar controle.",
+          "energyGain": 12,
+          "duration": 4,
+          "xp": 0,
+          "type": "breathing",
+          "isDefault": true,
+          "active": true
+        },
+        {
+          "id": "jogo-curto",
+          "title": "Partida curta controlada",
+          "icon": "gamepad-2",
+          "description": "Lazer breve e intencional. Use com limite de tempo para não virar fuga.",
+          "energyGain": 15,
+          "duration": 15,
+          "xp": 0,
+          "type": "leisure",
+          "isDefault": true,
+          "active": true
+        },
+        {
+          "id": "luz-natural",
+          "title": "Luz natural",
+          "icon": "sun",
+          "description": "Alguns minutos de claridade natural para sinalizar vigília e quebrar a inércia.",
+          "energyGain": 10,
+          "duration": 5,
+          "xp": 0,
+          "type": "environment",
+          "isDefault": true,
+          "active": true
+        },
+        {
+          "id": "oracao-meditacao",
+          "title": "Oração ou meditação",
+          "icon": "sparkles",
+          "description": "Silêncio, presença e respiração para recuperar direção antes da próxima missão.",
+          "energyGain": 14,
+          "duration": 8,
+          "xp": 0,
+          "type": "mental",
+          "isDefault": true,
+          "active": true
+        }
+      ],
+      "logs": []
+    },
+    "operationalControl": {
+      "version": "1.0",
+      "demands": [
+        {
+          "id": "clienteAguardando",
+          "title": "Cliente Exemplo · teste",
+          "workflowStatus": "waiting",
+          "waitingFor": "Cliente responsável",
+          "followUpAt": "2026-10-21",
+          "nextReviewAt": "2026-10-22",
+          "dueDate": "2026-10-23",
+          "nextAction": "Aguardar versão revisada do RIPD",
+          "area": "",
+          "project": "",
+          "owner": "",
+          "requester": "",
+          "waitingSince": "",
+          "source": "manual",
+          "attentionLevel": "controlled",
+          "createdAt": "2026-10-22T15:00:00.000Z",
+          "updatedAt": "2026-10-22T15:00:00.000Z",
+          "lastReviewedAt": "2026-10-22T15:00:00.000Z",
+          "lastProgressAt": "2026-10-22T15:00:00.000Z"
+        },
+        {
+          "id": "fornecedores",
+          "title": "Homologação Empresa Exemplo · teste",
+          "workflowStatus": "active",
+          "dueDate": "2026-10-22",
+          "nextAction": "Analisar fornecedores",
+          "area": "",
+          "project": "",
+          "nextReviewAt": "",
+          "owner": "",
+          "requester": "",
+          "waitingFor": "",
+          "waitingSince": "",
+          "followUpAt": "",
+          "source": "manual",
+          "attentionLevel": "controlled",
+          "createdAt": "2026-10-22T15:00:00.000Z",
+          "updatedAt": "2026-10-22T15:00:00.000Z",
+          "lastReviewedAt": "2026-10-22T15:00:00.000Z",
+          "lastProgressAt": "2026-10-22T15:00:00.000Z"
+        },
+        {
+          "id": "backlog",
+          "title": "Futuro · teste",
+          "workflowStatus": "backlog",
+          "nextReviewAt": "2026-10-24",
+          "area": "",
+          "project": "",
+          "nextAction": "",
+          "dueDate": "",
+          "owner": "",
+          "requester": "",
+          "waitingFor": "",
+          "waitingSince": "",
+          "followUpAt": "",
+          "source": "manual",
+          "attentionLevel": "controlled",
+          "createdAt": "2026-10-22T15:00:00.000Z",
+          "updatedAt": "2026-10-22T15:00:00.000Z",
+          "lastReviewedAt": "2026-10-22T15:00:00.000Z",
+          "lastProgressAt": "2026-10-22T15:00:00.000Z"
+        },
+        {
+          "id": "sem-acao",
+          "title": "Frente sem ação · teste",
+          "workflowStatus": "active",
+          "area": "",
+          "project": "",
+          "nextAction": "",
+          "dueDate": "",
+          "nextReviewAt": "",
+          "owner": "",
+          "requester": "",
+          "waitingFor": "",
+          "waitingSince": "",
+          "followUpAt": "",
+          "source": "manual",
+          "attentionLevel": "controlled",
+          "createdAt": "2026-10-22T15:00:00.000Z",
+          "updatedAt": "2026-10-22T15:00:00.000Z",
+          "lastReviewedAt": "2026-10-22T15:00:00.000Z",
+          "lastProgressAt": "2026-10-22T15:00:00.000Z"
+        }
+      ],
+      "scans": [],
+      "shutdowns": [],
+      "config": {
+        "wipLimit": 3,
+        "dueSoonDays": 2,
+        "staleDays": 5,
+        "waitingDays": 3
+      }
+    },
+    "stats": {
+      "pomodorosCompleted": 0,
+      "tasksMoved": 0,
+      "maxComboReached": 0,
+      "rewardsBought": 0
+    },
+    "libraryData": {
+      "version": 1,
+      "books": [],
+      "editions": [],
+      "readings": [],
+      "plans": [],
+      "sessions": [],
+      "imports": []
+    },
+    "userProfile": {
+      "displayName": "Proprietário fictício",
+      "gender": "neutro",
+      "configured": true
+    },
+    "taskDeletionLog": [],
+    "prestige": {
+      "version": 3,
+      "campaigns": [],
+      "campaign": 1,
+      "nextCampaignNumber": 2,
+      "protectedBadgeIds": [],
+      "maxCampaigns": [],
+      "startedAt": null,
+      "themeId": "original",
+      "emblems": [],
+      "bonusClaimedBadgeIds": [],
+      "badgeEvents": [],
+      "levelEvents": [
+        {
+          "level": 1,
+          "date": null
+        }
+      ],
+      "missionEvents": [],
+      "currentStats": {
+        "pomodorosCompleted": 0,
+        "tasksMoved": 0,
+        "maxComboReached": 0,
+        "rewardsBought": 0
+      },
+      "deletedCampaignIds": [],
+      "recordOriginsInitialized": true
+    },
+    "currentPlanningWeekStart": "2026-10-19",
+    "deletedTaskCategoryIds": [],
+    "planning": {
+      "legacyWeek": "2026-10-19",
+      "history": [],
+      "dailyMinutes": 360,
+      "dailyTasks": 6
+    },
+    "customRewards": [
+      {
+        "id": "custom-1792681200000-r81j33p",
+        "name": "QA Recompensa fictícia",
+        "title": "QA Recompensa fictícia · 20 min",
+        "durationMinutes": 20,
+        "cost": 80,
+        "desc": "",
+        "icon": "gift",
+        "createdAt": "2026-10-22T15:00:00.000Z",
+        "active": true,
+        "configurationVersion": "1792681200000-yogkm1f",
+        "updatedAt": "2026-10-22T15:00:00.000Z"
+      }
+    ],
+    "rewardPurchases": [],
+    "rewardOverrides": {
+      "r2": {
+        "name": "QA Videogame",
+        "cost": 180,
+        "durationMinutes": 45,
+        "desc": "Uma sessão de jogo escolhida por você.",
+        "version": "1792681200000-bg7ifkv"
+      }
+    },
+    "economy": {
+      "version": "2.0",
+      "weeklyCap": 250,
+      "reserveCap": 1000,
+      "tacticalReserve": 0,
+      "weeklyCoinsEarned": 0,
+      "weekStartKey": "2026-10-19",
+      "rules": {
+        "taskCoins": {
+          "baixa": 2,
+          "media": 5,
+          "alta": 10,
+          "essencial": 15,
+          "critica": 15
+        },
+        "studyCoins": {
+          "baixa": 3,
+          "media": 4,
+          "alta": 5
+        },
+        "quickTaskCoins": 1,
+        "pomodoroCoins": 2,
+        "recurringFollowupMultiplier": 0.5
+      },
+      "history": [
+        {
+          "id": 1792681200000,
+          "type": "weekly-rollover",
+          "weekFrom": "2026-10-05",
+          "weekTo": "2026-10-19",
+          "leftover": 0,
+          "transferredToReserve": 0,
+          "expired": 0,
+          "date": "2026-10-22T15:00:00.000Z",
+          "campaignId": 1
+        }
+      ],
+      "resetLog": [],
+      "targetReward": {
+        "type": "custom",
+        "id": "custom-1792681200000-r81j33p",
+        "title": "QA Recompensa fictícia · 20 min",
+        "cost": 80,
+        "icon": "gift",
+        "durationMinutes": 20,
+        "updatedAt": "2026-10-22T15:00:00.000Z"
+      }
+    },
+    "routineData": {
+      "rituals": [],
+      "logs": []
+    },
+    "studyData": {
+      "subjects": [
+        {
+          "id": 101,
+          "name": "Disciplina fictícia de QA",
+          "trackId": "carreira",
+          "color": "bg-cyan-500",
+          "createdAt": "2026-10-22T15:00:00.000Z"
+        }
+      ],
+      "sessions": [],
+      "reviews": [],
+      "errorLog": [],
+      "cycles": [],
+      "studyPlan": {
+        "tracks": [
+          {
+            "id": "ingles",
+            "name": "Inglês",
+            "icon": "languages",
+            "color": "text-blue-400",
+            "bg": "bg-blue-950/30",
+            "border": "border-blue-900/50",
+            "weeklyGoalMinutes": 180,
+            "priority": "alta",
+            "active": true,
+            "system": true
+          },
+          {
+            "id": "concurso",
+            "name": "Concurso",
+            "icon": "scale",
+            "color": "text-purple-400",
+            "bg": "bg-purple-950/30",
+            "border": "border-purple-900/50",
+            "weeklyGoalMinutes": 480,
+            "priority": "alta",
+            "active": true,
+            "system": true
+          },
+          {
+            "id": "carreira",
+            "name": "Carreira",
+            "icon": "shield-check",
+            "color": "text-emerald-400",
+            "bg": "bg-emerald-950/30",
+            "border": "border-emerald-900/50",
+            "weeklyGoalMinutes": 90,
+            "priority": "media",
+            "active": true,
+            "system": true
+          }
+        ],
+        "weeklyBlocks": [],
+        "removedDefaultTrackIds": []
+      }
+    },
+    "healthData": {
+      "workouts": [],
+      "bodyMetrics": [],
+      "habits": [],
+      "goals": []
+    },
+    "financeData": {
+      "incomes": [],
+      "fixedExpenses": [],
+      "variableExpenses": [],
+      "debts": [],
+      "goals": [],
+      "moneyJournal": [],
+      "categoryBudgets": []
+    },
+    "ownerUid": "qa-qg-settings-20261213",
+    "aiAppliedProposals": {
+      "fixtureProof": 1
+    },
+    "updatedAt": "2026-10-22T15:00:00.000Z",
+    "lastSavedAt": "2026-10-22T15:00:00.000Z"
+  },
+  "fullSavedStatePreserved": true,
+  "navigationWrites": 0
+}

@@ -1,5 +1,7 @@
 # Quartel General e Configurações — preparação e bloqueio
 
+Atualização: o bloqueio do navegador foi superado para este lote. Ver `qa-qg-configuracoes-validacao-2026-12-13.md`. O restante deste arquivo preserva o registro da preparação anterior.
+
 Rodada de 13/12/2026. Base publicada v1.9.115. Preparação v1.9.116-qg-feedback-local: não aprovada para publicação.
 
 ## Bloqueio observado
