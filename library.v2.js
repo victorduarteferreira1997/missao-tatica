@@ -5,6 +5,7 @@ export const LIBRARY_INTENTS = Object.freeze({none:'Sem intenção definida',rea
 const rows=v=>Array.isArray(v)?v:[];
 const copy=v=>JSON.parse(JSON.stringify(v));
 const assert=(ok,message)=>{if(!ok)throw Error(message);};
+const assertBookField=(ok,field,message)=>{if(!ok)throw Object.assign(Error(message),{field});};
 export function emptyLibrary(){return {version:1,books:[],editions:[],readings:[],plans:[],sessions:[],imports:[]};}
 // Existing unknown/malformed versions are retained intact, never silently reset.
 export function initializeLibrary(state){if(state.libraryData===undefined)state.libraryData=emptyLibrary();return state.libraryData;}
@@ -45,27 +46,31 @@ export function saveLibraryBook(state,input,{bookId=null,expectedSignature=null,
  assert(!bookId||existing,'Este livro não está mais disponível. Reabra o catálogo.');
  if(bookId&&expectedSignature!==null)assert(bookEditSignature(state,bookId)===expectedSignature,'O livro mudou enquanto estava sendo editado. Reabra a edição para conferir os dados atuais.');
  const title=text(input.title||'',300,'Título'),authors=text(input.authors||'',500,'Autor'),category=text(input.category||'',120,'Categoria'),notes=text(input.notes||'',4000,'Observações');
- assert(title,'Informe o título do livro.');assert(Object.hasOwn(LIBRARY_INTENTS,input.intent||'none'),'Escolha uma intenção válida.');
+ assertBookField(title,'title','Informe o título do livro.');assert(Object.hasOwn(LIBRARY_INTENTS,input.intent||'none'),'Escolha uma intenção válida.');
  assert(!data.books.some(b=>String(b.id)!==String(bookId)&&libraryKey(b.title)===libraryKey(title)&&libraryKey(b.authors)===libraryKey(authors)),'Este título e autor já estão no catálogo, inclusive entre arquivados. Edite o livro existente para acrescentar formatos ou edições.');
  assert(Array.isArray(input.editions)&&input.editions.length>0&&input.editions.length<=20,'Cadastre entre 1 e 20 formatos/edições.');
  const id=existing?.id||freshId(data,'book',idFactory),editionIds=new Set(),editionKeys=new Set();
- const editions=input.editions.map(raw=>{
+ const editions=input.editions.map((raw,index)=>{
   const previous=raw.id?data.editions.find(e=>String(e.id)===String(raw.id)&&String(e.bookId)===String(id)):null;
   assert(!raw.id||previous,'Uma edição mudou ou pertence a outro livro. Reabra a edição.');
   assert(Object.hasOwn(LIBRARY_FORMATS,raw.format),'Escolha um formato válido.');
   const edition=text(raw.edition||'',200,'Edição'),isbn=text(raw.isbn||'',40,'ISBN'),location=text(raw.location||'',200,'Localização');
   const total=raw.pageCount===''||raw.pageCount==null?null:Number(raw.pageCount);
-  assert(total===null||Number.isInteger(total)&&total>0&&total<=100000,'O total de páginas deve ser um número inteiro positivo, ou ficar vazio.');
+  const pagesField=`editions.${index}.pageCount`;
+  assertBookField(total===null||Number.isInteger(total)&&total>0&&total<=100000,pagesField,'Informe um total inteiro de 1 a 100.000 páginas ou deixe vazio.');
   const related=data.readings.filter(r=>String(r.editionId)===String(previous?.id));
   assert(!previous||!related.length||previous.format===raw.format,'Esta edição possui leituras. Acrescente outro formato em vez de mudar a referência do histórico.');
-  assert(total===null||related.every(r=>r.metric!=='pages'||[r.position,r.initialPosition,...data.sessions.filter(s=>String(s.readingId)===String(r.id)).map(s=>s.position)].every(value=>Number(value||0)<=total)),'O total de páginas não pode ser menor que o progresso já registrado.');
+  assertBookField(total===null||related.every(r=>r.metric!=='pages'||[r.position,r.initialPosition,...data.sessions.filter(s=>String(s.readingId)===String(r.id)).map(s=>s.position)].every(value=>Number(value||0)<=total)),pagesField,'O total de páginas não pode ser menor que o progresso já registrado.');
   const key=JSON.stringify([raw.format,libraryKey(edition),libraryKey(isbn)]);assert(!editionKeys.has(key),'Há formatos/edições iguais neste cadastro. Diferencie a edição ou mantenha apenas uma.');editionKeys.add(key);
   const editionId=previous?.id||freshId({...data,editions:[...data.editions,...[...editionIds].map(id=>({id}))]},'edition',idFactory);assert(!editionIds.has(String(editionId)),'Edição repetida.');editionIds.add(String(editionId));
-  return {...previous,id:editionId,bookId:id,format:raw.format,edition,isbn,location,pageCount:total,url:libraryUrl(raw.url||''),owned:raw.owned!==false,updatedAt:now};
+  let url;
+  try { url=libraryUrl(raw.url||''); }
+  catch (error) { throw Object.assign(error,{field:`editions.${index}.url`}); }
+  return {...previous,id:editionId,bookId:id,format:raw.format,edition,isbn,location,pageCount:total,url,owned:raw.owned!==false,updatedAt:now};
  });
  const omitted=data.editions.filter(e=>String(e.bookId)===String(id)&&!editionIds.has(String(e.id)));
  assert(omitted.length===0,'Edições existentes não podem ser removidas nesta tela. O histórico será preservado.');
- const history=Number(input.historyToAdd||0);assert(Number.isInteger(history)&&history>=0&&history<=100,'Informe de 0 a 100 leituras anteriores a acrescentar.');
+ const history=Number(input.historyToAdd||0);assertBookField(Number.isInteger(history)&&history>=0&&history<=100,'historyToAdd','Informe de 0 a 100 leituras anteriores a acrescentar.');
  const book={...existing,id,title,authors,category,notes,intent:input.intent||'none',targetMonth:month(input.targetMonth),createdAt:existing?.createdAt||now,updatedAt:now,archived:Boolean(existing?.archived)};
  if(existing)data.books[data.books.indexOf(existing)]=book;else data.books.push(book);
  data.editions=data.editions.filter(e=>String(e.bookId)!==String(id)).concat(editions);
