@@ -31,6 +31,36 @@ test('contexto da biblioteca não atravessa troca de conta',()=>{
 test('salvar edição mantém livro e histórico, bloqueia envio repetido e volta ao catálogo',async()=>{
  const f=fixture(),book=f.book();let release;f.w.saveStateNow=()=>new Promise(resolve=>release=resolve);f.w.openLibrary();f.w.editLibraryBook(book.id);f.ui.library.form.draft.title='Título revisado';const save=f.w.saveLibraryBookForm();assert.equal(f.ui.library.busy,true);await f.w.saveLibraryBookForm();assert.equal(f.state.libraryData.books.length,1);assert.equal(f.state.libraryData.books[0].id,book.id);assert.equal(f.state.libraryData.books[0].title,'Título revisado');assert.equal(f.state.xp,10);assert.match(f.w.renderLibrary(),/aria-busy="true"/);release(true);await save;assert.equal(f.ui.library.busy,false);assert.equal(f.ui.library.form,null);
 });
+test('erros de cadastro identificam o campo ou a edição sem descartar o rascunho nem gravar',async()=>{
+ const f=fixture(),errors=[];
+ let saves=0;
+ f.w.showWorkFieldError=(id,message)=>errors.push({id,message});
+ f.w.renderWorkFieldError=id=>`<p id="${id}-error" hidden></p>`;
+ f.w.saveStateNow=async()=>{saves++;return true;};
+ f.w.openLibrary();f.w.editLibraryBook();
+ const {draft}=f.ui.library.form;
+ draft.authors='Autor que deve permanecer';
+ await f.w.saveLibraryBookForm();
+ draft.title='Livro de teste';
+ f.w.addLibraryEdition();
+ Object.assign(draft.editions[1],{format:'pdf',pageCount:'0',url:'link incompleto'});
+ await f.w.saveLibraryBookForm();
+ draft.editions[1].pageCount='80';
+ await f.w.saveLibraryBookForm();
+ draft.editions[1].url='https://example.test/livro';
+ draft.historyToAdd='101';
+ await f.w.saveLibraryBookForm();
+ assert.deepEqual(errors.map(error=>error.id),['lib-title','lib-edition-1-pageCount','lib-edition-1-url','lib-historyToAdd']);
+ for(const {id} of errors)assert.ok(f.w.renderLibrary().includes(`aria-describedby="${id}-error"`));
+ assert.equal(f.ui.library.form.draft,draft);
+ assert.equal(f.state.libraryData.books.length,0);
+ assert.equal(saves,0);
+ draft.historyToAdd='0';
+ await f.w.saveLibraryBookForm();
+ assert.equal(saves,1);
+ assert.equal(f.state.libraryData.books[0].authors,'Autor que deve permanecer');
+ assert.equal(f.state.libraryData.editions.length,2);
+});
 test('ver acompanhamento focaliza apenas a leitura escolhida sem modificar dados',()=>{
  const f=fixture(),book=f.book(),reading=startLibraryReading(f.state,{bookId:book.id,editionId:f.state.libraryData.editions[0].id,kind:'read',metric:'pages',position:0,startedOn:'2026-11-11'});f.w.openLibrary();const before=JSON.stringify(f.state);let focused=0,scrolled=0;const target={getAttribute:()=>reading.id,focus:()=>focused++,scrollIntoView:()=>scrolled++};f.doc.querySelectorAll=()=>[{getAttribute:()=> 'outro'},target];f.w.viewLibraryReading(reading.id);assert.equal(f.ui.library.tab,'reading');assert.equal(focused,1);assert.equal(scrolled,1);assert.equal(JSON.stringify(f.state),before);
 });
