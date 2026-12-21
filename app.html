@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Missão Tática da Semana</title>
-    <meta name="app-build" content="v1.9.118-library-field-feedback">
+    <meta name="app-build" content="v1.9.119-visual-polish">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <!-- Ícone simplificado para abas, favoritos e atalhos -->
     <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon-v2.svg">
@@ -27,7 +27,8 @@
     <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="ui/typography.v1.css?v=1.9.94">
     <link rel="stylesheet" href="ui/planning_pilot.css?v=1.9.117">
-    <meta name="theme-color" content="#0284c7">
+    <link rel="stylesheet" href="ui/visual_system.v1.css?v=1.9.119">
+    <meta name="theme-color" content="#111722">
 <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     
@@ -202,7 +203,7 @@
         // ==========================================
         // CONFIGURAÇÕES FIREBASE
         // ==========================================
-        const APP_VERSION = 'v1.9.118';
+        const APP_VERSION = 'v1.9.119';
         const updateAppView = createViewUpdater(document);
         window.renderMissionRowIsland=(id,html)=>updateAppView.island(id,html);
         const firebaseConfig = {
@@ -6817,7 +6818,10 @@
             html += `
             <header data-view="${uiState.mainView}" class="app-header rounded-xl border border-slate-800 bg-slate-900 p-3 mb-3 font-sans">
               <div class="app-brand-row flex items-center justify-between gap-2">
-                <span class="font-semibold text-slate-100">Missão Tática <span class="app-version text-xs text-slate-400">${APP_VERSION}</span></span>
+                <div class="app-brand">
+                  <img src="assets/favicon-v2.svg" width="32" height="32" alt="" class="app-brand-icon">
+                  <div class="app-brand-name">Missão Tática <span class="app-version">${APP_VERSION}</span></div>
+                </div>
                 <div id="sync-status" role="status" class="flex items-center gap-1.5 text-xs text-slate-300"><span class="w-2 h-2 rounded-full shrink-0" id="sync-indicator"></span><span id="sync-text"></span></div>
               </div>
               <div class="app-actions mt-3">
@@ -6884,24 +6888,13 @@
                 </div>
             </div></details>`;
 
-            // VISÃO PRINCIPAL: DIA, SEMANA OU SITUAÇÃO OPERACIONAL — navegação compacta
-            const compactViewMeta = uiState.mainView === 'week'
-                ? { icon: 'calendar-days', title: 'Semana Geral', description: 'Visão consolidada do planejamento semanal.', color: 'text-cyan-300' }
-                : uiState.mainView === 'control'
-                    ? { icon: 'radar', title: 'Situação Operacional', description: 'Demandas persistentes, follow-ups e prazos.', color: 'text-sky-300' }
-                    : { icon: 'layout-list', title: 'Rotina do Dia', description: 'Seu cockpit de execução: missões primeiro, apoios depois.', color: 'text-indigo-300' };
-
-            html += `<div class="main-view-nav mb-3 rounded-xl border border-slate-800 bg-slate-900/70 p-2 font-sans flex flex-wrap items-center justify-between gap-2">
-                <div class="view-heading flex items-center gap-2 min-w-0 px-1">
-                    <i data-lucide="${compactViewMeta.icon}" class="w-4 h-4 ${compactViewMeta.color} shrink-0"></i>
-                    <div class="text-sm font-semibold text-slate-200">${compactViewMeta.title}</div>
+            html += `<nav class="main-view-nav" aria-label="Visões do planejamento">
+                <div class="app-view-tabs">
+                    <button type="button" onclick="window.setMainView('day')" aria-pressed="${uiState.mainView === 'day'}"><i data-lucide="layout-list" aria-hidden="true"></i><span>Dia</span></button>
+                    <button type="button" onclick="window.setMainView('week')" aria-pressed="${uiState.mainView === 'week'}"><i data-lucide="calendar-days" aria-hidden="true"></i><span>Semana${calendarInboxPending ? ` · ${calendarInboxPending}` : ''}</span></button>
+                    <button type="button" onclick="window.setMainView('control')" aria-pressed="${uiState.mainView === 'control'}"><i data-lucide="radar" aria-hidden="true"></i><span>Radar</span></button>
                 </div>
-                <div class="grid grid-cols-3 gap-1 bg-slate-950 rounded-xl p-1 shrink-0">
-                    <button onclick="window.setMainView('day')" aria-pressed="${uiState.mainView === 'day'}" class="rounded-lg px-2.5 py-2 text-xs font-medium ${uiState.mainView === 'day' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:text-white hover:bg-slate-800'}"><i data-lucide="layout-list" class="w-3.5 h-3.5 inline mr-1"></i>Dia</button>
-                    <button onclick="window.setMainView('week')" aria-pressed="${uiState.mainView === 'week'}" class="rounded-lg px-2.5 py-2 text-xs font-medium ${uiState.mainView === 'week' ? 'bg-cyan-700 text-white' : 'text-slate-300 hover:text-white hover:bg-slate-800'}"><i data-lucide="calendar-days" class="w-3.5 h-3.5 inline mr-1"></i>Semana${calendarInboxPending ? ` · ${calendarInboxPending}` : ''}</button>
-                    <button onclick="window.setMainView('control')" aria-pressed="${uiState.mainView === 'control'}" class="rounded-lg px-2.5 py-2 text-xs font-medium ${uiState.mainView === 'control' ? 'bg-sky-700 text-white' : 'text-slate-300 hover:text-white hover:bg-slate-800'}"><i data-lucide="radar" class="w-3.5 h-3.5 inline mr-1"></i>Radar</button>
-                </div>
-            </div>`;
+            </nav>`;
 
             html += window.renderMissionSaveFeedback?.() || '';
             if(uiState.mainView!=='control')html+=`<div class="planning-date-panel">${window.renderPlanningNavigation()}${uiState.mainView==='day'&&!window.renderClosedPlanningWeek?.()?window.renderPlanningDayTabs():''}</div>`;
