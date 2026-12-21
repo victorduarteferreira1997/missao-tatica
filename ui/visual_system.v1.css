@@ -1,0 +1,244 @@
+:root {
+  --mt-canvas: #0b1019;
+  --mt-surface: #111722;
+  --mt-raised: #192231;
+  --mt-field: #0d1420;
+  --mt-line: #2a3649;
+  --mt-control-line: #52637d;
+  --mt-ink: #f2f5fc;
+  --mt-muted: #b4c1d6;
+  --mt-action: #5847c7;
+  --mt-action-hover: #6553d4;
+  --mt-accent-ink: #e2dbff;
+  --mt-selected: #272141;
+  --mt-accent-line: #9a87ee;
+  --mt-focus: #c2b0ff;
+  --mt-radius: 12px;
+  --mt-control-radius: 9px;
+}
+
+body.bg-slate-950 {
+  color: var(--mt-ink);
+  background: radial-gradient(ellipse 55rem 20rem at 50% 0, #19243a, transparent), var(--mt-canvas);
+}
+
+.app-header.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  padding: 14px 16px;
+  border-color: var(--mt-line);
+  border-radius: var(--mt-radius);
+  background: var(--mt-surface);
+}
+
+.app-header .app-brand-row {
+  flex: 1 1 15rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mt-ink);
+  font-size: 1.1875rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+
+.app-brand-icon { flex: 0 0 32px; width: 32px; height: 32px; }
+.app-brand-name, #sync-text { overflow-wrap: anywhere; }
+.app-brand-name .app-version {
+  display: block;
+  margin-left: 0;
+  color: var(--mt-muted);
+  font-size: .75rem;
+  line-height: 1.3;
+}
+.app-header #sync-status { min-width: 0; color: var(--mt-muted); }
+.app-header .app-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.app-header .app-action { height: auto; margin: 0; white-space: normal; }
+.app-header .resource-menu-panel { background: var(--mt-surface); border-color: var(--mt-control-line); }
+
+.daily-overview.daily-overview {
+  border-color: var(--mt-line);
+  border-radius: var(--mt-radius);
+  background: var(--mt-surface);
+}
+
+.daily-overview > summary { justify-content: flex-start; flex-wrap: wrap; }
+.daily-overview > summary > span:first-child { font-variant-numeric: tabular-nums; }
+.daily-overview > summary > span:last-child { color: var(--mt-muted); }
+
+.main-view-nav.main-view-nav { margin: 14px 0; padding: 0; border-bottom: 1px solid var(--mt-line); }
+.app-view-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.main-view-nav .app-view-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--mt-control-radius) var(--mt-control-radius) 0 0;
+  color: var(--mt-muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.app-view-tabs button :is(i, svg) { flex: 0 0 16px; width: 16px; height: 16px; }
+.main-view-nav .app-view-tabs button[aria-pressed="true"] { box-shadow: inset 0 -2px var(--mt-accent-line); }
+
+.planning-date-panel.planning-date-panel { background: var(--mt-surface); border-color: var(--mt-line); border-radius: var(--mt-radius); }
+.planning-date-panel .day-tabs { border-color: var(--mt-line); }
+.planning-date-panel .day-tabs button { border: 1px solid transparent; color: var(--mt-muted); }
+.planning-date-panel .day-tabs button[aria-current="date"]:not([aria-pressed="true"]) { border-color: var(--mt-control-line); }
+.planning-date-panel .day-date, .planning-nav > p { font-variant-numeric: tabular-nums; }
+.planning-day-header.planning-day-header { margin: 20px 0 14px; }
+
+.planning-day-header.planning-day-header h2,
+#weekly-workspace #weekly-planning-title,
+.radar-header.radar-header h2 {
+  color: var(--mt-ink);
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+}
+
+body [data-daily-mission-row] .text-base { color: var(--mt-ink); font-weight: 600; line-height: 1.4; }
+body [data-daily-mission-row] { padding-block: .875rem; }
+body [data-daily-mission-row] .drag-handle { color: var(--mt-muted); }
+#daily-pending-missions, .week-day-panel, #weekly-workspace > section[aria-labelledby="weekly-planning-title"],
+.radar-workspace :is(.radar-header, .radar-card), #pomodoro-timer {
+  background: var(--mt-surface);
+  border-color: var(--mt-line);
+  border-radius: var(--mt-radius);
+}
+
+/* Workspaces share reading and control styles. Module colors still identify statuses. */
+#app-wrapper :is(.form-dialog-overlay [role="dialog"], #settings-dialog, #qg-dialog,
+  #study-module-dialog, #library-module-dialog, #reading-action-dialog,
+  #health-module-dialog, #ritual-module-dialog, #recharge-module-dialog, #pomodoro-evaluation-dialog) {
+  background: var(--mt-surface);
+  border-color: var(--mt-line);
+  box-shadow: 0 16px 56px #0007;
+}
+
+#app-wrapper .form-dialog-overlay [role="dialog"] > header h2,
+#app-wrapper :is(#settings-dialog, #study-module-dialog, #library-module-dialog, #reading-action-dialog,
+  #health-module-dialog, #ritual-module-dialog, #recharge-module-dialog) > header h2,
+#app-wrapper :is(#qg-title, #pomodoro-evaluation-title) {
+  color: var(--mt-ink);
+  font-size: 1.375rem;
+  font-weight: 650;
+  letter-spacing: -.02em;
+  line-height: 1.3;
+}
+
+#app-wrapper :is(.form-dialog-overlay, #settings-dialog, #study-module-dialog, #library-module-dialog,
+  #reading-action-dialog, #health-module-dialog, #ritual-module-dialog, #recharge-module-dialog)
+  [aria-label^="Fechar"], #app-wrapper #qg-close, #app-wrapper #pomodoro-evaluation-close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--mt-line);
+  border-radius: var(--mt-control-radius);
+  color: var(--mt-muted);
+  background: var(--mt-field);
+}
+
+#app-wrapper :is(.form-dialog-overlay, #settings-dialog, #study-module-dialog, #library-module-dialog,
+  #reading-action-dialog, #health-module-dialog, #ritual-module-dialog, #recharge-module-dialog)
+  [aria-label^="Fechar"]:hover, #app-wrapper :is(#qg-close, #pomodoro-evaluation-close):hover {
+  color: var(--mt-ink);
+  background: var(--mt-raised);
+}
+#qg-title { padding-right: 44px; }
+#recharge-module-dialog details > summary { justify-content: flex-start; flex-wrap: wrap; }
+#recharge-module-dialog details > summary > span { min-width: 0; overflow-wrap: anywhere; }
+
+#app-wrapper :is(.app-action, .planning-button, .radar-button-secondary, .settings-actions button:not(.settings-maintenance *),
+  .form-dialog-overlay footer button) {
+  min-height: 44px;
+  border: 1px solid var(--mt-control-line);
+  border-radius: var(--mt-control-radius);
+  background: var(--mt-raised);
+  color: var(--mt-ink);
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+#app-wrapper :is(.app-action, .planning-button, .radar-button-secondary, .settings-actions button:not(.settings-maintenance *),
+  .form-dialog-overlay footer button):hover:enabled,
+#app-wrapper .resource-menu > summary:hover { background: #243248; }
+
+#app-wrapper :is(.app-action-primary, .radar-button-primary, .library-primary-action,
+  .form-dialog-overlay footer button[type="submit"], #pomodoro-timer button.bg-indigo-600,
+  #study-module-dialog button[type="submit"], #health-module-dialog button[type="submit"],
+  #ritual-module-dialog button[type="submit"], #recharge-module-dialog button[type="submit"]) {
+  min-height: 44px;
+  border: 1px solid var(--mt-accent-line);
+  border-radius: var(--mt-control-radius);
+  background: var(--mt-action);
+  color: white;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+#app-wrapper :is(.app-action-primary, .radar-button-primary, .library-primary-action,
+  .form-dialog-overlay footer button[type="submit"], #pomodoro-timer button.bg-indigo-600,
+  #study-module-dialog button[type="submit"], #health-module-dialog button[type="submit"],
+  #ritual-module-dialog button[type="submit"], #recharge-module-dialog button[type="submit"]):hover:enabled {
+  background: var(--mt-action-hover);
+}
+
+#app-wrapper :is(.app-view-tabs, .day-tabs, .qg-tabs, .settings-tabs, .study-area-nav, .study-subnav,
+  .library-reading-nav, .health-area-nav, .radar-filters) button[aria-pressed="true"] {
+  background: var(--mt-selected);
+  border-color: var(--mt-accent-line);
+  color: var(--mt-accent-ink);
+  font-weight: 650;
+}
+
+#app-wrapper :is(.app-view-tabs, .day-tabs, .qg-tabs, .settings-tabs, .study-area-nav, .study-subnav,
+  .library-reading-nav, .health-area-nav) button[aria-pressed="false"]:hover {
+  background: var(--mt-raised);
+  color: var(--mt-ink);
+}
+
+#app-wrapper :is(.form-dialog-overlay, .planning-category, .radar-search, #study-module-dialog,
+  #library-module-dialog, #reading-action-dialog, #health-module-dialog, #ritual-module-dialog,
+  #recharge-module-dialog) :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea) {
+  background-color: var(--mt-field);
+  border-color: var(--mt-control-line);
+  border-radius: var(--mt-control-radius);
+  color: var(--mt-ink);
+}
+
+#app-wrapper :is(input, select, textarea)[aria-invalid="true"] { border-color: #fb9d9d; }
+#app-wrapper :is(button, summary, input, select, textarea, a):not(:where(#finance-module-dialog *, #finance-guardian-dialog *)):focus-visible {
+  outline: 2px solid var(--mt-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+  .app-header.app-header { padding: 12px; }
+  .app-brand-name .app-version { display: none; }
+  .app-header .app-brand-row, .app-header .app-actions { width: 100%; }
+  .app-header .app-actions > :is(button, details) { flex: 1 1 auto; }
+  .app-header .resource-menu > summary { width: 100%; }
+  .app-header .app-action { padding: 8px 7px; }
+  .main-view-nav .app-view-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr)); }
+  .main-view-nav .app-view-tabs button { padding: 8px 6px; }
+  #app-wrapper .planning-date-panel .day-tabs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 2.5rem), 1fr)); }
+  .planning-day-header.planning-day-header h2 { font-size: 1.375rem; }
+}
