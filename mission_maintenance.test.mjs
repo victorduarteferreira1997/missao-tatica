@@ -48,3 +48,13 @@ test('excluir dia recorrente preserva histórico e outros dias após validação
  ui.deleteTaskPrompt={show:true,taskId:1};await w.confirmDeleteMainTask();w.validateState();
  assert.deepEqual(balance(s),before);assert.deepEqual(plain(s.planning.history),history);assert.equal(s.tasks.some(t=>t.id===1),false);assert.equal(s.tasks.some(t=>t.id===3),true);assert.deepEqual(plain(s.planning.recurrenceRules.series.days),['friday']);
 });
+
+for (const reason of ['cancelada', 'substituida', 'nao_fiz']) test('confirmação usa o motivo escolhido na janela: '+reason, async()=>{
+ const {window:w,state:s,ui}=setup(),before=balance(s);
+ w.deleteMainTask(1);w.setMissionDeletionReason(reason);
+ await w.confirmDeleteMainTask();
+ assert.equal(s.taskDeletionLog.at(-1).reason,reason);
+ assert.deepEqual(balance(s),before);
+ w.deleteMainTask(2);assert.equal(ui.deleteTaskPrompt.reason,undefined);
+ w.cancelDeleteTaskPrompt();
+});
