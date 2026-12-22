@@ -32,3 +32,11 @@ test('fechar alerta devolve foco ao botão do formulário, inclusive sem ID ou o
 test('salvamento que mudou dados desde o último render impede reutilizar painel antigo',()=>{
  const f=fixture();f.markMutation();f.ui.alert={show:true,message:'Falha local'};assert.equal(f.w.patchTransientDialogs(),false);f.w.refreshTransientDialogs();assert.equal(f.full,2);assert.match(f.host.innerHTML,/Falha local/);
 });
+
+test('motivo opcional persiste no redesenho e cancelar não altera dados',()=>{
+ const f=fixture();f.state.tasks=[{id:1,text:'Fictícia'}];f.ui.deleteTaskPrompt={show:true,taskId:1};const before=JSON.stringify(f.state);
+ f.w.setMissionDeletionReason('cancelada');f.w.refreshTransientDialogs();
+ assert.match(f.host.innerHTML,/<option value="cancelada" selected>/);
+ f.w.setMissionDeletionReason('invalid');assert.equal(f.ui.deleteTaskPrompt.reason,'cancelada');
+ assert.equal(JSON.stringify(f.state),before);
+});
