@@ -1,6 +1,11 @@
 // Confirmations, alerts and mission deletion change only their own layer.
 // Full renders still own all data changes and all parent-dialog bindings.
 export function installTransientDialogs(window,{document,getState,getUiState,getUser,getRevision=()=>0,render,daysOfWeek,hasRecurrence,createIcons=()=>{}}) {
+ const deletionReasons = [['excluida', 'Prefiro não informar'], ['cancelada', 'Cancelada ou perdeu prioridade'], ['substituida', 'Substituída por outra missão'], ['nao_fiz', 'Não fiz / não vou conseguir fazer']];
+ window.setMissionDeletionReason = value => {
+  const prompt = getUiState().deleteTaskPrompt;
+  if (prompt?.show && deletionReasons.some(([id]) => id === value)) prompt.reason = value;
+ };
  let revision=0,contentRevision=0,owner=null,source=null,rootSeen=null,openRevision=null;const origins=new Map();
  const body=()=>{const state=getState(),uiState=getUiState();let html='';const Recurrence={hasRecurrence};
             if (uiState.confirm.show) {
@@ -43,6 +48,13 @@ export function installTransientDialogs(window,{document,getState,getUiState,get
                             <header class="border-b border-slate-800 px-5 py-4"><h3 id="delete-mission-heading" class="text-lg font-semibold text-slate-100">Excluir missão?</h3><p id="delete-mission-description" class="mt-2 text-sm text-slate-300">Seu Frenesi será preservado. Excluir não conta como conclusão e não gera recompensa.</p></header>
                             <div class="min-h-0 overflow-y-auto space-y-3 px-5 py-4">
                                 <p class="break-words rounded-xl border border-slate-800 bg-slate-950 px-3 py-3 text-sm font-medium text-slate-100">${window.escapeHtml(delTask.text)}</p>
+                                <div>
+                                    <label for="delete-mission-reason" class="block text-sm font-medium text-slate-200">Motivo (opcional)</label>
+                                    <select id="delete-mission-reason" aria-describedby="delete-mission-reason-help" onchange="window.setMissionDeletionReason(this.value)" class="mt-2 min-h-11 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100">
+                                        ${deletionReasons.map(([id, label]) => `<option value="${id}"${(uiState.deleteTaskPrompt.reason || 'excluida') === id ? ' selected' : ''}>${label}</option>`).join('')}
+                                    </select>
+                                    <p id="delete-mission-reason-help" class="mt-2 text-sm text-slate-400">O motivo fica registrado no histórico de exclusões. Se ainda pretende fazer esta missão, mantenha e reagende.</p>
+                                </div>
                                 ${delTask.completed ? '<p class="text-sm text-slate-400">As recompensas já registradas pela conclusão serão mantidas.</p>' : ''}
                                 ${recurring ? `<p class="rounded-lg border border-amber-900/60 bg-amber-950/20 p-3 text-sm text-amber-200">Esta missão se repete. Excluir também retira ${window.escapeHtml(repeatDay)} das próximas repetições desta série. Os outros dias da repetição permanecem. Para encerrar a série, use Editar missão → Repetição.</p>` : ''}
                                 ${dependents.length ? `<div class="rounded-lg border border-amber-900/60 bg-amber-950/20 p-3 text-sm text-amber-200"><p>${dependents.length === 1 ? 'Uma missão depende desta.' : `${dependents.length} missões dependem desta.`} A exclusão não remove essas dependências nem libera missões automaticamente. Revise os pré-requisitos depois.</p><ul class="mt-2 list-disc space-y-1 pl-5">${dependents.slice(0, 3).map(task => `<li>${window.escapeHtml(task.text)}</li>`).join('')}</ul></div>` : ''}
@@ -50,7 +62,7 @@ export function installTransientDialogs(window,{document,getState,getUiState,get
                             </div>
                             <footer class="flex shrink-0 flex-wrap justify-end gap-2 border-t border-slate-800 px-5 py-3">
                                 <button id="delete-mission-cancel" type="button" onclick="window.cancelDeleteTaskPrompt()" class="min-h-11 rounded-lg border border-slate-600 px-4 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800">Manter missão</button>
-                                <button id="delete-mission-confirm" type="button" onclick="window.confirmDeleteMainTask('excluida', event)" class="min-h-11 rounded-lg bg-red-700 px-4 py-2 text-sm font-medium text-white hover:bg-red-600">Excluir missão</button>
+                                <button id="delete-mission-confirm" type="button" onclick="window.confirmDeleteMainTask(undefined, event)" class="min-h-11 rounded-lg bg-red-700 px-4 py-2 text-sm font-medium text-white hover:bg-red-600">Excluir missão</button>
                             </footer>
                         </section>
                     </div>`;
